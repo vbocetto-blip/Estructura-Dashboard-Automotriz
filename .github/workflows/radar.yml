@@ -1,0 +1,55 @@
+# Radar automático de Ansar (sistema Pulso Motor): rastreo diario gratuito (Yapo + Mercado Libre, IV Región).
+# Corre todos los días ~06:40 de Chile y deja los avisos en el Radar de cada ciudad antes de la lista de las 8:30.
+# Sin claves guardadas: el panel verifica un token OIDC firmado por GitHub para este repositorio.
+name: Radar automático
+
+on:
+  schedule:
+    - cron: "40 9 * * *"     # 09:40 UTC = 06:40 Chile (horario de verano)
+  workflow_dispatch:
+    inputs:
+      ciudad:
+        description: "Solo una ciudad (ansar). Vacío = todas"
+        required: false
+        default: ""
+  push:
+    branches: [main]
+    paths: ["radar/**", ".github/workflows/radar.yml"]
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: radar-auto
+  cancel-in-progress: false
+
+jobs:
+  rastreo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Recuperar historia de precios
+        uses: actions/cache/restore@v4
+        with:
+          path: radar/.hist
+          key: radar-hist-${{ github.run_id }}
+          restore-keys: radar-hist-
+      - name: Rastrear, puntuar y enviar al Radar
+        run: node radar/rastreo.mjs ${{ inputs.ciudad && format('--ciudad={0}', inputs.ciudad) || '' }}
+      - name: Guardar historia de precios
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: radar/.hist
+          key: radar-hist-${{ github.run_id }}
+      - name: Resumen
+        if: always()
+        run: |
+          for f in radar/salida/*.json; do
+            [ -f "$f" ] && node -e 'const o=require("./'"$f"'");const t=o.items.filter(x=>x.puntaje>=75).length;console.log(`${o.ciudad}: ${o.items.length} avisos al Radar · ${t} para contactar hoy · fuentes: ${o.fuentesOk.join(", ")}`)' >> "$GITHUB_STEP_SUMMARY"
+          done

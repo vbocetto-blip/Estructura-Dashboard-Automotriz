@@ -2,6 +2,8 @@
    Login: Cloudflare Access. Cada request trae un JWT firmado (Cf-Access-Jwt-Assertion) que se verifica aquí.
    Roles: admin ve y escribe todo; virtual solo las colecciones de Consignación virtual. */
 import { reconocer, TIPOS } from "../../public/js/catalogo-autos.js";
+import { ingestaRadar, verificarGitHub } from "../../lib/radar-auto.js";
+import { recibirIndice, rutasTasador, informePublico } from "../../lib/tasador.js";
 import { OPC as LW_OPC, perfilConsigna, puntaje as lwScore, normHorario, diasDisponibles, citaValida, ahoraChile, franjaDe } from "../../public/js/perfil-consigna.js";
 const VIRTUAL_RW = new Set(["virtual", "virtualLlamadas"]);
 const VIRTUAL_RO = new Set(["config/virtual", "config/jornada"]);
@@ -53,6 +55,41 @@ async function nuevaSesion(env, email) {
   await env.DB.prepare("INSERT INTO sesiones (token,email,expira,creada) VALUES (?,?,?,?)").bind(tok, email, exp, now()).run();
   return json({ ok: true }, 200, { "set-cookie": setCookie(tok, SES_DIAS * 86400) });
 }
+/* ---------- Seguridad v1 (28-nov-2026) ----------
+   - Primer acceso SOLO con link de invitación de un uso (expira en 48 h). Saber el correo ya no basta.
+   - Límite de intentos fallidos por IP (además del bloqueo por cuenta).
+   - Papelera: lo borrado se guarda completo y el admin lo puede recuperar. */
+const INV_HORAS = 48, IP_MAX_FALLOS = 20, IP_VENTANA_MIN = 15;
+let segListo = false;
+async function segInit(env) {
+  if (segListo) return;
+  for (const s of ["ALTER TABLE usuarios ADD COLUMN invite_hash TEXT", "ALTER TABLE usuarios ADD COLUMN invite_exp TEXT"]) {
+    try { await env.DB.prepare(s).run(); } catch {} // ya existe
+  }
+  await env.DB.batch([
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS papelera (n INTEGER PRIMARY KEY AUTOINCREMENT, col TEXT NOT NULL, id TEXT NOT NULL, data TEXT NOT NULL, borrado_en TEXT NOT NULL, borrado_por TEXT)"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS intentos (clave TEXT PRIMARY KEY, n INTEGER NOT NULL, hasta TEXT NOT NULL)")]);
+  segListo = true;
+}
+const tokHash = t => sha256hex("inv:" + t);
+async function nuevaInvitacion(env, email, origin) {
+  await segInit(env);
+  const tok = randHex(24), exp = new Date(Date.now() + INV_HORAS * 3600e3).toISOString();
+  await env.DB.prepare("UPDATE usuarios SET invite_hash=?, invite_exp=? WHERE email=?").bind(await tokHash(tok), exp, email).run();
+  return { link: `${origin}/?acceso=primer&inv=${tok}&correo=${encodeURIComponent(email)}`, expira: exp };
+}
+const ipClave = async request => "ip:" + (await sha256hex("ip:" + (request.headers.get("CF-Connecting-IP") || ""))).slice(0, 24);
+async function ipBloqueada(env, clave) {
+  await segInit(env);
+  const r = await env.DB.prepare("SELECT n FROM intentos WHERE clave=? AND hasta>?").bind(clave, now()).first();
+  return !!(r && r.n >= IP_MAX_FALLOS);
+}
+async function ipFallo(env, clave) {
+  const hasta = new Date(Date.now() + IP_VENTANA_MIN * 60e3).toISOString(), t = now();
+  await env.DB.prepare("INSERT INTO intentos (clave,n,hasta) VALUES (?,1,?) ON CONFLICT(clave) DO UPDATE SET n=CASE WHEN intentos.hasta<? THEN 1 ELSE intentos.n+1 END, hasta=CASE WHEN intentos.hasta<? THEN excluded.hasta ELSE intentos.hasta END").bind(clave, hasta, t, t).run();
+  if (Math.random() < 0.05) await env.DB.prepare("DELETE FROM intentos WHERE hasta<?").bind(t).run();
+}
+
 async function authRoutes(path, request, env) {
   if (request.method !== "POST") return null;
   if (path === "logout") {
@@ -63,21 +100,27 @@ async function authRoutes(path, request, env) {
   if (path !== "login" && path !== "primer-acceso") return null;
   let b; try { b = await request.json(); } catch { return json({ error: "json_invalido" }, 400); }
   const email = String(b.email || "").trim().toLowerCase(), pass = String(b.password || "");
-  const u = await env.DB.prepare("SELECT email,pass_hash,pass_salt,fallos,bloqueado_hasta FROM usuarios WHERE email=? AND activo=1").bind(email).first();
+  const ipk = await ipClave(request);
+  if (await ipBloqueada(env, ipk)) return json({ error: "bloqueado" }, 429);
+  const u = await env.DB.prepare("SELECT email,pass_hash,pass_salt,fallos,bloqueado_hasta,invite_hash,invite_exp FROM usuarios WHERE email=? AND activo=1").bind(email).first();
   const t = now();
   if (path === "primer-acceso") {
-    if (!u || u.pass_hash) return json({ error: "no_disponible" }, 400);
+    /* Solo con invitación válida: token correcto, no vencido y del mismo correo. */
+    const tok = String(b.token || "");
+    const okTok = /^[0-9a-f]{48}$/.test(tok) && u && !u.pass_hash && u.invite_hash && u.invite_exp > t && safeEq(await tokHash(tok), u.invite_hash);
+    if (!okTok) { await ipFallo(env, ipk); return json({ error: "no_disponible" }, 400); }
     if (pass.length < MIN_PASS) return json({ error: "clave_corta", min: MIN_PASS }, 400);
     const salt = randHex(16), h = await hashPass(pass, salt);
-    const r = await env.DB.prepare("UPDATE usuarios SET pass_hash=?, pass_salt=?, fallos=0, bloqueado_hasta=NULL WHERE email=? AND pass_hash IS NULL").bind(h, salt, email).run();
+    const r = await env.DB.prepare("UPDATE usuarios SET pass_hash=?, pass_salt=?, fallos=0, bloqueado_hasta=NULL, invite_hash=NULL, invite_exp=NULL WHERE email=? AND pass_hash IS NULL AND invite_hash=?").bind(h, salt, email, u.invite_hash).run();
     if (!r.meta.changes) return json({ error: "no_disponible" }, 400);
     await env.DB.prepare("INSERT INTO auditoria (cuando,email,accion) VALUES (?,?,?)").bind(t, email, "primer_acceso").run();
     return nuevaSesion(env, email);
   }
-  if (!u || !u.pass_hash) { await hashPass(pass || "x", "00".repeat(16)); return json({ error: "credenciales" }, 401); }
+  if (!u || !u.pass_hash) { await hashPass(pass || "x", "00".repeat(16)); await ipFallo(env, ipk); return json({ error: "credenciales" }, 401); }
   if (u.bloqueado_hasta && u.bloqueado_hasta > t) return json({ error: "bloqueado", hasta: u.bloqueado_hasta }, 429);
   const h = await hashPass(pass, u.pass_salt);
   if (!safeEq(h, u.pass_hash)) {
+    await ipFallo(env, ipk);
     const f = (u.fallos || 0) + 1, lock = f >= 8 ? new Date(Date.now() + 15 * 60e3).toISOString() : null;
     await env.DB.prepare("UPDATE usuarios SET fallos=?, bloqueado_hasta=? WHERE email=?").bind(lock ? 0 : f, lock, email).run();
     return json({ error: "credenciales" }, 401);
@@ -94,7 +137,7 @@ async function authRoutes(path, request, env) {
    Recibe solo lo necesario para tasar y contactar, exige consentimiento explícito y limita envíos por IP (guardada como hash diario, nunca en claro). */
 const LW_TXT = (v, n = 80) => String(v ?? "").replace(/[\u0000-\u001f<>]/g, " ").trim().slice(0, n);
 async function sha256hex(t) { return hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t))); }
-async function leadConsigna(request, env) {
+async function leadConsigna(request, env, ctx) {
   let b; try { b = await request.json(); } catch { return json({ error: "json_invalido" }, 400); }
   if (b.web) return json({ ok: true });                      // trampa para bots: campo oculto
   if (b.acepta !== true) return json({ error: "falta_consentimiento" }, 400);
@@ -143,6 +186,8 @@ async function leadConsigna(request, env) {
     ...(cita ? [env.DB.prepare("INSERT INTO docs (col,id,data,version,updated_at,updated_by,deleted) VALUES ('agenda',?,?,1,?,?,0)").bind(id, JSON.stringify({
       ...cita, leadId: id, nombre: d.nombre, tel: d.tel, auto: [d.marca, d.modelo, d.anio].filter(Boolean).join(" "), etiqueta: d.etiqueta, perfil: d.perfil && d.perfil.interno ? d.perfil.interno.nombre : "",
       origen: "Formulario web", estado: "Por confirmar", creadoEn: t }), t, "formulario")] : [])]);
+  const aviso = notificar(env, "presencial", { title: "🚗 Lead nuevo de consignación", body: `${d.nombre} · ${[d.marca, d.modelo, d.anio].filter(Boolean).join(" ")}${cita ? ` · ${cita.tipo} ${cita.fecha.slice(8)}/${cita.fecha.slice(5, 7)} ${cita.hora}` : ""} · llámalo ya`, url: "/?v=formulario", tag: "lw-" + id });
+  if (ctx && ctx.waitUntil) ctx.waitUntil(aviso); else await aviso;
   return json({ ok: true });
 }
 
@@ -213,6 +258,234 @@ async function agendaPublica(env) {
   return json({ ahora, duracion: cfg.duracion, dias: diasDisponibles(cfg, ahora, tomados) });
 }
 
+/* ---------- Notificaciones push (app instalada) ----------
+   Web Push estándar (RFC 8291 aes128gcm + VAPID RFC 8292) con WebCrypto, sin librerías.
+   Las claves VAPID se generan solas la primera vez y viven en una tabla propia (push_cfg) que la API de documentos nunca expone.
+   Pages no tiene tareas programadas: los recordatorios con hora se revisan en un "barrido" que corre con la actividad del equipo
+   (latidos del panel) y, si se configura, con un cron externo que llama a /api/push/barrido?k=TOKEN. */
+let pushListo = false;
+async function pushInit(env) {
+  if (pushListo) return;
+  await env.DB.batch([
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS push_cfg (k TEXT PRIMARY KEY, v TEXT NOT NULL)"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS push_subs (endpoint TEXT PRIMARY KEY, email TEXT NOT NULL, p256dh TEXT NOT NULL, auth TEXT NOT NULL, ua TEXT, creada TEXT NOT NULL, ultima_ok TEXT, fallos INTEGER NOT NULL DEFAULT 0)"),
+    env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_push_subs_email ON push_subs(email)"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS push_log (clave TEXT PRIMARY KEY, cuando TEXT NOT NULL)")]);
+  pushListo = true;
+}
+const u8 = a => a instanceof Uint8Array ? a : new Uint8Array(a);
+const b64uEnc = b => btoa(String.fromCharCode(...u8(b))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const concat = (...xs) => { const n = xs.reduce((t, x) => t + x.length, 0), o = new Uint8Array(n); let i = 0; for (const x of xs) { o.set(x, i); i += x.length; } return o; };
+async function pushCfg(env, k) { const r = await env.DB.prepare("SELECT v FROM push_cfg WHERE k=?").bind(k).first(); return r ? r.v : null; }
+async function vapid(env) {
+  await pushInit(env);
+  let pub = await pushCfg(env, "vapid_pub"), prv = await pushCfg(env, "vapid_prv");
+  if (!pub || !prv) {
+    const kp = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
+    pub = b64uEnc(await crypto.subtle.exportKey("raw", kp.publicKey));
+    prv = JSON.stringify(await crypto.subtle.exportKey("jwk", kp.privateKey));
+    await env.DB.batch([
+      env.DB.prepare("INSERT OR IGNORE INTO push_cfg (k,v) VALUES ('vapid_pub',?)").bind(pub),
+      env.DB.prepare("INSERT OR IGNORE INTO push_cfg (k,v) VALUES ('vapid_prv',?)").bind(prv),
+      env.DB.prepare("INSERT OR IGNORE INTO push_cfg (k,v) VALUES ('cron_token',?)").bind(randHex(24))]);
+    pub = await pushCfg(env, "vapid_pub"); prv = await pushCfg(env, "vapid_prv");
+  }
+  return { pub, key: await crypto.subtle.importKey("jwk", JSON.parse(prv), { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]) };
+}
+async function vapidJwt(v, endpoint) {
+  const enc = o => b64uEnc(new TextEncoder().encode(JSON.stringify(o)));
+  const aud = new URL(endpoint).origin, body = enc({ typ: "JWT", alg: "ES256" }) + "." + enc({ aud, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: "mailto:ecosistemapulsomotor@gmail.com" });
+  const sig = await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, v.key, new TextEncoder().encode(body));
+  return body + "." + b64uEnc(sig);
+}
+async function hkdf(salt, ikm, info, bits) {
+  const k = await crypto.subtle.importKey("raw", ikm, "HKDF", false, ["deriveBits"]);
+  return u8(await crypto.subtle.deriveBits({ name: "HKDF", hash: "SHA-256", salt, info }, k, bits));
+}
+async function cifrar(sub, texto) {
+  const uaPub = b64u(sub.p256dh), authSec = b64u(sub.auth), te = new TextEncoder();
+  const eph = await crypto.subtle.generateKey({ name: "ECDH", namedCurve: "P-256" }, true, ["deriveBits"]);
+  const asPub = u8(await crypto.subtle.exportKey("raw", eph.publicKey));
+  const uaKey = await crypto.subtle.importKey("raw", uaPub, { name: "ECDH", namedCurve: "P-256" }, false, []);
+  const shared = u8(await crypto.subtle.deriveBits({ name: "ECDH", public: uaKey }, eph.privateKey, 256));
+  const ikm = await hkdf(authSec, shared, concat(te.encode("WebPush: info\0"), uaPub, asPub), 256);
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const cek = await hkdf(salt, ikm, te.encode("Content-Encoding: aes128gcm\0"), 128);
+  const nonce = await hkdf(salt, ikm, te.encode("Content-Encoding: nonce\0"), 96);
+  const k = await crypto.subtle.importKey("raw", cek, "AES-GCM", false, ["encrypt"]);
+  const ct = u8(await crypto.subtle.encrypt({ name: "AES-GCM", iv: nonce }, k, concat(te.encode(texto), new Uint8Array([2]))));
+  return concat(salt, new Uint8Array([0, 0, 16, 0]), new Uint8Array([asPub.length]), asPub, ct);
+}
+async function enviarA(env, v, sub, msg) {
+  try {
+    const r = await fetch(sub.endpoint, { method: "POST", body: await cifrar(sub, JSON.stringify(msg)), headers: {
+      "Authorization": `vapid t=${await vapidJwt(v, sub.endpoint)}, k=${v.pub}`, "Content-Encoding": "aes128gcm",
+      "Content-Type": "application/octet-stream", "TTL": "86400", "Urgency": msg.urgente === false ? "normal" : "high" } });
+    if (r.status === 404 || r.status === 410) { await env.DB.prepare("DELETE FROM push_subs WHERE endpoint=?").bind(sub.endpoint).run(); return false; }
+    if (r.ok) { await env.DB.prepare("UPDATE push_subs SET ultima_ok=?, fallos=0 WHERE endpoint=?").bind(now(), sub.endpoint).run(); return true; }
+    await env.DB.prepare("UPDATE push_subs SET fallos=fallos+1 WHERE endpoint=?").bind(sub.endpoint).run(); return false;
+  } catch { return false; }
+}
+/* para: "equipo" (admin + equipo + virtual activos), "presencial" (admin + equipo), un correo, o una lista de correos. excepto: correo que no recibe (quien hizo la acción). */
+async function notificar(env, para, msg, excepto) {
+  try {
+    const v = await vapid(env);
+    let rs;
+    if (para === "equipo" || para === "presencial") {
+      const roles = para === "equipo" ? "('admin','equipo','virtual')" : "('admin','equipo')";
+      rs = await env.DB.prepare(`SELECT s.* FROM push_subs s JOIN usuarios u ON u.email=s.email WHERE u.activo=1 AND u.rol IN ${roles}`).all();
+    } else {
+      const lista = (Array.isArray(para) ? para : [para]).map(x => String(x).toLowerCase()).filter(Boolean);
+      if (!lista.length) return 0;
+      rs = await env.DB.prepare(`SELECT s.* FROM push_subs s JOIN usuarios u ON u.email=s.email WHERE u.activo=1 AND s.email IN (${lista.map(() => "?").join(",")})`).bind(...lista).all();
+    }
+    const subs = (rs.results || []).filter(s => !excepto || s.email !== String(excepto).toLowerCase());
+    const ok = await Promise.all(subs.map(s => enviarA(env, v, s, msg)));
+    return ok.filter(Boolean).length;
+  } catch { return 0; }
+}
+/* Marca una clave como enviada; devuelve false si ya estaba (evita repetir el mismo recordatorio). */
+async function unaVez(env, clave) {
+  const r = await env.DB.prepare("INSERT OR IGNORE INTO push_log (clave,cuando) VALUES (?,?)").bind(clave, now()).run();
+  return !!(r.meta && r.meta.changes);
+}
+const chileAhora = () => { const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: "America/Santiago", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date()).map(x => [x.type, x.value])); return { dia: `${p.year}-${p.month}-${p.day}`, hm: `${p.hour === "24" ? "00" : p.hour}:${p.minute}` }; };
+const minDe = hm => { const [h, m] = String(hm || "").split(":").map(Number); return h * 60 + m; };
+const autoTxt = d => [d.marca, d.modelo, d.anio].filter(Boolean).join(" ");
+let ultimoBarrido = 0;
+async function barrido(env, forzar) {
+  if (!forzar && Date.now() - ultimoBarrido < 120e3) return { saltado: true };
+  ultimoBarrido = Date.now();
+  await pushInit(env);
+  const { dia, hm } = chileAhora(), ahoraMin = minDe(hm), hecho = [];
+  /* 1) Tasaciones que empiezan en la próxima hora */
+  const citas = await env.DB.prepare(`SELECT id, data FROM docs WHERE col='agenda' AND deleted=0 AND json_extract(data,'$.fecha')=? AND ${AG_ACTIVA}`).bind(dia).all();
+  for (const r of citas.results || []) {
+    let c; try { c = JSON.parse(r.data); } catch { continue; }
+    const falta = minDe(c.hora) - ahoraMin;
+    if (falta > 0 && falta <= 60 && await unaVez(env, "cita1h:" + r.id + ":" + c.fecha + c.hora)) {
+      await notificar(env, "presencial", { title: `⏰ ${c.tipo || "Tasación"} en ${falta} min`, body: `${c.hora} · ${c.nombre || "Cliente"} · ${c.auto || ""}`.trim(), url: "/?v=agenda", tag: "cita-" + r.id });
+      hecho.push("cita " + r.id);
+    }
+  }
+  /* 2) Leads del formulario sin contactar después de 15 min */
+  const lw = await env.DB.prepare("SELECT id, data FROM docs WHERE col='leadsWeb' AND deleted=0 AND updated_at>? AND json_extract(data,'$.contactadoEn') IS NULL").bind(new Date(Date.now() - 864e5).toISOString()).all();
+  for (const r of lw.results || []) {
+    let d; try { d = JSON.parse(r.data); } catch { continue; }
+    const min = (Date.now() - Date.parse(d.creadoEn || 0)) / 60e3;
+    if (d.estado && d.estado !== "Nuevo") continue;
+    if (min >= 15 && min < 24 * 60 && await unaVez(env, "lw15:" + r.id)) {
+      await notificar(env, "presencial", { title: "⚠️ Lead sin contactar hace " + Math.round(min) + " min", body: `${d.nombre || "Cliente"} · ${autoTxt(d)} · llámalo ahora`, url: "/?v=formulario", tag: "lw-" + r.id });
+      hecho.push("lead " + r.id);
+    }
+  }
+  /* 3) Lista de la mañana (8:30, lunes a sábado): avisos para contactar hoy */
+  const dow = new Date(dia + "T12:00:00Z").getUTCDay();
+  if (dow !== 0 && ahoraMin >= minDe("08:30") && ahoraMin < minDe("13:00")) {
+    const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM docs WHERE col IN ('radar','virtual') AND deleted=0 AND json_extract(data,'$.nivel') IS NULL AND COALESCE(json_extract(data,'$.noContactar'),0)=0 AND CAST(json_extract(data,'$.puntaje') AS REAL)>=75 AND json_extract(data,'$.asignado') IS NULL").first();
+    if (n && n.n > 0 && await unaVez(env, "dia830:" + dia)) {
+      await notificar(env, "equipo", { title: `☀️ ${n.n} aviso${n.n === 1 ? "" : "s"} para contactar hoy`, body: "Entra al Radar y toma los tuyos antes de que se enfríen.", url: "/?v=radar", tag: "dia-" + dia });
+      hecho.push("manana");
+    }
+  }
+  /* 4) Aviso tomado hace más de 4 h sin gestión: avisa a quien lo tomó */
+  const tom = await env.DB.prepare("SELECT d.id, d.data, u.email FROM docs d JOIN usuarios u ON u.nombre=json_extract(d.data,'$.asignado') AND u.activo=1 WHERE d.col IN ('radar','virtual') AND d.deleted=0 AND json_extract(d.data,'$.nivel') IS NULL AND json_extract(d.data,'$.asignadoEn')<?").bind(new Date(Date.now() - 4 * 3600e3).toISOString()).all();
+  for (const r of tom.results || []) {
+    let d; try { d = JSON.parse(r.data); } catch { continue; }
+    if (Date.now() - Date.parse(d.asignadoEn) > 24 * 3600e3) continue;
+    if (await unaVez(env, "tom4h:" + r.id + ":" + d.asignadoEn)) {
+      await notificar(env, r.email, { title: "⏳ Aviso tomado sin gestión", body: `${autoTxt(d)} lleva 4 h tomado. Llámalo o suéltalo para que otro lo trabaje.`, url: "/?v=radar", tag: "tom-" + r.id });
+      hecho.push("tomado " + r.id);
+    }
+  }
+  if (Math.random() < 0.05) await env.DB.prepare("DELETE FROM push_log WHERE cuando<?").bind(new Date(Date.now() - 30 * 864e5).toISOString()).run();
+  return { ok: true, dia, hm, hecho };
+}
+
+/* ---------- Bandeja de fotos por vehículo ----------
+   Hoy las fotos viven en D1 (tabla fotos, columna data). Si se agrega un bucket R2 con binding FOTOS en wrangler.toml,
+   las fotos nuevas se guardan solas en R2 y las antiguas se siguen sirviendo desde D1, sin migración obligatoria.
+   Nunca pasan por /api/changes: se piden aparte, solo cuando alguien abre la bandeja. */
+let fotosListo = false;
+async function fotosInit(env) {
+  if (fotosListo) return;
+  await env.DB.batch([
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS fotos (id TEXT PRIMARY KEY, auto_id TEXT NOT NULL, orden INTEGER NOT NULL DEFAULT 0, toma TEXT, portada INTEGER NOT NULL DEFAULT 0, mime TEXT NOT NULL, bytes INTEGER NOT NULL, w INTEGER, h INTEGER, data BLOB, en_r2 INTEGER NOT NULL DEFAULT 0, creada TEXT NOT NULL, por TEXT)"),
+    env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_fotos_auto ON fotos(auto_id, orden)")]);
+  fotosListo = true;
+}
+const FOTO_MAX = 1900000;
+const tipoImg = b => b[0] === 0xff && b[1] === 0xd8 ? "image/jpeg" : b[0] === 0x89 && b[1] === 0x50 ? "image/png" : b[8] === 0x57 && b[9] === 0x45 && b[10] === 0x42 && b[11] === 0x50 ? "image/webp" : null;
+const fotoMeta = r => ({ id: r.id, auto: r.auto_id, orden: r.orden, toma: r.toma || "", portada: !!r.portada, bytes: r.bytes, w: r.w, h: r.h, creada: r.creada, por: r.por });
+async function fotosRoutes(path, request, env, u, url) {
+  if (u.rol !== "admin" && u.rol !== "equipo") return json({ error: "sin_permiso" }, 403);
+  await fotosInit(env);
+  const sel = "SELECT id,auto_id,orden,toma,portada,mime,bytes,w,h,creada,por FROM fotos";
+  if (path === "fotos/resumen" && request.method === "GET") {
+    const rs = await env.DB.prepare("SELECT auto_id, COUNT(*) AS n, MAX(CASE WHEN portada=1 THEN id END) AS portada, MIN(CASE WHEN orden=0 THEN id END) AS primera FROM fotos GROUP BY auto_id").all();
+    return json({ autos: Object.fromEntries((rs.results || []).map(r => [r.auto_id, { n: r.n, portada: r.portada || r.primera }])), r2: !!env.FOTOS });
+  }
+  if (path === "fotos" && request.method === "GET") {
+    const a = url.searchParams.get("auto") || "";
+    if (!validName(a)) return json({ error: "ruta_invalida" }, 400);
+    const rs = await env.DB.prepare(sel + " WHERE auto_id=? ORDER BY orden, creada").bind(a).all();
+    return json({ fotos: (rs.results || []).map(fotoMeta) });
+  }
+  if (path === "fotos/subir" && request.method === "POST") {
+    const a = url.searchParams.get("auto") || "", toma = String(url.searchParams.get("toma") || "").slice(0, 40);
+    if (!validName(a)) return json({ error: "ruta_invalida" }, 400);
+    const buf = await request.arrayBuffer(), b = new Uint8Array(buf);
+    if (!b.length || b.length > FOTO_MAX) return json({ error: "muy_grande" }, 413);
+    const mime = tipoImg(b); if (!mime) return json({ error: "no_es_imagen" }, 400);
+    const cnt = await env.DB.prepare("SELECT COUNT(*) AS n FROM fotos WHERE auto_id=?").bind(a).first();
+    if (cnt && cnt.n >= 60) return json({ error: "limite_fotos" }, 400);
+    const id = "f_" + Date.now().toString(36) + randHex(4), t = now();
+    const w = Math.min(20000, parseInt(url.searchParams.get("w"), 10) || 0) || null, h = Math.min(20000, parseInt(url.searchParams.get("h"), 10) || 0) || null;
+    const enR2 = !!env.FOTOS;
+    if (enR2) await env.FOTOS.put("fotos/" + a + "/" + id, buf, { httpMetadata: { contentType: mime } });
+    /* Orden y portada se calculan dentro del mismo INSERT: dos subidas simultáneas no chocan. */
+    const ins = await env.DB.prepare("INSERT INTO fotos (id,auto_id,orden,toma,portada,mime,bytes,w,h,data,en_r2,creada,por) VALUES (?1,?2,(SELECT COALESCE(MAX(orden),-1)+1 FROM fotos WHERE auto_id=?2),?3,CASE WHEN EXISTS(SELECT 1 FROM fotos WHERE auto_id=?2) THEN 0 ELSE 1 END,?4,?5,?6,?7,?8,?9,?10,?11) RETURNING orden, portada")
+      .bind(id, a, toma, mime, b.length, w, h, enR2 ? null : buf, enR2 ? 1 : 0, t, u.email).first();
+    return json({ ok: true, foto: fotoMeta({ id, auto_id: a, orden: ins ? ins.orden : 0, toma, portada: ins ? ins.portada : 0, bytes: b.length, w, h, creada: t, por: u.email }) });
+  }
+  if (path === "fotos/orden" && request.method === "POST") {
+    let bd; try { bd = await request.json(); } catch { return json({ error: "json_invalido" }, 400); }
+    const a = String(bd.auto || ""), ids = Array.isArray(bd.orden) ? bd.orden.filter(validName).slice(0, 80) : [];
+    if (!validName(a)) return json({ error: "ruta_invalida" }, 400);
+    const st = ids.map((id, i) => env.DB.prepare("UPDATE fotos SET orden=? WHERE id=? AND auto_id=?").bind(i, id, a));
+    if (bd.portada && validName(bd.portada)) st.push(env.DB.prepare("UPDATE fotos SET portada=CASE WHEN id=? THEN 1 ELSE 0 END WHERE auto_id=?").bind(bd.portada, a));
+    if (st.length) await env.DB.batch(st);
+    return json({ ok: true });
+  }
+  if (path === "fotos/toma" && request.method === "POST") {
+    let bd; try { bd = await request.json(); } catch { return json({ error: "json_invalido" }, 400); }
+    if (!validName(bd.id)) return json({ error: "ruta_invalida" }, 400);
+    await env.DB.prepare("UPDATE fotos SET toma=? WHERE id=?").bind(String(bd.toma || "").slice(0, 40), bd.id).run();
+    return json({ ok: true });
+  }
+  const m = path.match(/^fotos\/(img|borrar)\/([A-Za-z0-9_]{4,60})$/);
+  if (m && m[1] === "img" && request.method === "GET") {
+    const r = await env.DB.prepare("SELECT auto_id,mime,data,en_r2 FROM fotos WHERE id=?").bind(m[2]).first();
+    if (!r) return json({ error: "no_encontrado" }, 404);
+    let body = null;
+    if (r.en_r2 && env.FOTOS) { const o = await env.FOTOS.get("fotos/" + r.auto_id + "/" + m[2]); body = o ? o.body : null; }
+    else if (r.data) body = r.data instanceof ArrayBuffer ? r.data : new Uint8Array(r.data);
+    if (!body) return json({ error: "no_encontrado" }, 404);
+    return new Response(body, { headers: { "content-type": r.mime, "cache-control": "private, max-age=31536000, immutable", "x-content-type-options": "nosniff" } });
+  }
+  if (m && m[1] === "borrar" && request.method === "POST") {
+    const r = await env.DB.prepare("SELECT auto_id,portada,en_r2 FROM fotos WHERE id=?").bind(m[2]).first();
+    if (!r) return json({ ok: true });
+    if (r.en_r2 && env.FOTOS) await env.FOTOS.delete("fotos/" + r.auto_id + "/" + m[2]);
+    await env.DB.batch([
+      env.DB.prepare("DELETE FROM fotos WHERE id=?").bind(m[2]),
+      env.DB.prepare("INSERT INTO auditoria (cuando,email,accion,col,id) VALUES (?,?,?,?,?)").bind(now(), u.email, "foto_borrada", "fotos", m[2])]);
+    if (r.portada) await env.DB.prepare("UPDATE fotos SET portada=1 WHERE id=(SELECT id FROM fotos WHERE auto_id=? ORDER BY orden LIMIT 1)").bind(r.auto_id).run();
+    return json({ ok: true });
+  }
+  return json({ error: "no_encontrado" }, 404);
+}
+
 function canRead(rol, col, id) {
   if (rol === "admin" || rol === "equipo") return true;
   return VIRTUAL_RW.has(col) || VIRTUAL_RO.has(`${col}/${id}`);
@@ -226,8 +499,14 @@ const validName = s => typeof s === "string" && /^[A-Za-z0-9_\-.:@+~]{1,200}$/.t
 
 export async function onRequest(ctx) {
   const { request, env, params } = ctx;
-  if ((params.path || []).join("/") === "lead-consigna" && request.method === "POST") return leadConsigna(request, env);
+  if ((params.path || []).join("/") === "lead-consigna" && request.method === "POST") return leadConsigna(request, env, ctx);
+  if ((params.path || []).join("/") === "push/barrido") { await pushInit(env); const tk = await pushCfg(env, "cron_token"); if (!tk || !safeEq(String(new URL(request.url).searchParams.get("k") || ""), tk)) return json({ error: "sin_permiso" }, 403); return json(await barrido(env, true)); }
   if ((params.path || []).join("/") === "mercado" && request.method === "GET") return mercadoPublico(request, env);
+  /* Radar automático: lo llama el rastreo diario de GitHub Actions con un token OIDC firmado (ver lib/radar-auto.js). */
+  if ((params.path || []).join("/") === "radar/ingesta") return ingestaRadar(request, env);
+  /* Tasador Pulso: índice de mercado (desde el rastreo diario, OIDC) e informe público para el dueño (sin datos personales). */
+  if ((params.path || []).join("/") === "tasador/indice") return recibirIndice(request, env, verificarGitHub);
+  if ((params.path || []).join("/") === "informe" && request.method === "GET") return informePublico(request, env);
   if ((params.path || []).join("/") === "agenda-libre" && request.method === "GET") return agendaPublica(env);
   const ar = await authRoutes((params.path || []).join("/"), request, env);
   if (ar) return ar;
@@ -242,12 +521,48 @@ export async function onRequest(ctx) {
   const verEquipo = async () => { if (u.rol === "admin") return true; try { const r = await env.DB.prepare("SELECT json_extract(data,'$.verEquipo') AS v FROM docs WHERE col='config' AND id='jornada' AND deleted=0").first(); return !!(r && r.v && JSON.parse(r.v).map(x => String(x).toLowerCase()).includes(u.email.toLowerCase())); } catch { return false; } };
   if (path === "me") return json({ email: u.email, nombre: u.nombre, rol: u.rol, verEquipo: await verEquipo() });
 
+  if (path === "fotos" || path.startsWith("fotos/")) return fotosRoutes(path, request, env, u, url);
+  if (path.startsWith("tasador/")) {
+    if (u.rol !== "admin" && u.rol !== "equipo") return json({ error: "sin_permiso" }, 403);
+    return rutasTasador(path, request, env, u, url);
+  }
+
+  /* Notificaciones: clave pública, suscribir/desuscribir, prueba y estado (admin ve cuántos dispositivos hay y el token del cron). */
+  if (path.startsWith("push/")) {
+    const v = await vapid(env);
+    if (path === "push/key") return json({ key: v.pub });
+    if (path === "push/subscribe" && request.method === "POST") {
+      let b; try { b = await request.json(); } catch { return json({ error: "json_invalido" }, 400); }
+      const ep = String(b.endpoint || ""), k = b.keys || {};
+      if (!/^https:\/\/[^\s]{10,900}$/.test(ep) || !/^[A-Za-z0-9_-]{80,100}$/.test(k.p256dh || "") || !/^[A-Za-z0-9_-]{16,30}$/.test(k.auth || "")) return json({ error: "suscripcion_invalida" }, 400);
+      await env.DB.prepare("INSERT INTO push_subs (endpoint,email,p256dh,auth,ua,creada) VALUES (?,?,?,?,?,?) ON CONFLICT(endpoint) DO UPDATE SET email=excluded.email, p256dh=excluded.p256dh, auth=excluded.auth, ua=excluded.ua, fallos=0").bind(ep, u.email, k.p256dh, k.auth, String(request.headers.get("user-agent") || "").slice(0, 160), now()).run();
+      return json({ ok: true });
+    }
+    if (path === "push/unsubscribe" && request.method === "POST") {
+      let b = {}; try { b = await request.json(); } catch {}
+      await env.DB.prepare("DELETE FROM push_subs WHERE endpoint=? AND email=?").bind(String(b.endpoint || ""), u.email).run();
+      return json({ ok: true });
+    }
+    if (path === "push/test" && request.method === "POST") {
+      const n = await notificar(env, u.email, { title: "✅ Notificaciones activas", body: `Hola ${String(u.nombre || "").split(" ")[0]}, así te avisaremos de leads, citas y avisos para contactar.`, url: "/" });
+      return json({ ok: true, enviados: n });
+    }
+    if (path === "push/estado" && request.method === "GET") {
+      const mio = await env.DB.prepare("SELECT COUNT(*) AS n FROM push_subs WHERE email=?").bind(u.email).first();
+      if (u.rol !== "admin") return json({ mios: mio ? mio.n : 0 });
+      const rs = await env.DB.prepare("SELECT u.nombre, u.email, COUNT(s.endpoint) AS n FROM usuarios u LEFT JOIN push_subs s ON s.email=u.email WHERE u.activo=1 GROUP BY u.email ORDER BY u.nombre").all();
+      return json({ mios: mio ? mio.n : 0, equipo: rs.results || [], cron: url.origin + "/api/push/barrido?k=" + (await pushCfg(env, "cron_token")) });
+    }
+    return json({ error: "no_encontrado" }, 404);
+  }
+
   /* Prueba de rendimiento: un latido por minuto activo (pestaña visible + interacción reciente). Solo minuto sí/no, sin contenido. */
   if (path === "latido" && request.method === "POST") {
     const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: "America/Santiago", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date()).map(x => [x.type, x.value]));
     let pag = "", est = "activo"; try { const b = await request.json(); pag = String(b.pagina || "").slice(0, 20); if (["activo", "gestion", "presente"].includes(b.estado)) est = b.estado; } catch {}
     /* Un minuto guarda su mejor estado: gestión (llamando o escribiendo) > activo (usando el panel) > presente (panel abierto sin uso). */
     await env.DB.prepare("INSERT INTO actividad (email,dia,minuto,pagina,estado) VALUES (?,?,?,?,?) ON CONFLICT(email,dia,minuto) DO UPDATE SET estado = CASE WHEN (CASE excluded.estado WHEN 'gestion' THEN 3 WHEN 'activo' THEN 2 ELSE 1 END) > (CASE coalesce(actividad.estado,'activo') WHEN 'gestion' THEN 3 WHEN 'activo' THEN 2 ELSE 1 END) THEN excluded.estado ELSE coalesce(actividad.estado,'activo') END").bind(u.email, `${p.year}-${p.month}-${p.day}`, `${p.hour === "24" ? "00" : p.hour}:${p.minute}`, pag, est).run();
+    ctx.waitUntil(barrido(env).catch(() => {}));
     return json({ ok: true });
   }
   /* Reloj: cada persona ve sus minutos; el administrador puede ver a cualquiera o el resumen del equipo. */
@@ -273,11 +588,23 @@ export async function onRequest(ctx) {
     return json({ filas: rs.results });
   }
 
-  if (path === "usuarios" || path === "usuarios/reset") {
+  if (path === "usuarios" || path === "usuarios/reset" || path === "usuarios/invitar") {
     if (u.rol !== "admin") return json({ error: "sin_permiso" }, 403);
+    await segInit(env);
     if (request.method === "GET" && path === "usuarios") {
-      const rs = await env.DB.prepare("SELECT email,nombre,rol,activo,(pass_hash IS NOT NULL) AS tiene_clave FROM usuarios ORDER BY rol,email").all();
+      const rs = await env.DB.prepare("SELECT email,nombre,rol,activo,(pass_hash IS NOT NULL) AS tiene_clave, (invite_exp IS NOT NULL AND invite_exp>?) AS invitado FROM usuarios ORDER BY rol,email").bind(now()).all();
       return json({ usuarios: rs.results });
+    }
+    if (request.method === "POST" && path === "usuarios/invitar") {
+      let b; try { b = await request.json(); } catch { return json({ error: "json_invalido" }, 400); }
+      const em = String(b.email || "").trim().toLowerCase();
+      const x = await env.DB.prepare("SELECT activo,pass_hash FROM usuarios WHERE email=?").bind(em).first();
+      if (!x) return json({ error: "no_existe" }, 404);
+      if (!x.activo) return json({ error: "inactivo" }, 400);
+      if (x.pass_hash) return json({ error: "ya_tiene_clave" }, 400);
+      const inv = await nuevaInvitacion(env, em, url.origin);
+      await env.DB.prepare("INSERT INTO auditoria (cuando,email,accion,id) VALUES (?,?,?,?)").bind(now(), u.email, "invitacion", em).run();
+      return json({ ok: true, ...inv });
     }
     if (request.method === "POST") {
       let b; try { b = await request.json(); } catch { return json({ error: "json_invalido" }, 400); }
@@ -289,14 +616,19 @@ export async function onRequest(ctx) {
           env.DB.prepare("UPDATE usuarios SET pass_hash=NULL, pass_salt=NULL, fallos=0, bloqueado_hasta=NULL WHERE email=?").bind(em),
           env.DB.prepare("DELETE FROM sesiones WHERE email=?").bind(em),
           env.DB.prepare("INSERT INTO auditoria (cuando,email,accion,id) VALUES (?,?,?,?)").bind(t, u.email, "reset_clave", em)]);
-        return json({ ok: true });
+        return json({ ok: true, ...(await nuevaInvitacion(env, em, url.origin)) });
       }
       const rol = ["admin", "equipo", "virtual"].includes(b.rol) ? b.rol : "virtual", nombre = String(b.nombre || "").trim().slice(0, 60) || em, activo = b.activo === false ? 0 : 1;
       if (em === u.email && (rol !== "admin" || !activo)) return json({ error: "no_puedes_quitarte_admin" }, 400);
       await env.DB.batch([
         env.DB.prepare("INSERT INTO usuarios (email,nombre,rol,activo,creado_en) VALUES (?,?,?,?,?) ON CONFLICT(email) DO UPDATE SET nombre=excluded.nombre, rol=excluded.rol, activo=excluded.activo").bind(em, nombre, rol, activo, t),
         ...(activo ? [] : [env.DB.prepare("DELETE FROM sesiones WHERE email=?").bind(em)]),
-        env.DB.prepare("INSERT INTO auditoria (cuando,email,accion,id) VALUES (?,?,?,?)").bind(t, u.email, "usuario_" + rol + (activo ? "" : "_inactivo"), em)]);
+        env.DB.prepare("INSERT INTO auditoria (cuando,email,accion,id) VALUES (?,?,?,?)").bind(t, u.email, "usuario_" + rol + (activo ? "" : "_inactivo"), em),
+        /* Al desactivar, cualquier invitación pendiente deja de servir. */
+        ...(activo ? [] : [env.DB.prepare("UPDATE usuarios SET invite_hash=NULL, invite_exp=NULL WHERE email=?").bind(em)])]);
+      /* Persona activa sin contraseña: se entrega su link de invitación para enviárselo. */
+      const y = activo ? await env.DB.prepare("SELECT pass_hash FROM usuarios WHERE email=?").bind(em).first() : null;
+      if (y && !y.pass_hash) return json({ ok: true, ...(await nuevaInvitacion(env, em, url.origin)) });
       return json({ ok: true });
     }
   }
@@ -306,6 +638,26 @@ export async function onRequest(ctx) {
     const rs = await env.DB.prepare("SELECT col,id,data,version,updated_at,deleted FROM docs WHERE updated_at > ? ORDER BY updated_at LIMIT 2000").bind(since).all();
     const rows = rs.results.filter(r => canRead(u.rol, r.col, r.id)).map(r => ({ col: r.col, id: r.id, v: r.version, t: r.updated_at, del: !!r.deleted, data: r.deleted ? null : JSON.parse(r.data) }));
     return json({ rows, more: rs.results.length === 2000, serverTime: now() });
+  }
+
+  /* Papelera (solo admin): ver lo borrado y recuperarlo. */
+  if (path === "papelera" || path === "papelera/restaurar") {
+    if (u.rol !== "admin") return json({ error: "sin_permiso" }, 403);
+    await segInit(env);
+    if (request.method === "GET") {
+      const rs = await env.DB.prepare("SELECT n,col,id,borrado_en,borrado_por,substr(data,1,300) AS muestra FROM papelera ORDER BY n DESC LIMIT 200").all();
+      return json({ items: rs.results || [] });
+    }
+    if (request.method === "POST" && path === "papelera/restaurar") {
+      let b; try { b = await request.json(); } catch { return json({ error: "json_invalido" }, 400); }
+      const p = await env.DB.prepare("SELECT col,id,data FROM papelera WHERE n=?").bind(parseInt(b.n, 10) || 0).first();
+      if (!p) return json({ error: "no_encontrado" }, 404);
+      const t = now();
+      await env.DB.batch([
+        env.DB.prepare("INSERT INTO docs (col,id,data,version,updated_at,updated_by,deleted) VALUES (?,?,?,1,?,?,0) ON CONFLICT(col,id) DO UPDATE SET data=excluded.data, version=docs.version+1, updated_at=excluded.updated_at, updated_by=excluded.updated_by, deleted=0").bind(p.col, p.id, p.data, t, u.email),
+        env.DB.prepare("INSERT INTO auditoria (cuando,email,accion,col,id) VALUES (?,?,?,?,?)").bind(t, u.email, "restaurar", p.col, p.id)]);
+      return json({ ok: true, col: p.col, id: p.id });
+    }
   }
 
   if (path === "import" && request.method === "POST") {
@@ -339,7 +691,19 @@ export async function onRequest(ctx) {
     if (!canWrite(u.rol, col)) return json({ error: "sin_permiso" }, 403);
     const t = now();
     if (request.method === "DELETE") {
+      /* Borrar: el admin todo; el resto solo mover avisos de Virtual a Piso y sus propias llamadas. */
+      if (u.rol !== "admin") {
+        let ok = col === "virtual";
+        if (col === "llamadas" || col === "virtualLlamadas") {
+          const prev = await env.DB.prepare("SELECT json_extract(data,'$.consignador') AS c FROM docs WHERE col=? AND id=? AND deleted=0").bind(col, id).first();
+          ok = !prev || (!!u.nombre && prev.c === u.nombre);
+        }
+        if (!ok) return json({ error: "sin_permiso" }, 403);
+      }
+      await segInit(env);
       await env.DB.batch([
+        /* Copia completa a la papelera antes de vaciar: se puede recuperar. */
+        env.DB.prepare("INSERT INTO papelera (col,id,data,borrado_en,borrado_por) SELECT col,id,data,?,? FROM docs WHERE col=? AND id=? AND deleted=0").bind(t, u.email, col, id),
         env.DB.prepare("UPDATE docs SET deleted=1, data='{}', version=version+1, updated_at=?, updated_by=? WHERE col=? AND id=?").bind(t, u.email, col, id),
         env.DB.prepare("INSERT INTO auditoria (cuando,email,accion,col,id) VALUES (?,?,?,?,?)").bind(t, u.email, "delete", col, id)]);
       return json({ ok: true, t });
@@ -357,8 +721,11 @@ export async function onRequest(ctx) {
           data.consignador = u.nombre;
         }
       }
+      /* Links: solo http(s). Un "javascript:" guardado en un aviso correría con la sesión de quien le haga clic. */
+      for (const k of ["url", "link", "linkAviso"]) if (typeof data[k] === "string" && data[k] && !/^https?:\/\//i.test(data[k].trim())) data[k] = "";
       const s = JSON.stringify(data);
       if (s.length > 256 * 1024) return json({ error: "muy_grande" }, 413);
+      const esNuevaCita = col === "agenda" && body.mode !== "update" && !(await env.DB.prepare("SELECT 1 FROM docs WHERE col=? AND id=? AND deleted=0").bind(col, id).first());
       if (body.mode === "update") {
         const cur = await env.DB.prepare("SELECT 1 FROM docs WHERE col=? AND id=? AND deleted=0").bind(col, id).first();
         if (!cur) return json({ error: "no_existe" }, 404);
@@ -366,6 +733,7 @@ export async function onRequest(ctx) {
       } else {
         await env.DB.prepare("INSERT INTO docs (col,id,data,version,updated_at,updated_by,deleted) VALUES (?,?,?,1,?,?,0) ON CONFLICT(col,id) DO UPDATE SET data=excluded.data, version=docs.version+1, updated_at=excluded.updated_at, updated_by=excluded.updated_by, deleted=0").bind(col, id, s, t, u.email).run();
       }
+      if (esNuevaCita && data.fecha && data.estado !== "Cancelada") ctx.waitUntil(notificar(env, "presencial", { title: "📅 Nueva cita agendada", body: `${data.tipo || "Tasación"} · ${String(data.fecha).slice(8)}/${String(data.fecha).slice(5, 7)} ${data.hora || ""} · ${data.nombre || ""} · ${data.auto || ""}`.replace(/ · $/, ""), url: "/?v=agenda", tag: "cita-" + id }, u.email));
       return json({ ok: true, t });
     }
   }

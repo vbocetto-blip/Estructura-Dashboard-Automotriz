@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Estimación de mercado · {{PM_MARCA}} {{PM_CIUDAD}}</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;600&display=swap">
+<style>
+:root{--bg:#0B1117;--surface:#111A21;--sunk:#17232C;--ink:#E6EEEA;--muted:#8FA3A8;--line:rgba(143,163,168,.16);--accent:#6FBFA4;--on:#06231B}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:repeating-radial-gradient(circle at 50% -30%,transparent 0 28px,rgba(111,191,164,.05) 28px 29px),radial-gradient(circle at 50% 0,#13212A,#0B1117 60%);background-color:#0B1117;color:var(--ink);font:15px/1.5 Geist,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:560px;margin:0 auto;padding:40px 20px 56px;display:grid;gap:20px}
+.marca{display:flex;align-items:center;gap:12px}
+.marca img{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 1px #2F4250,0 0 26px rgba(111,191,164,.22)}
+.marca b{display:block;font-size:20px;letter-spacing:-.02em;background:linear-gradient(180deg,#F2F6F4,#A9BCC4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.marca small{font-size:10.5px;letter-spacing:.34em;color:#9DB2BC;font-weight:600}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;gap:16px}
+h1{margin:0;font-size:28px;letter-spacing:-.02em;line-height:1.15}
+.sub{margin:0;color:var(--muted)}
+.rango{font-family:"Geist Mono",ui-monospace,monospace;font-size:clamp(26px,8vw,34px);font-weight:600;letter-spacing:-.03em}
+.bar{position:relative;height:12px;border-radius:99px;background:var(--sunk);box-shadow:inset 0 0 0 1px var(--line)}
+.bar span{position:absolute;top:0;bottom:0;left:12%;right:12%;border-radius:99px;background:linear-gradient(90deg,rgba(111,191,164,.35),rgba(111,191,164,.85))}
+.dato{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dato div{background:var(--sunk);border-radius:14px;padding:12px 14px}
+.dato span{display:block;font-size:12px;color:var(--muted)}.dato b{font-size:16px}
+.cta{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;background:var(--accent);color:var(--on);font-weight:700;text-decoration:none;font-size:16px;box-shadow:0 10px 28px rgba(111,191,164,.25)}
+.nota{font-size:12.5px;color:var(--muted);margin:0}
+.vacio{text-align:center;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<div class="marca"><img src="/icon-192.png" alt="" width="44" height="44"><div><b>Pulso</b><small>MOTOR</small></div></div>
+<section class="card" id="c" aria-live="polite"><p class="vacio">Cargando la estimación…</p></section>
+<p class="nota">{{PM_MARCA}} {{PM_CIUDAD}} · {{PM_DIRECCION}} · Instagram @{{PM_IG}}</p>
+</main>
+<script>
+(function(){
+  var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+  var mill=function(n){return n?"$"+(n/1e6).toLocaleString("es-CL",{maximumFractionDigits:1})+"M":"—"};
+  var c=document.getElementById("c"),id=new URLSearchParams(location.search).get("i")||"";
+  if(!/^[0-9a-f]{24}$/.test(id)){c.innerHTML='<p class="vacio">Este link no es válido.</p>';return}
+  fetch("/api/informe?i="+id).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+    var v=d.vehiculo||{},f=String(d.fecha||"").split("-").reverse().join("/");
+    c.innerHTML='<p class="sub">Estimación de mercado · '+esc(f)+'</p>'+
+      '<h1>'+esc(String(v.modelo||"").toLowerCase().indexOf(String(v.marca||"").toLowerCase())===0?v.modelo:v.marca+" "+v.modelo)+' '+esc(v.anio)+'</h1>'+
+      (v.km?'<p class="sub">'+esc(Number(v.km).toLocaleString("es-CL"))+' km</p>':'')+
+      '<div><p class="sub">Autos como el tuyo se publican entre</p><div class="rango">'+esc(mill(d.rango[0]))+' – '+esc(mill(d.rango[1]))+'</div></div>'+
+      '<div class="bar" aria-hidden="true"><span></span></div>'+
+      '<div class="dato"><div><span>Avisos comparados</span><b>'+esc(d.n)+'</b></div><div><span>'+(d.dias?"Tiempo típico publicado":"Base de datos")+'</span><b>'+(d.dias?"~"+esc(d.dias)+" días":"{{PM_MARCA}}")+'</b></div></div>'+
+      '<a class="cta" href="/consigna.html">Agendar revisión sin costo</a>'+
+      '<p class="nota">Referencia basada en precios de publicación de autos del mismo modelo y año. El valor final depende del estado del vehículo y se define en la revisión. '+(d.asesor?"Tu asesor: "+esc(String(d.asesor).split(" ")[0])+".":"")+'</p>';
+  }).catch(function(){c.innerHTML='<p class="vacio">Esta estimación ya no está disponible (duran 30 días). Pídele una nueva a tu asesor.</p>'});
+})();
+</script>
+</body>
+</html>

@@ -15,3 +15,11 @@ Pulso Motor: la red que mueve las consignaciones de una automotora. Primer clien
 Publicación: Cloudflare Pages conectado a este repositorio, carpeta de salida `public`.
 Login: correo + contraseña (guardadas con PBKDF2 en D1) y sesión en cookie de 14 días. Cloudflare Access es opcional (variables ACCESS_*). Sin sesión válida el servidor no entrega datos.
 Usuarios: se administran en Equipo y reglas → Usuarios del sitio. Un correo nuevo entra con “Primer acceso” y crea su contraseña.
+
+## Sincronizado con Pulso Motor SpA (30-nov-2026)
+
+Este panel corre el mismo código que los paneles de Pulso Motor Copiapó y Ovalle (repo `pulso-motor-spa`), con la marca, la base D1 y el link de Ansar. Los textos propios (marca, ciudad, dirección, Instagram, fecha de inicio) están en `functions/_middleware.js` (`CIUDAD = "ansar"` en `wrangler.toml`).
+
+Llegaron: Tasador Pulso (+ informe para el dueño y botón Tasar en cada aviso), Radar automático diario (`radar/`, GitHub Actions, criterio de Ansar en `radar/criterios.mjs`), Seguridad v1 (invitación de un uso, papelera, límite por IP, CSP), app instalable con notificaciones, cierre presencial y bandeja de fotos, tema y arreglos de celular.
+
+Diferencias con Pulso Motor SpA, a propósito: los consignadores de Ansar siguen viendo estadísticas, reloj y comisiones; el formulario público `/consigna` sigue siendo el de Ansar (tasación solo en sucursal); el Radar automático de Ansar cubre la provincia de Elqui.

@@ -1,0 +1,28 @@
+{
+  "id": "/?app=pulso-{{PM_SLUG}}",
+  "name": "{{PM_APP}}",
+  "short_name": "Pulso Motor",
+  "description": "Panel de consignaciones de {{PM_MARCA}} en {{PM_CIUDAD}}: Radar, llamadas, agenda y mandatos.",
+  "lang": "es-CL",
+  "dir": "ltr",
+  "start_url": "/?app=1",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#0B0D0F",
+  "theme_color": "#0B0D0F",
+  "categories": ["business", "productivity"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Radar", "short_name": "Radar", "description": "Avisos para contactar hoy", "url": "/?v=radar&app=1", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Registrar llamada", "short_name": "Llamadas", "url": "/?v=llamadas&app=1", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Agenda de tasaciones", "short_name": "Agenda", "url": "/?v=agenda&app=1", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Leads del formulario", "short_name": "Leads", "url": "/?v=formulario&app=1", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

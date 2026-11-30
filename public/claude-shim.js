@@ -107,29 +107,35 @@
 .lg .alt{background:none;color:var(--accent,#0D6656);padding:2px;font-weight:600;justify-self:start}.lg .err{color:var(--bad,#B2261B);font-weight:600;min-height:1em}`;
     document.head.appendChild(st);
     const box = document.createElement("div"); box.className = "lg";
-    let modo = "login";
+    /* Invitación: el link trae inv (token de un uso) y correo. Se guarda en la pestaña y se borra de la barra de direcciones. */
+    const qs = new URLSearchParams(location.search);
+    if (/^[0-9a-f]{48}$/.test(qs.get("inv") || "")) { try { sessionStorage.setItem("pm_inv", JSON.stringify({ t: qs.get("inv"), e: qs.get("correo") || "" })); } catch {} }
+    let inv = null; try { inv = JSON.parse(sessionStorage.getItem("pm_inv") || "null"); } catch {}
+    if (qs.has("inv")) { try { history.replaceState(null, "", location.pathname); } catch {} }
+    let modo = inv ? "primer" : "login";
     const draw = () => {
       box.innerHTML = `<form novalidate><h1>${LOGO}</h1>
-        <p>${modo === "login" ? "Ingresa con tu correo y contraseña." : "Primer acceso: crea tu contraseña. Solo funciona para correos autorizados que aún no tienen una."}</p>
-        <label for="lg_email">Correo<input id="lg_email" type="email" autocomplete="username" required></label>
+        <p>${modo === "login" ? "Ingresa con tu correo y contraseña." : (inv ? "Bienvenido: crea tu contraseña para entrar." : "El primer acceso se hace con el link de invitación que te envía el administrador. Si no lo tienes, pídeselo.")}</p>
+        <label for="lg_email">Correo<input id="lg_email" type="email" autocomplete="username" required value="${modo === "primer" && inv ? String(inv.e).replace(/[&<>"']/g, "") : ""}"></label>
         <label for="lg_pass">${modo === "login" ? "Contraseña" : "Contraseña nueva (mínimo 10 caracteres)"}<input id="lg_pass" type="password" autocomplete="${modo === "login" ? "current-password" : "new-password"}" required></label>
         ${modo === "login" ? "" : `<label for="lg_pass2">Repite la contraseña<input id="lg_pass2" type="password" autocomplete="new-password" required></label>`}
         <p class="err" id="lg_err" role="alert">${motivo || ""}</p>
         <button type="submit" id="lg_btn">${modo === "login" ? "Entrar" : "Crear contraseña y entrar"}</button>
-        <button type="button" class="alt" id="lg_alt">${modo === "login" ? "¿Primera vez? Crea tu contraseña" : "Ya tengo contraseña"}</button></form>`;
+        <button type="button" class="alt" id="lg_alt">${modo === "login" ? "¿Primera vez? Usa tu link de invitación" : "Ya tengo contraseña"}</button></form>`;
       motivo = "";
       box.querySelector("#lg_alt").onclick = () => { modo = modo === "login" ? "primer" : "login"; draw(); };
       box.querySelector("form").onsubmit = async e => {
         e.preventDefault();
         const em = box.querySelector("#lg_email").value.trim(), pw = box.querySelector("#lg_pass").value, out = box.querySelector("#lg_err"), btn = box.querySelector("#lg_btn");
         if (!em || !pw) { out.textContent = "Escribe tu correo y contraseña."; return; }
+        if (modo === "primer" && !inv) { out.textContent = "Necesitas el link de invitación. Pídeselo al administrador."; return; }
         if (modo === "primer") { if (pw.length < 10) { out.textContent = "La contraseña debe tener al menos 10 caracteres."; return; } if (pw !== box.querySelector("#lg_pass2").value) { out.textContent = "Las contraseñas no coinciden."; return; } }
         btn.disabled = true; out.textContent = "";
         try {
-          const r = await fetch("/api/" + (modo === "login" ? "login" : "primer-acceso"), { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify({ email: em, password: pw }) });
+          const r = await fetch("/api/" + (modo === "login" ? "login" : "primer-acceso"), { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(modo === "login" ? { email: em, password: pw } : { email: em, password: pw, token: inv && inv.t }) });
           const j = await r.json().catch(() => ({}));
-          if (r.ok) { location.reload(); return; }
-          out.textContent = j.error === "bloqueado" ? "Demasiados intentos. Espera 15 minutos." : j.error === "no_disponible" ? "Este correo no está habilitado para un primer acceso. Si es tu primera vez, pide a Luis que te habilite. Si ya creaste tu contraseña, usa «Ya tengo contraseña» o pide que te la reinicien." : j.error === "clave_corta" ? "La contraseña debe tener al menos 10 caracteres." : "Correo o contraseña incorrectos.";
+          if (r.ok) { try { sessionStorage.removeItem("pm_inv"); } catch {} location.reload(); return; }
+          out.textContent = j.error === "bloqueado" ? "Demasiados intentos. Espera 15 minutos." : j.error === "no_disponible" ? "El link de invitación no es válido, venció (dura 48 h) o no corresponde a este correo. Pide uno nuevo al administrador." : j.error === "clave_corta" ? "La contraseña debe tener al menos 10 caracteres." : "Correo o contraseña incorrectos.";
         } catch { out.textContent = "Sin conexión. Inténtalo de nuevo."; }
         btn.disabled = false;
       };

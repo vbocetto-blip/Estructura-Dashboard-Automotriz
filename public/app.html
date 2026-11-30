@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Instala Pulso Motor · App del equipo</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0B0D0F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pulso Motor">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Pulso Motor · App del equipo">
+<meta property="og:description" content="Instala la app {{PM_APP}} en tu celular.">
+<meta property="og:image" content="{{PM_ORIGIN}}/og-pulso-motor.png">
+<style>
+:root{--bg:#0B0D0F;--card:#14181B;--line:#242A2E;--tx:#EEF2F0;--mut:#9AA5A1;--ac:#43B79F;--on:#05211B}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;padding:calc(env(safe-area-inset-top) + 28px) 20px calc(env(safe-area-inset-bottom) + 28px);background:radial-gradient(120% 60% at 50% -10%,#123a31 0%,transparent 60%),var(--bg)}
+main{max-width:460px;margin:0 auto}
+.hero{text-align:center;margin-bottom:26px}
+.hero img{width:96px;height:96px;border-radius:24px;background:#0B0D0F;box-shadow:0 10px 40px rgba(67,183,159,.25),0 0 0 1px var(--line)}
+h1{font-size:26px;letter-spacing:-.02em;margin:16px 0 4px}
+.sub{color:var(--mut);margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0}
+.card h2{font-size:15px;margin:0 0 12px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:14px;padding:16px;font:600 17px/1 inherit;cursor:pointer;text-decoration:none}
+.pri{background:var(--ac);color:var(--on)}
+.sec{background:transparent;color:var(--tx);border:1px solid var(--line);margin-top:10px}
+ol{margin:0;padding:0;list-style:none;counter-reset:p}
+ol li{counter-increment:p;display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+ol li:first-child{border-top:0;padding-top:0}
+ol li::before{content:counter(p);flex:0 0 26px;height:26px;border-radius:50%;background:#1d2a27;color:var(--ac);font-weight:700;font-size:14px;display:grid;place-items:center;margin-top:1px}
+.ico{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:#232a2e;vertical-align:middle;margin:0 2px}
+.ico svg{width:16px;height:16px;fill:none;stroke:var(--tx);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.note{color:var(--mut);font-size:14px;margin:12px 0 0}
+.ok{color:var(--ac);font-weight:600}
+[hidden]{display:none!important}
+.foot{text-align:center;color:var(--mut);font-size:13px;margin-top:22px}
+.foot a{color:var(--mut)}
+</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <img src="/icon-maskable-512.png" alt="">
+    <h1>Pulso Motor</h1>
+    <p class="sub">App del equipo · {{PM_CIUDAD}}</p>
+  </div>
+
+  <!-- Navegador dentro de Instagram/Facebook/WhatsApp: no deja instalar -->
+  <section class="card" id="inapp" hidden>
+    <h2>Primero, ábrelo en tu navegador</h2>
+    <p style="margin:0 0 14px">Este link se abrió dentro de otra app y desde aquí no se puede instalar. Toca los <b>tres puntos</b> o el ícono de compartir y elige <b id="inappNav">Abrir en el navegador</b>.</p>
+    <button class="btn sec" type="button" data-copy>Copiar link</button>
+  </section>
+
+  <!-- iPhone fuera de Safari -->
+  <section class="card" id="iosOtro" hidden>
+    <h2>Ábrelo en Safari</h2>
+    <p style="margin:0 0 14px">En iPhone la app se instala desde <b>Safari</b>. Copia el link, abre Safari y pégalo arriba.</p>
+    <button class="btn pri" type="button" data-copy>Copiar link</button>
+  </section>
+
+  <!-- iPhone en Safari -->
+  <section class="card" id="ios" hidden>
+    <h2>Instalar en iPhone</h2>
+    <ol>
+      <li><span>Toca <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M5 11v9h14v-9"/></svg></span> <b>Compartir</b>, abajo al centro (o arriba a la derecha en iPad).</span></li>
+      <li><span>Baja y toca <span class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span> <b>Agregar a inicio</b>.</span></li>
+      <li><span>Toca <b>Agregar</b>. El ícono de Pulso Motor queda en tu pantalla de inicio.</span></li>
+    </ol>
+    <p class="note">Las notificaciones funcionan en iPhone con iOS 16.4 o más nuevo, y solo desde la app instalada.</p>
+  </section>
+
+  <!-- Android / computador con instalación directa -->
+  <section class="card" id="directo" hidden>
+    <h2>Instalar</h2>
+    <button class="btn pri" type="button" id="btnInstalar">📲 Instalar app</button>
+    <p class="note" id="instNota">Queda con su ícono en tu pantalla de inicio, a pantalla completa.</p>
+  </section>
+
+  <!-- Android u otro sin aviso automático -->
+  <section class="card" id="manual" hidden>
+    <h2>Instalar</h2>
+    <ol>
+      <li><span>Toca el menú <b>⋮</b> del navegador (arriba a la derecha).</span></li>
+      <li><span>Elige <b>Instalar app</b> o <b>Agregar a pantalla de inicio</b>.</span></li>
+      <li><span>Confirma con <b>Instalar</b>. Si te ofrece “Crear acceso directo”, elige <b>Instalar</b>.</span></li>
+    </ol>
+  </section>
+
+  <section class="card" id="listo" hidden>
+    <h2>App instalada</h2>
+    <p style="margin:0 0 14px" class="ok">✓ Pulso Motor ya está en tu pantalla de inicio.</p>
+    <a class="btn pri" href="/?app=1">Abrir Pulso Motor</a>
+  </section>
+
+  <section class="card">
+    <h2>Después de instalar</h2>
+    <ol>
+      <li><span>Abre <b>Pulso Motor</b> desde el ícono de tu pantalla de inicio.</span></li>
+      <li><span><b>Primera vez:</b> toca “¿Primera vez? Crea tu contraseña”, escribe el correo que te habilitaron y crea tu clave (mínimo 10 caracteres).</span></li>
+      <li><span>Cuando te lo pida, toca <b>Activar notificaciones</b>: así te llegan los leads, las citas y los avisos para contactar hoy.</span></li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>¿Se abre con la barra del navegador?</h2>
+    <p style="margin:0">Entonces quedó como acceso directo y no como app. Borra el ícono, abre este link en <b>Chrome</b> (no desde WhatsApp ni Instagram), toca <b>⋮</b> → <b>Instalar app</b> y confirma con <b>Instalar</b>.</p>
+  </section>
+
+  <a class="btn sec" href="/?acceso=primer">Prefiero usarlo en el navegador</a>
+  <p class="foot">¿Tu correo no funciona? Pídele al administrador que te agregue al equipo.<br><a href="/privacidad.html">Privacidad</a></p>
+</main>
+<script>
+(function(){
+  "use strict";
+  var ua = navigator.userAgent || "", $ = function(id){ return document.getElementById(id); };
+  var standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  if (standalone) { location.replace("/?app=1"); return; }
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(function(){});
+  var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var inApp = /Instagram|FBAN|FBAV|FB_IAB|Line\/|WhatsApp|TikTok|musical_ly|GSA\//.test(ua);
+  var iosNoSafari = ios && /CriOS|FxiOS|EdgiOS|OPiOS|DuckDuckGo/.test(ua);
+  var show = function(id){ $(id).hidden = false; };
+  document.querySelectorAll("[data-copy]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var url = location.origin + "/app";
+      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function(){ b.textContent = "✓ Link copiado"; }, function(){ prompt("Copia este link:", url); });
+    });
+  });
+  if (inApp) { $("inappNav").textContent = ios ? "Abrir en Safari" : "Abrir en Chrome"; show("inapp"); return; }
+  if (iosNoSafari) { show("iosOtro"); return; }
+  if (ios) { show("ios"); return; }
+  var diferido = null, t = setTimeout(function(){ if (!diferido) show("manual"); }, 2500);
+  window.addEventListener("beforeinstallprompt", function(e){
+    e.preventDefault(); diferido = e; clearTimeout(t); $("manual").hidden = true; show("directo");
+  });
+  $("btnInstalar").addEventListener("click", function(){
+    if (!diferido) return;
+    diferido.prompt();
+    diferido.userChoice.then(function(r){ if (r && r.outcome === "accepted") { $("directo").hidden = true; show("listo"); } diferido = null; });
+  });
+  window.addEventListener("appinstalled", function(){ $("directo").hidden = true; $("manual").hidden = true; show("listo"); });
+})();
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 /* Service worker de Pulso Motor: app instalable, apertura rápida y notificaciones push.
    La API (/api) nunca se guarda: los datos siempre vienen del servidor con la sesión de cada persona. */
-const VER = "pm-2026-11-27e";
+const VER = "pm-2026-12-01-ansar";
 const SHELL = ["/", "/claude-shim.js", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png", "/badge-96.png", "/js/catalogo-autos.js", "/js/perfil-consigna.js"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(VER).then(c => c.addAll(SHELL)).catch(() => {})); self.skipWaiting(); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VER).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
@@ -25,8 +25,8 @@ self.addEventListener("fetch", e => {
   }));
 });
 self.addEventListener("push", e => {
-  let m = {}; try { m = e.data ? e.data.json() : {}; } catch { m = { title: "Pulso Motor", body: e.data ? e.data.text() : "" }; }
-  e.waitUntil(self.registration.showNotification(m.title || "Pulso Motor", {
+  let m = {}; try { m = e.data ? e.data.json() : {}; } catch { m = { title: "Ansar Automotriz", body: e.data ? e.data.text() : "" }; }
+  e.waitUntil(self.registration.showNotification(m.title || "Ansar Automotriz", {
     body: m.body || "", icon: "/icon-192.png", badge: "/badge-96.png", tag: m.tag || undefined, renotify: !!m.tag,
     vibrate: [120, 60, 120], data: { url: m.url || "/" }, lang: "es-CL" }));
 });

@@ -12,7 +12,7 @@ const CIUDADES = {
     PM_SLUG: "ansar",
     PM_MARCA: "Ansar Automotriz",
     PM_HASHMARCA: "AnsarAutomotriz",
-    PM_APP: "Pulso Motor · Ansar",
+    PM_APP: "Ansar Automotriz",
     PM_CIUDAD: "La Serena",
     PM_REGION: "IV Región",
     PM_HASH: "LaSerena",

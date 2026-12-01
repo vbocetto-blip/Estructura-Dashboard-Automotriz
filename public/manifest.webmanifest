@@ -1,7 +1,7 @@
 {
   "id": "/?app=pulso-{{PM_SLUG}}",
-  "name": "{{PM_APP}}",
-  "short_name": "Pulso Motor",
+  "name": "{{PM_MARCA}}",
+  "short_name": "Ansar",
   "description": "Panel de consignaciones de {{PM_MARCA}} en {{PM_CIUDAD}}: Radar, llamadas, agenda y mandatos.",
   "lang": "es-CL",
   "dir": "ltr",

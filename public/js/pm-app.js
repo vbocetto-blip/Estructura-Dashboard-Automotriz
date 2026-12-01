@@ -89,10 +89,10 @@
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
 
   function instalar() {
-    if (standalone()) { hoja("<h3>Ya estás en la app</h3><p>Pulso Motor está instalada en este dispositivo.</p>"); return; }
+    if (standalone()) { hoja("<h3>Ya estás en la app</h3><p>La app está instalada en este dispositivo.</p>"); return; }
     if (diferido) { diferido.prompt(); diferido.userChoice.then(function (r) { if (r && r.outcome === "accepted") ls.set("pm_instalada", "1"); diferido = null; refrescarBarra(); }); return; }
     if (ios) {
-      hoja('<h3>Instalar en iPhone</h3><p>Desde <b>Safari</b>:</p><ol class="lst"><li>Toca <b>Compartir</b> (cuadro con flecha hacia arriba).</li><li>Elige <b>Agregar a inicio</b>.</li><li>Toca <b>Agregar</b>.</li></ol><p>Luego abre Pulso Motor desde el ícono e ingresa con tu correo. Las notificaciones funcionan con iOS 16.4 o más nuevo.</p>');
+      hoja('<h3>Instalar en iPhone</h3><p>Desde <b>Safari</b>:</p><ol class="lst"><li>Toca <b>Compartir</b> (cuadro con flecha hacia arriba).</li><li>Elige <b>Agregar a inicio</b>.</li><li>Toca <b>Agregar</b>.</li></ol><p>Luego abre la app desde el ícono e ingresa con tu correo. Las notificaciones funcionan con iOS 16.4 o más nuevo.</p>');
       return;
     }
     hoja('<h3>Instalar la app</h3><ol class="lst"><li>Abre el menú <b>⋮</b> del navegador.</li><li>Elige <b>Instalar app</b> o <b>Agregar a pantalla de inicio</b>.</li><li>Confirma.</li></ol><p>En computador: ícono de instalar en la barra de direcciones de Chrome o Edge.</p>');
@@ -149,10 +149,10 @@
       if (pushOk() && Notification.permission === "default" && !(Number(ls.get("pm_bar_notif")) > hoy)) quiere = "notif";
     } else if (!(Number(ls.get("pm_bar_inst")) > hoy)) quiere = "inst";
     if (!quiere) { if (barra) { barra.remove(); barra = null; } return; }
-    if (!barra) { barra = document.createElement("div"); barra.className = "pmapp-bar"; barra.setAttribute("role", "region"); barra.setAttribute("aria-label", "App Pulso Motor"); document.body.insertBefore(barra, document.body.firstChild); }
+    if (!barra) { barra = document.createElement("div"); barra.className = "pmapp-bar"; barra.setAttribute("role", "region"); barra.setAttribute("aria-label", "App Ansar"); document.body.insertBefore(barra, document.body.firstChild); }
     barra.dataset.k = quiere;
     barra.innerHTML = quiere === "inst"
-      ? "<span>📲 <b>Instala Pulso Motor</b> en tu celular: ícono propio y avisos al instante.</span><span class=sp></span><button class=si type=button data-k=inst>Instalar</button><button class=no type=button data-k=noinst>Ahora no</button>"
+      ? "<span>📲 <b>Instala la app</b> en tu celular: ícono propio y avisos al instante.</span><span class=sp></span><button class=si type=button data-k=inst>Instalar</button><button class=no type=button data-k=noinst>Ahora no</button>"
       : "<span>🔔 <b>Activa las notificaciones</b> para enterarte de leads y citas al instante.</span><span class=sp></span><button class=si type=button data-k=on>Activar</button><button class=no type=button data-k=nonotif>Ahora no</button>";
   }
   document.addEventListener("click", function (e) {

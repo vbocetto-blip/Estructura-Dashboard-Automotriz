@@ -368,15 +368,25 @@ async function barrido(env, forzar) {
       hecho.push("cita " + r.id);
     }
   }
-  /* 2) Leads del formulario sin contactar después de 15 min */
-  const lw = await env.DB.prepare("SELECT id, data FROM docs WHERE col='leadsWeb' AND deleted=0 AND updated_at>? AND json_extract(data,'$.contactadoEn') IS NULL").bind(new Date(Date.now() - 864e5).toISOString()).all();
+  /* 2) Leads del formulario sin contactar: a los 5 min insiste al equipo presencial; a los 15 min escala a los administradores.
+     Solo entre 08:00 y 21:30 (Chile): un lead de la noche se avisa a primera hora. Cada ciudad ve solo sus propios leads (base propia). */
+  const enHorario = ahoraMin >= minDe("08:00") && ahoraMin <= minDe("21:30");
+  const lw = enHorario ? await env.DB.prepare("SELECT id, data FROM docs WHERE col='leadsWeb' AND deleted=0 AND updated_at>? AND json_extract(data,'$.contactadoEn') IS NULL").bind(new Date(Date.now() - 864e5).toISOString()).all() : { results: [] };
+  let admins = null;
   for (const r of lw.results || []) {
     let d; try { d = JSON.parse(r.data); } catch { continue; }
-    const min = (Date.now() - Date.parse(d.creadoEn || 0)) / 60e3;
     if (d.estado && d.estado !== "Nuevo") continue;
-    if (min >= 15 && min < 24 * 60 && await unaVez(env, "lw15:" + r.id)) {
-      await notificar(env, "presencial", { title: "⚠️ Lead sin contactar hace " + Math.round(min) + " min", body: `${d.nombre || "Cliente"} · ${autoTxt(d)} · llámalo ahora`, url: "/?v=formulario", tag: "lw-" + r.id });
-      hecho.push("lead " + r.id);
+    const min = (Date.now() - Date.parse(d.creadoEn || 0)) / 60e3;
+    if (!(min >= 5 && min < 24 * 60)) continue;
+    const quien = `${d.nombre || "Cliente"} · ${autoTxt(d)}`, espera = min < 60 ? Math.round(min) + " min" : Math.floor(min / 60) + " h " + Math.round(min % 60) + " min";
+    if (await unaVez(env, "lw5:" + r.id)) {
+      await notificar(env, "presencial", { title: "⏱️ Lead esperando hace " + espera, body: `${quien} · llámalo ahora`, url: "/?v=formulario", tag: "lw-" + r.id });
+      hecho.push("lead5 " + r.id);
+    }
+    if (min >= 15 && await unaVez(env, "lw15:" + r.id)) {
+      if (!admins) admins = ((await env.DB.prepare("SELECT email FROM usuarios WHERE activo=1 AND rol='admin'").all()).results || []).map(x => x.email);
+      await notificar(env, admins, { title: "🚨 Nadie ha llamado a un lead (" + espera + ")", body: `${quien}${d.tel ? " · +" + d.tel : ""} · revisa quién lo toma`, url: "/?v=formulario", tag: "lwx-" + r.id });
+      hecho.push("lead15 " + r.id);
     }
   }
   /* 3) Lista de la mañana (8:30, lunes a sábado): avisos para contactar hoy */
@@ -500,6 +510,8 @@ const validName = s => typeof s === "string" && /^[A-Za-z0-9_\-.:@+~]{1,200}$/.t
 export async function onRequest(ctx) {
   const { request, env, params } = ctx;
   if ((params.path || []).join("/") === "lead-consigna" && request.method === "POST") return leadConsigna(request, env, ctx);
+  /* Barrido cada 5 min desde GitHub Actions (token OIDC firmado, sin claves guardadas): las alertas salen aunque nadie tenga el panel abierto. */
+  if ((params.path || []).join("/") === "push/barrido-gh" && request.method === "POST") { if (!(await verificarGitHub(request))) return json({ error: "sin_permiso" }, 403); await pushInit(env); return json(await barrido(env, true)); }
   if ((params.path || []).join("/") === "push/barrido") { await pushInit(env); const tk = await pushCfg(env, "cron_token"); if (!tk || !safeEq(String(new URL(request.url).searchParams.get("k") || ""), tk)) return json({ error: "sin_permiso" }, 403); return json(await barrido(env, true)); }
   if ((params.path || []).join("/") === "mercado" && request.method === "GET") return mercadoPublico(request, env);
   /* Radar automático: lo llama el rastreo diario de GitHub Actions con un token OIDC firmado (ver lib/radar-auto.js). */

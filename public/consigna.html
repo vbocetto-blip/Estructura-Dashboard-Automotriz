@@ -115,6 +115,13 @@ footer{display:flex;gap:10px;align-items:center}
 .ics{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-size:15px;color:var(--accent);background:none;border:0;padding:0;font:inherit;cursor:pointer}
 /* Pantalla final */
 .done{text-align:center}
+.ok-check{display:grid;place-items:center;width:84px;height:84px;margin:4px auto 20px;border-radius:50%;background:#34C759;box-shadow:0 0 0 10px rgba(52,199,89,.14),0 10px 28px rgba(52,199,89,.35);animation:pop .6s var(--spring) both}
+.ok-check svg{width:42px;height:42px}.ok-check path{stroke:#fff;stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30;animation:trazo .45s .35s ease-out forwards}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}@keyframes trazo{to{stroke-dashoffset:0}}
+.done h2.okt{color:var(--good)}
+.done .next{background:rgba(52,199,89,.09);box-shadow:inset 0 0 0 1px rgba(52,199,89,.28)}.done .next b{color:var(--good)}.done .ics{color:var(--good)}
+body.fin #bar{background:#34C759}
+@media (prefers-reduced-motion:reduce){.ok-check,.ok-check path{animation:none;stroke-dashoffset:0}}
 .done .av{width:96px;height:96px;margin:0 auto 18px}
 .done .pfk{display:block;margin-bottom:4px}
 .done h2{margin-bottom:10px}
@@ -301,8 +308,8 @@ footer{display:flex;gap:10px;align-items:center}
 
     <!-- 14 · Perfil final -->
     <section class="step done" data-s="15">
-      <span class="av" id="avFin" aria-hidden="true"></span>
-      <h2>¡Excelente<span id="nomOk"></span>!</h2>
+      <span class="ok-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      <h2 class="okt">¡Excelente<span id="nomOk"></span>!</h2>
       <p class="lead">El equipo de Ansar te contactará. Te esperamos en la sucursal.</p>
       <div class="next" id="finCita" hidden><b>Tu hora</b><span id="finPaso"></span><br><button type="button" class="ics" id="btnIcs">＋ Agregar a mi calendario</button></div>
     </section>
@@ -630,8 +637,7 @@ function actualizaPerfil(tipKey) {
 function pantallaFinal() {
   const d = datos(), p = perfilConsigna(d);
   document.documentElement.style.setProperty("--tone", TONO[p.arquetipo] || "");
-  $("ring").setAttribute("stroke-dashoffset", "0");
-  $("avFin").innerHTML = $("av").innerHTML.replace(' id="ring"', "");
+  $("ring").setAttribute("stroke-dashoffset", "0"); document.body.classList.add("fin");
   const nom = d.nombre.split(" ")[0]; $("nomOk").textContent = nom ? ", " + nom : "";
   $("finCita").hidden = !picks.cita;
   if (picks.cita) $("finPaso").textContent = (picks.modalidad === "virtual" ? "Videollamada el " : "Te esperamos el ") + fechaLarga(picks.cita.fecha) + " a las " + picks.cita.hora + ".";

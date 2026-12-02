@@ -112,10 +112,10 @@ function mlAviso(r, region) {
     particular: false, vendedor: "", descuento: 0, publicado: null, repost: false,
   };
 }
-async function mlLista(base, region, maxPag = 60) {
+async function mlLista(base, region, maxPag = 60, filtro = "") {
   const out = [];
   for (let desde = 1, n = 0; n < maxPag; n++) {
-    const url = `https://autos.mercadolibre.cl/${base}/${desde > 1 ? `_Desde_${desde}_` : "_"}NoIndex_True`;
+    const url = `https://autos.mercadolibre.cl/${base}/_${desde > 1 ? `Desde_${desde}_` : ""}${filtro ? filtro + "_" : ""}NoIndex_True`;
     const r = await traer(url);
     if (!r) { if (n === 0) throw new Error("Mercado Libre no respondió"); break; }
     const st = mlEstado(r.html);
@@ -246,6 +246,46 @@ async function indiceTasador(lista, hist) {
   return filas;
 }
 
+/* ---------------- Pedidos especiales (por ciudad) ----------------
+   Modelos que la automotora quiere sí o sí: Mercado Libre de todo Chile, solo particulares, bajo el tope de precio.
+   Criterio flojo: entran aunque no den la ganancia mínima; el margen queda a la vista y ordena el puntaje. */
+async function pedidosCiudad(c, hist, traerLista = mlLista) {
+  const out = [];
+  for (const pd of c.pedidos || []) {
+    const mods = new Set(pd.modelos.map(norm));
+    const todos = [], part = new Set();
+    for (const ruta of pd.rutas) {
+      try {
+        /* Mercado: todos los vendedores del modelo (hasta 3 páginas), para la mediana por año */
+        (await traerLista(ruta, "nacional", 3)).forEach(y => todos.push(y));
+        (await traerLista(ruta + "/particular", "nacional", 5, `PriceRange_0CLP-${pd.precioMax}CLP`)).forEach(y => { part.add(y.id); todos.push(y); });
+      } catch (e) { log("  pedido sin datos:", ruta, String(e.message || e)); }
+      await espera(1200);
+    }
+    const vistos = new Map(); todos.forEach(y => vistos.set(y.id, y));
+    const lista = [...vistos.values()].map(y => ({ ...y, ...identificar(y) })).filter(y => mods.has(norm(y.modelo)));
+    const comparar = indiceMercado(lista);
+    const cands = [];
+    for (const x of lista) {
+      if (!part.has(x.id) || AUTOMOTORA.test(x.titulo) || EXCLUIR.test(x.titulo)) continue;
+      if (!(x.precio >= 1_000_000 && x.precio <= pd.precioMax) || !x.anio || x.anio < pd.anioMin) continue;
+      x.particular = true;
+      const m = comparar(x); x.med = m.med; x.n = m.n; x.ganancia = m.med ? m.med - x.precio : null;
+      x.medFuente = m.med ? `mediana de ${m.n} avisos Mercado Libre nacional (${x.modelo} ${x.anio} ±1)` : "";
+      x.seg = segmento(x);
+      const h = hist[x.id], dias = h ? Math.max(0, diasEntre(h.f0, HOY)) : null;
+      const sc = puntuar(x, c, dias);
+      const flojo = !(x.ganancia >= c.gananciaMin);
+      sc.senal = [`Pedido Ansar: ${pd.nombre}`, flojo ? (x.ganancia == null ? "sin mediana: tasar" : "margen bajo $1,5M: negociar") : "", sc.senal].filter(Boolean).join(" · ");
+      cands.push({ ...x, dias, ...sc, pedido: pd.nombre });
+    }
+    cands.sort((a, b) => b.puntaje - a.puntaje);
+    log(`Pedido ${pd.nombre}: ${cands.length} particulares bajo ${clp(pd.precioMax)} en Chile`);
+    out.push(...cands.slice(0, c.pedidoMaxPorModelo || 40));
+  }
+  return out;
+}
+
 /* ---------------- Historia de precios ---------------- */
 function leerHistoria() { try { return JSON.parse(fs.readFileSync(HIST, "utf8")); } catch { return {}; } }
 function actualizarHistoria(h, avisos) {
@@ -317,7 +357,7 @@ function paraCiudad(clave, c, avisos, hist) {
 }
 
 function aDoc(x) {
-  const ruta = x.dias != null && x.dias >= 20 ? "Consignación por tiempo" : (x.bajo ? "Ajuste de precio" : "");
+  const ruta = x.pedido ? "Pedido especial" : x.dias != null && x.dias >= 20 ? "Consignación por tiempo" : (x.bajo ? "Ajuste de precio" : "");
   return {
     id: x.id, marca: x.marca, modelo: x.modelo, ver: x.titulo.slice(0, 120), anio: x.anio, km: x.km, precio: x.precio,
     comuna: x.comuna, src: x.src, url: x.url, perfil: PERFIL[x.tipo] || "", motor: "Consignar", ruta,
@@ -380,8 +420,13 @@ async function main() {
   let error = false;
   for (const [clave, c] of Object.entries(CIUDADES)) {
     if (SOLO && SOLO !== clave) continue;
-    const sel = paraCiudad(clave, c, lista.filter(x => !x.duplicado), hist).map(aDoc);
-    const idsZona = lista.filter(x => c.comunas.map(norm).includes(norm(x.comuna))).map(x => x.id);
+    const zonaSel = paraCiudad(clave, c, lista.filter(x => !x.duplicado), hist);
+    const ped = (c.pedidos || []).length ? await pedidosCiudad(c, hist) : [];
+    const ya = new Set(zonaSel.map(x => x.id));
+    const sel = zonaSel.concat(ped.filter(x => !ya.has(x.id))).map(aDoc);
+    /* Los avisos de pedido cuentan como "vistos" para que el panel no los marque como no publicados */
+    const idsZona = lista.filter(x => c.comunas.map(norm).includes(norm(x.comuna))).map(x => x.id).concat(ped.map(x => x.id));
+    if (ped.length) actualizarHistoria(hist, ped);
     const cuerpo = { ciudad: clave, fecha: HOY, fuentesOk, vistos: idsZona, items: sel };
     fs.writeFileSync(path.join(SALIDA, clave + ".json"), JSON.stringify(cuerpo, null, 1));
     const hoy75 = sel.filter(x => x.puntaje >= 75).length;
@@ -415,4 +460,5 @@ async function main() {
   }
   if (error) process.exit(1);
 }
-main().catch(e => { console.error(e); process.exit(1); });
+if (!process.env.RADAR_TEST) main().catch(e => { console.error(e); process.exit(1); });
+export { pedidosCiudad, aDoc };

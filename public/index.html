@@ -3246,7 +3246,8 @@ function vRadar(team){
   if(F.quien==="mios")arr=arr.filter(r=>{const c=rClaim(r);return (c&&c.mine)||(!!cons&&r.consignador===cons)});
   const X=rfx(team),nAntes=arr.length,baseArr=arr;arr=rfxApply(arr,X,virt);
   const sk=r=>Number(virt&&r.rateC!=null&&r.rateC!==""?r.rateC:r.puntaje)||0;
-  const byScore=(a,b)=>(banderaHoy(b)?1:0)-(banderaHoy(a)?1:0)||(avisoNuevo(b)?1:0)-(avisoNuevo(a)?1:0)||sk(b)-sk(a)||(b.fechaRadar||"").localeCompare(a.fechaRadar||"");
+  /* Orden del Radar: puntaje de mayor a menor, siempre. A igual puntaje, primero el marcado para hoy y el más nuevo. */
+  const byScore=(a,b)=>sk(b)-sk(a)||(banderaHoy(b)?1:0)-(banderaHoy(a)?1:0)||(avisoNuevo(b)?1:0)-(avisoNuevo(a)?1:0)||(b.fechaRadar||"").localeCompare(a.fechaRadar||"");
   arr.sort(F.vista==="gest"||F.vista==="cerr"||KV[F.vista]?(a,b)=>(b.ultimoContacto||"").localeCompare(a.ultimoContacto||"")||byScore(a,b):F.vista==="hoy"?(a,b)=>rProx(a).localeCompare(rProx(b))||byScore(a,b):byScore);
   if(F.vista==="tom")arr.sort((a,b)=>rClaim(a).at-rClaim(b).at);
   if(X.ord)arr=rfxSort(arr,X);

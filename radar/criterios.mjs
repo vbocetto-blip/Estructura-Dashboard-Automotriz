@@ -29,7 +29,8 @@ export const CIUDADES = {
        El dueño trae el auto a la sucursal de La Serena para tasar. */
     pedidos: [
       { nombre: "Audi Q3 2022+", rutas: ["audi/q3"], modelos: ["Q3"], anioMin: 2022, precioMax: 23_000_000 },
-      { nombre: "Jeep Cherokee / Grand Cherokee", rutas: ["jeep/cherokee", "jeep/grand-cherokee"], modelos: ["Cherokee", "Grand Cherokee"], anioMin: 2012, precioMax: 23_000_000 },
+      /* 2-dic-2026: Cherokee solo de La Serena / Coquimbo y alrededores (los de otras regiones salen del Radar) */
+      { nombre: "Jeep Cherokee / Grand Cherokee", rutas: ["jeep/cherokee", "jeep/grand-cherokee"], modelos: ["Cherokee", "Grand Cherokee"], anioMin: 2012, precioMax: 23_000_000, region: "coquimbo", soloZona: true },
       /* 2-dic-2026: Suzuki Baleno 2023, solo La Serena / Coquimbo y alrededores (comunas de la ciudad) */
       { nombre: "Suzuki Baleno 2023", rutas: ["suzuki/baleno"], modelos: ["Baleno"], anioMin: 2023, anioMax: 2023, precioMax: 60_000_000, region: "coquimbo", soloZona: true },
     ],

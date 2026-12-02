@@ -1048,6 +1048,7 @@ nav.tabs .tabind,nav.tabs button[aria-selected="true"]{box-shadow:0 0 0 1px colo
     <nav class="tabs" role="tablist" id="tabs">
       <!-- Dos secciones: Consignación (captar autos) y Venta (venderlos). Autos es el puente y queda a la vista en las dos. Resumen, Piloto y Equipo viven en el menú Más. -->
       <button role="tab" data-v="seguimiento" data-sec="consig" aria-selected="true">Seguimiento<span class="tabn" id="sgN" hidden></span></button>
+      <button role="tab" data-v="tabla" data-sec="consig" aria-selected="false" title="Tabla de contactados por consignador">Tabla<span class="tabn" id="tbN" hidden></span></button>
       <button role="tab" data-v="radar" data-sec="consig" aria-selected="false">Radar</button>
       <button role="tab" data-v="tasador" data-sec="consig" aria-selected="false" title="Tasador: patente o datos del auto → precio de mercado">Tasador</button>
       <button role="tab" data-v="llamadas" data-sec="consig" aria-selected="false">Llamadas</button>
@@ -1071,6 +1072,7 @@ nav.tabs .tabind,nav.tabs button[aria-selected="true"]{box-shadow:0 0 0 1px colo
 <script src="/claude-shim.js"></script>
 <script src="/js/pm-app.js" defer></script>
 <script src="/js/pm-cierre.js" defer></script>
+<script src="/js/pm-cartera.js" defer></script>
 <script src="/js/pm-tasador.js" defer></script>
 <script>
 (function(){
@@ -1356,7 +1358,7 @@ const SUBVISTAS={radar:[["radar","Radar piso"],["virtual","Radar virtual"],["exp
 /* ---------- Dos secciones: Consignación (captar autos) y Venta (venderlos) ----------
    Cada pestaña de trabajo pertenece a una sección; Autos, Resumen, Piloto y Equipo son compartidas.
    La "cadena" muestra los números reales de punta a punta y permite saltar de una sección a la otra. */
-const SEC_DE={tasador:"consig",cierre:"consig",fotos:"venta",seguimiento:"consig",radar:"consig",virtual:"consig",express:"consig",llamadas:"consig",formulario:"consig",agenda:"consig",mandatos:"consig",stock:"venta",compradores:"venta"};
+const SEC_DE={tabla:"consig",tasador:"consig",cierre:"consig",fotos:"venta",seguimiento:"consig",radar:"consig",virtual:"consig",express:"consig",llamadas:"consig",formulario:"consig",agenda:"consig",mandatos:"consig",stock:"venta",compradores:"venta"};
 const SEC_INI={consig:"seguimiento",venta:"stock"};
 const SEC_TXT={consig:["Consignación","captar autos: avisos, llamadas, tasaciones y mandatos"],venta:["Venta","vender autos: stock, compradores y cierres"]};
 const secMem={};
@@ -1541,7 +1543,7 @@ function render(){
   $("#tabs").hidden=S.soloVirtual;
   $(".brand h1").textContent=S.soloVirtual?"Consignación virtual":"{{PM_MARCA}}";
   $(".brand small").textContent=S.soloVirtual?"{{PM_MARCA}} · {{PM_CIUDAD}} · avisos de particulares {{PM_REGION}}":"Consignaciones · {{PM_CIUDAD}} · desde {{PM_INICIO_TXT}}";
-  if(S.soloVirtual)S.view="virtual";
+  if(S.soloVirtual&&S.view!=="tabla")S.view="virtual";
   if(!S.sec){S.sec=lsGet("ansar_sec")==="venta"?"venta":"consig";if(!S.soloVirtual&&S.sec==="venta"&&S.view==="seguimiento")S.view=SEC_INI.venta}
   if(SEC_DE[S.view]&&SEC_DE[S.view]!==S.sec){S.sec=SEC_DE[S.view];lsSet("ansar_sec",S.sec)}
   if(SEC_DE[S.view])secMem[S.sec]=S.view;
@@ -1558,9 +1560,11 @@ function render(){
   if(S.soloVirtual&&S.sinAccesoVirtual)banners.push(`<div class="banner" role="alert"><b>Tu acceso a esta página es de solo lectura.</b> Por eso no ves los avisos ni tu nombre en “Quién contacta”. Pídele a Luis Francisco que, en Compartir, te deje como <b>Colaboradora</b> y vuelve a abrir la página. Si ya eres Colaboradora y sigue igual, tu cuenta de Claude no está dentro de la organización de {{PM_MARCA}}: avísale para que te agregue.</div>`);
   else if(!S.canWrite)banners.push(`<div class="banner">Estás en modo solo lectura. Para registrar autos, pídele a Luis Francisco acceso de Colaborador a esta página.</div>`);
   if(S.offline)banners.push(`<div class="banner">${esc(S.offline)}</div>`);
+  if(S.soloVirtual&&!S.sinAccesoVirtual)banners.push(`<div class="chips subnav" role="group" aria-label="Secciones"><button type="button" data-v="virtual" aria-pressed="${S.view!=="tabla"}">Avisos</button><button type="button" data-v="tabla" aria-pressed="${S.view==="tabla"}">Mi tabla de contactados</button></div>`);
+  {const tb=document.getElementById("tbN");if(tb&&window.PMCartera){let n=0;try{n=PMCartera.pendientes()}catch(_){}tb.hidden=!n;tb.textContent=n||""}}
   const rb=remBanners();if(rb)banners.push(rb);
   if(hoy()<INICIO&&(S.view==="resumen"||S.view==="semanas"))banners.push(`<div class="banner info">El registro oficial parte el <b>miércoles 25 de noviembre de 2026</b>.</div>`);
-  m.innerHTML=banners.join("")+cadenaHtml()+subNav()+({stock:vStock,resumen:vResumen,semanas:vSemanas,autos:vAutos,radar:()=>vRadar("pres"),formulario:vFormulario,agenda:()=>tasSinFechaHtml()+vAgenda(),mandatos:vMandatos,virtual:()=>vRadar("virt"),express:vExpress,llamadas:vLlamadas,seguimiento:vSeg,equipo:vEquipo,piloto:vPiloto,reloj:vReloj,compradores:vCompradores,cierre:()=>window.PMCierre?PMCierre.vCierre():`<p class="none">Cargando…</p>`,tasador:()=>window.PMTasador?PMTasador.vista():`<p class="none">Cargando…</p>`,fotos:()=>window.PMCierre?PMCierre.vFotos():`<p class="none">Cargando…</p>`}[S.view])();
+  m.innerHTML=banners.join("")+cadenaHtml()+subNav()+({stock:vStock,resumen:vResumen,semanas:vSemanas,autos:vAutos,radar:()=>vRadar("pres"),formulario:vFormulario,agenda:()=>tasSinFechaHtml()+vAgenda(),mandatos:vMandatos,virtual:()=>vRadar("virt"),express:vExpress,llamadas:vLlamadas,seguimiento:vSeg,tabla:()=>window.PMCartera?PMCartera.vista():`<p class="none">Cargando…</p>`,equipo:vEquipo,piloto:vPiloto,reloj:vReloj,compradores:vCompradores,cierre:()=>window.PMCierre?PMCierre.vCierre():`<p class="none">Cargando…</p>`,tasador:()=>window.PMTasador?PMTasador.vista():`<p class="none">Cargando…</p>`,fotos:()=>window.PMCierre?PMCierre.vFotos():`<p class="none">Cargando…</p>`}[S.view])();
   {const bn=$("#bN");if(bn){const n=(S.compradores||[]).filter(bDue).length;bn.textContent=n||"";bn.hidden=!n}}
   {const ln=$("#lwN");if(ln){const n=(S.leadsWeb||[]).filter(l=>!l.contactadoEn&&lwActivo(l)).length;ln.textContent=n||"";ln.hidden=!n}}
   {const mn=$("#manN");if(mn){const n=S.radarLoaded?manLista().filter(x=>!x.a).length:0;mn.textContent=n||"";mn.hidden=!n}}
@@ -3234,6 +3238,8 @@ function vRadar(team){
   const venceTxt=l=>{if(!l.length)return "";const t=Math.min(...l.map(r=>rClaim(r).at))+CLAIM_MS-Date.now(),hh=Math.max(0,Math.round(t/3600000));return hh<1?"el primero vence en menos de 1 h":"el primero vence en "+hh+" h"};
   const KV={hoyc:["Contactados hoy",r=>r.ultimoContacto===hoy()],tas:["Tasaciones agendadas o hechas",r=>rNivel(r)>=3],man:["Mandatos firmados",r=>rNivel(r)>=5]};
   let arr=F.vista==="tom"?misT.slice():F.vista==="todos"?all:F.vista==="hoy"?all.filter(seguirHoy):KV[F.vista]?all.filter(KV[F.vista][1]):all.filter(r=>rGrupo(r)===F.vista);
+  /* Los avisos ya contactados salen del Radar: se trabajan en la Tabla de contactados. */
+  const enTabla=["hoy","gest","prenda"].includes(F.vista);if(enTabla)arr=[];else if(F.vista==="todos")arr=arr.filter(r=>rNivel(r)<0||rGrupo(r)==="cerr"||rGrupo(r)==="nopub");
   if(F.motor)arr=arr.filter(r=>r.motor===F.motor);
   if(F.tramo)arr=arr.filter(r=>F.tramo==="Otros"?!TRAMOS.some(t=>t[0]===rTramo(r)):rTramo(r)===F.tramo);
   if(F.quien==="libres")arr=arr.filter(r=>rNivel(r)<0&&!rClaim(r)&&!r.noContactar&&r.estadoAviso!=="no publicado");
@@ -3297,7 +3303,7 @@ function vRadar(team){
   ${!buscando&&rfxN(X)?`<p class="rdet" style="margin:4px 2px">Mis filtros: se muestran <b class="num">${arr.length}</b> de <b class="num">${nAntes}</b> en esta vista.</p>`:""}
   ${!buscando&&F.vista==="tom"?`<div id="rvkb" class="rtomh"><div class="rtomt"><b>Tomados de</b>${tomPor.length>1||(tomCons&&!tomPor.includes(tomCons))||!cons?`<select data-rtomc="1" data-team="${team}" aria-label="Ver los tomados de otro consignador">${[...new Set([cons,...tomPor].filter(Boolean))].map(n=>`<option value="${esc(n)}" ${n===tomCons?"selected":""}>${esc(n)}${n===cons?" (yo)":""} · ${tomDe(n).length}</option>`).join("")}</select>`:`<span>${esc(tomCons)}</span>`}<span class="num rtomn">${misT.length} ${misT.length===1?"aviso":"avisos"}</span><button type="button" class="btn sm" data-rv="pend" data-team="${team}">Volver a Sin contactar</button></div><p class="rdet" style="margin:0">Aquí están juntos los avisos que tomaste y que todavía no contactas: siguen en el Radar y nadie más los toma. Ábrelos en orden; arriba va el que vence antes (cada toma dura 24 h). Al registrar el contacto pasan a En gestión y salen de esta lista.${misT.length?" "+venceTxt(misT)[0].toUpperCase()+venceTxt(misT).slice(1)+".":""}</p></div>`:""}
   ${!buscando&&KV[F.vista]?`<div id="rvkb" class="banner info" style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span>Mostrando: <b>${KV[F.vista][0]}</b> · ${arr.length}</span><button type="button" class="btn sm" data-rv="pend" data-team="${team}">Volver a Sin contactar</button></div>`:""}
-  ${!S.radarLoaded&&S.db?`<p class="none">Cargando radar…</p>`:arr.length?`${(()=>{const nb=arr.filter(banderaHoy).length;return nb?`<p class="rbusy" style="margin:0 0 8px"><b>⚐ ${nb} para contactar hoy</b> · van primero en la lista. Toma el que vayas a llamar con “Lo tomo”.</p>`:""})()}${F.vista==="hoyc"&&!buscando?canalGrupos(arr):`<div class="rlist">${arr.map(rCard).join("")}</div>`}`:`<div class="empty"><h3>${buscando?"Ningún aviso calza con la búsqueda. Prueba con menos palabras.":all.length?"Nada en esta vista":(virt?"Los primeros avisos llegan con la próxima carga del radar":"El radar está vacío")}</h3><p>${all.length?"Cambia el filtro para ver otros avisos.":virt?"Cada mañana hábil a las 9:50 llegan aquí avisos propios: particulares de la {{PM_REGION}} con motor Consignar y rate de consignación 70 o más, distintos de los del Radar.":"Cada mañana de lunes a viernes llegan aquí los avisos nuevos de particulares, con precio contra mercado y mensaje listo."}</p></div>`}`;
+  ${enTabla&&!buscando?`<div class="empty"><h3>Los contactados están en la Tabla</h3><p>Apenas registras el primer contacto, el aviso sale del Radar y pasa a la tabla de su consignador, ordenada por próxima acción.</p><p><button type="button" class="btn primary" data-v="tabla">Abrir la Tabla de contactados</button></p></div>`:!S.radarLoaded&&S.db?`<p class="none">Cargando radar…</p>`:arr.length?`${(()=>{const nb=arr.filter(banderaHoy).length;return nb?`<p class="rbusy" style="margin:0 0 8px"><b>⚐ ${nb} para contactar hoy</b> · van primero en la lista. Toma el que vayas a llamar con “Lo tomo”.</p>`:""})()}${F.vista==="hoyc"&&!buscando?canalGrupos(arr):`<div class="rlist">${arr.map(rCard).join("")}</div>`}`:`<div class="empty"><h3>${buscando?"Ningún aviso calza con la búsqueda. Prueba con menos palabras.":all.length?"Nada en esta vista":(virt?"Los primeros avisos llegan con la próxima carga del radar":"El radar está vacío")}</h3><p>${all.length?"Cambia el filtro para ver otros avisos.":virt?"Cada mañana hábil a las 9:50 llegan aquí avisos propios: particulares de la {{PM_REGION}} con motor Consignar y rate de consignación 70 o más, distintos de los del Radar.":"Cada mañana de lunes a viernes llegan aquí los avisos nuevos de particulares, con precio contra mercado y mensaje listo."}</p></div>`}`;
 }
 /* ---------- Recordatorio: volver a llamar ---------- */
 const REM_OPTS=[["30","30 minutos"],["45","45 minutos"],["60","1 hora"],["90","1 hora y media"],["120","2 horas"],["180","3 horas"],["manana","Mañana a las 10:00"]];
@@ -4749,7 +4755,7 @@ document.addEventListener("submit",e=>{if(e.target.id==="usrForm"){e.preventDefa
 
 /* Don't re-render under someone typing in a week form or the sheet */
 document.addEventListener("toggle",e=>{const d=e.target;if(!d||!d.dataset)return;if(d.dataset.popen)S.popen[d.dataset.popen]=d.open;if(d.dataset.gopen)S.gopen[d.dataset.gopen]=d.open},true);
-function safeRender(){const a=document.activeElement;if(a&&a.dataset&&(a.dataset.pfb||a.dataset.wk||a.dataset.rnota||a.dataset.rfx||a.dataset.rtel||a.dataset.rnom||a.dataset.sgtelin||a.dataset.pf||a.dataset.ptxt||a.dataset.xf||a.dataset.sgnota||a.dataset.rcf||a.dataset.rch||a.dataset.sghora||a.dataset.rbus||a.dataset.hbus||a.dataset.ebus||a.dataset.manq)){S.pendingRender=true;return}if(a&&a.id&&(a.id.startsWith("c_")||a.id.startsWith("b_")||a.id.startsWith("tf_")||a.id.startsWith("th_")||a.id==="pmeta")&&a.tagName!=="SELECT"){S.pendingRender=true;return}S.pendingRender=false;render()}
+function safeRender(){const a=document.activeElement;if(a&&a.dataset&&(a.dataset.ct||a.dataset.pfb||a.dataset.wk||a.dataset.rnota||a.dataset.rfx||a.dataset.rtel||a.dataset.rnom||a.dataset.sgtelin||a.dataset.pf||a.dataset.ptxt||a.dataset.xf||a.dataset.sgnota||a.dataset.rcf||a.dataset.rch||a.dataset.sghora||a.dataset.rbus||a.dataset.hbus||a.dataset.ebus||a.dataset.manq)){S.pendingRender=true;return}if(a&&a.id&&(a.id.startsWith("c_")||a.id.startsWith("b_")||a.id.startsWith("tf_")||a.id.startsWith("th_")||a.id==="pmeta")&&a.tagName!=="SELECT"){S.pendingRender=true;return}S.pendingRender=false;render()}
 /* When someone else updated the list while you typed, refresh once you leave the field (never mid-click) */
 let ptrDown=false,lateT=null;
 document.addEventListener("pointerdown",()=>{ptrDown=true},true);
@@ -4788,7 +4794,7 @@ setInterval(()=>{if((S.view==="radar"||S.view==="virtual"||S.view==="express")&&
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&S.lastSync&&Date.now()-S.lastSync>3600000)refrescar(false)});
 
 /* Puente para módulos externos (Cierre y Fotos): mismo estado, mismas funciones. */
-window.__PM={S,render,safeRender:()=>safeRender(),toast:m=>toast(m),openSheet:(id,pre)=>openSheet(id,pre),parseVeh:v=>parseVeh(v),DOCS,ACTIVOS,miNombre:()=>miNombre()||rCons()||""};
+window.__PM={S,render,safeRender:()=>safeRender(),toast:m=>toast(m),openSheet:(id,pre)=>openSheet(id,pre),parseVeh:v=>parseVeh(v),DOCS,ACTIVOS,miNombre:()=>miNombre()||rCons()||"",NIVEL,rNivel,rRef,callCol,esVirt,telOk,telFmt,normTel,rCons};
 /* ---------- Boot ---------- */
 render();
 (async()=>{
@@ -4807,6 +4813,7 @@ render();
     db.collection("virtual").onSnapshot(s=>{clearTimeout(t2);if(S.offline&&S.offline.startsWith("No se pudo"))S.offline=null;onRadarSnap(s,"virtual");S.lastSync=new Date();setStatus("ok",liveTxt())},err=>{clearTimeout(t2);S.radarErr=err.code;S.radarLoaded=true;setStatus("err","Sin acceso");safeRender()});
     db.doc("config/virtual").onSnapshot(d=>{S.virtuales=(d.exists&&Array.isArray(d.data().miembros))?d.data().miembros:[];S.equipo=S.virtuales.slice();if(!d.exists){S.sinAccesoVirtual=true;S.canWrite=false}else S.sinAccesoVirtual=false;safeRender()},()=>{S.sinAccesoVirtual=true;S.canWrite=false;safeRender()});
     db.collection("virtualLlamadas").onSnapshot(snap=>{S.segVirt=snap.docs.map(d=>({...d.data(),_id:d.id,_col:"virtualLlamadas"}));S.segCalls=S.segVirt.slice();S.segLoaded=true;safeRender()},()=>{});
+    db.collection("cartera").onSnapshot(snap=>{S.cartera=snap.docs.map(d=>({...d.data(),_id:d.id}));safeRender()},()=>{});
     return;
   }
   {const qv=new URLSearchParams(location.search).get("v"),OKV=["seguimiento","radar","tasador","llamadas","formulario","agenda","mandatos","cierre","stock","fotos","compradores","autos"];
@@ -4843,6 +4850,7 @@ render();
   db.collection("virtual").onSnapshot(s=>onRadarSnap(s,"virtual"),()=>{});
   db.collection("llamadas").onSnapshot(snap=>{S.segPres=snap.docs.map(d=>({...d.data(),_id:d.id}));S.segCalls=[...S.segPres,...S.segVirt];if(!snap.metadata.fromCache)S.segLoaded=true;S.segErr=null;safeRender()},err=>{S.segErr=err.code;S.segLoaded=true;safeRender()});
   db.collection("virtualLlamadas").onSnapshot(snap=>{S.segVirt=snap.docs.map(d=>({...d.data(),_id:d.id,_col:"virtualLlamadas"}));S.segCalls=[...S.segPres,...S.segVirt];safeRender()},()=>{});
+  db.collection("cartera").onSnapshot(snap=>{S.cartera=snap.docs.map(d=>({...d.data(),_id:d.id}));safeRender()},()=>{});
   db.collection("segRutina").onSnapshot(snap=>{const o={};snap.docs.forEach(d=>o[d.id]=d.data());S.segRut=o;if(S.view==="seguimiento")safeRender()},()=>{});
   ensureCalls();
 })();

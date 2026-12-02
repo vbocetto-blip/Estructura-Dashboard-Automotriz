@@ -5,7 +5,7 @@ import { reconocer, TIPOS } from "../../public/js/catalogo-autos.js";
 import { ingestaRadar, verificarGitHub } from "../../lib/radar-auto.js";
 import { recibirIndice, rutasTasador, informePublico } from "../../lib/tasador.js";
 import { OPC as LW_OPC, perfilConsigna, puntaje as lwScore, normHorario, diasDisponibles, citaValida, ahoraChile, franjaDe } from "../../public/js/perfil-consigna.js";
-const VIRTUAL_RW = new Set(["virtual", "virtualLlamadas"]);
+const VIRTUAL_RW = new Set(["virtual", "virtualLlamadas", "cartera"]);
 const VIRTUAL_RO = new Set(["config/virtual", "config/jornada"]);
 const json = (o, s = 200, extra = {}) => new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...extra } });
 const now = () => new Date().toISOString();

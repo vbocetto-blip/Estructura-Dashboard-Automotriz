@@ -115,6 +115,13 @@ footer{display:flex;gap:10px;align-items:center}
 .ics{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-size:15px;color:var(--accent);background:none;border:0;padding:0;font:inherit;cursor:pointer}
 /* Pantalla final */
 .done{text-align:center}
+.ok-check{display:grid;place-items:center;width:84px;height:84px;margin:4px auto 20px;border-radius:50%;background:#34C759;box-shadow:0 0 0 10px rgba(52,199,89,.14),0 10px 28px rgba(52,199,89,.35);animation:pop .6s var(--spring) both}
+.ok-check svg{width:42px;height:42px}.ok-check path{stroke:#fff;stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30;animation:trazo .45s .35s ease-out forwards}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}@keyframes trazo{to{stroke-dashoffset:0}}
+.done h2.okt{color:var(--good)}
+.done .next{background:rgba(52,199,89,.09);box-shadow:inset 0 0 0 1px rgba(52,199,89,.28)}.done .next b{color:var(--good)}.done .ics{color:var(--good)}
+body.fin #bar{background:#34C759}
+@media (prefers-reduced-motion:reduce){.ok-check,.ok-check path{animation:none;stroke-dashoffset:0}}
 .done .av{width:96px;height:96px;margin:0 auto 18px}
 .done .pfk{display:block;margin-bottom:4px}
 .done h2{margin-bottom:10px}
@@ -185,7 +192,7 @@ footer{display:flex;gap:10px;align-items:center}
     <section class="step on" data-s="0">
       <h1>Vende tu auto sin perder tiempo.</h1>
       <p class="lead">Responde unas preguntas rápidas y mira cómo se arma tu perfil de venta. Con eso te proponemos el mejor camino para consignarlo.</p>
-      <ul class="perks"><li>Tasación referencial sin costo ni compromiso</li><li>Lo publicamos, lo mostramos y hacemos los trámites</li><li>Toma unos 2 minutos, casi todo con un toque</li></ul>
+      <ul class="perks"><li>Tasación referencial sin costo ni compromiso</li><li>Lo publicamos, lo mostramos y hacemos los trámites</li><li>Solo 2 minutos</li></ul>
     </section>
 
     <!-- 1 · Auto -->
@@ -259,14 +266,8 @@ footer{display:flex;gap:10px;align-items:center}
       <div class="fields"><label class="f">Monto aproximado en pesos<input type="text" name="precio" inputmode="numeric" placeholder="Ej: 11.500.000" maxlength="12"></label></div>
     </section>
 
-    <!-- 10 · Cambio -->
-    <section class="step" data-s="11" data-q data-pick="cambio">
-      <h2>¿Te interesa recibir otro auto como parte del pago?</h2>
-      <div class="opts"><button type="button" class="opt" data-v="si">Sí, me interesa</button><button type="button" class="opt" data-v="quizas">Tal vez</button><button type="button" class="opt" data-v="no">No</button></div>
-    </section>
-
     <!-- 12 · Por qué te conviene consignar (según sus respuestas) -->
-    <section class="step ins" data-s="12" data-insight="porque">
+    <section class="step ins" data-s="11" data-insight="porque">
       <p class="eyebrow">Hecho a tu medida</p>
       <h2 id="pqTitulo">Por qué te conviene consignar</h2>
       <p class="hint" id="pqSub"></p>
@@ -274,7 +275,7 @@ footer{display:flex;gap:10px;align-items:center}
     </section>
 
     <!-- 13 · Modalidad -->
-    <section class="step" data-s="13" data-q data-pick="modalidad">
+    <section class="step" data-s="12" data-q data-pick="modalidad">
       <h2>¿Cómo prefieres partir?</h2><p class="hint">La tasación es sin costo y referencial hasta revisar el auto.</p>
       <div class="opts">
         <button type="button" class="opt" data-v="presencial"><span><em class="rec">Recomendado</em>Llevar el auto a Ansar<small>Con el auto a la vista la tasación es más precisa, y si te acomoda el rango dejas todo listo en la misma visita.</small></span></button>
@@ -284,7 +285,7 @@ footer{display:flex;gap:10px;align-items:center}
     </section>
 
     <!-- 14 · Calendario: elige día y hora (se salta si pidió llamada) -->
-    <section class="step" data-s="14" data-q data-cal>
+    <section class="step" data-s="13" data-q data-cal>
       <h2 id="calTit">¿Cuándo traes tu auto?</h2><p class="hint" id="calHint">Elige el día y la hora que te acomoden. Solo ves horas libres.</p>
       <div class="cal" id="cal"><p class="hint">Cargando horas disponibles…</p></div>
       <p class="calsel" id="calSel" hidden></p>
@@ -292,7 +293,7 @@ footer{display:flex;gap:10px;align-items:center}
     </section>
 
     <!-- 13 · Contacto -->
-    <section class="step" data-s="15" data-q>
+    <section class="step" data-s="14" data-q>
       <h2>¿Dónde te contactamos?</h2><p class="hint">Te escribimos por WhatsApp para coordinar la tasación.</p>
       <div class="fields">
         <label class="f">Nombre<input type="text" name="nombre" autocomplete="given-name" required maxlength="60"></label>
@@ -306,16 +307,11 @@ footer{display:flex;gap:10px;align-items:center}
     </section>
 
     <!-- 14 · Perfil final -->
-    <section class="step done" data-s="16">
-      <span class="av" id="avFin" aria-hidden="true"></span>
-      <span class="pfk">Tu perfil de venta</span>
-      <h2 id="finName"></h2>
-      <p class="lead" id="finPlan"></p>
-      <ul class="chips" id="finChips"></ul>
-      <ul class="dijiste" id="finDijiste"></ul>
-      <div class="next"><b>Tu próximo paso</b><span id="finPaso"></span><br><button type="button" class="ics" id="btnIcs" hidden>＋ Agregar a mi calendario</button></div>
-      <ol class="road" aria-label="Camino para vender tu auto"><li class="ok">Perfil</li><li class="now">Tasación</li><li>Mandato</li><li>Publicación</li><li>Venta</li></ol>
-      <p class="hint" style="margin-top:22px">¡Gracias, <span id="nomOk"></span>! La tasación es referencial hasta revisar el auto.</p>
+    <section class="step done" data-s="15">
+      <span class="ok-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      <h2 class="okt">¡Excelente<span id="nomOk"></span>!</h2>
+      <p class="lead">El equipo de Ansar te contactará. Te esperamos en la sucursal.</p>
+      <div class="next" id="finCita" hidden><b>Tu hora</b><span id="finPaso"></span><br><button type="button" class="ics" id="btnIcs">＋ Agregar a mi calendario</button></div>
     </section>
     <p class="err" id="err" role="alert"></p>
   </form>
@@ -353,12 +349,11 @@ const RESUELVE = {
   prioridad: { precio: ["Quieres el mejor precio", "Lo fijamos con datos reales y lo acordamos contigo en la tasación."], rapidez: ["Quieres venderlo rápido", "Precio de salida competitivo y publicación desde el primer día."],
     tramites: ["No quieres hacer trámites", "Tú firmas el mandato; nosotros hacemos el resto."], seguridad: ["Quieres vender seguro", "No recibes a desconocidos: nos encargamos nosotros y todo queda por escrito."] },
   cuando: { mes: ["Quieres venderlo este mes", "Podemos tasarlo esta semana."], "1a3": ["Quieres venderlo en 1 a 3 meses", "Hay tiempo para fijar bien el precio desde el inicio."], viendo: ["Estás viendo opciones", "La tasación es sin costo ni compromiso: decides con un número real."] },
-  publicado: { parado: ["Lleva más de un mes publicado", "Lo relanzamos con otra presentación y un precio afinado."], reciente: ["Ya lo publicaste", "Le sumamos nuestra publicación y atención a interesados."] },
-  cambio: { si: ["Quieres recibir otro auto", "En la misma visita vemos opciones para tu próximo auto."] }
+  publicado: { parado: ["Lleva más de un mes publicado", "Lo relanzamos con otra presentación y un precio afinado."], reciente: ["Ya lo publicaste", "Le sumamos nuestra publicación y atención a interesados."] }
 };
 
 const VERSION_POLITICA = "2026-11-07";
-const CONTACTO = 15, FIN = 16, FRANJA = 14, CAL = 14, PRECIO = 10;
+const CONTACTO = 14, FIN = 15, FRANJA = 13, CAL = 13, PRECIO = 10;
 const TONO = { estancado: "#FF9F0A", explorador: "#32ADE6", cambio: "#AF52DE", liquidez: "#34C759", delegador: "#0A84FF", decidido: "#FF375F" };
 /* Etiquetas que ve el cliente (en su voz, sin lenguaje interno). */
 const CHIP = {
@@ -369,7 +364,6 @@ const CHIP = {
   prioridad: { precio: "Mejor precio", rapidez: "Rapidez", tramites: "Cero trámites", seguridad: "Seguridad" },
   titular: { si: "A tu nombre", familiar: "De un familiar", no: "Otro titular" },
   prenda: { no: "Sin prenda", si: "Con prenda", nose: "Prenda por confirmar" },
-  cambio: { si: "Recibe otro auto", quizas: "Quizás recibe otro" },
   modalidad: { presencial: "Tasación en Ansar", virtual: "Tasación a distancia", llamada: "Llamada primero" },
   franja: { manana: "Mañanas", tarde: "Tardes", sabado: "Sábado" }
 };
@@ -390,7 +384,6 @@ const TIP = {
   "titular:no": "Sin problema: quien firme debe ser el dueño o tener poder.",
   "prenda:si": "Se puede gestionar igual; lo revisamos en la tasación.",
   "prenda:nose": "Lo revisamos juntos con el certificado de anotaciones.",
-  "cambio:si": "Genial: en la misma visita vemos opciones para tu próximo auto.",
   "modalidad:presencial": "Buena elección: en una sola visita puedes dejar todo listo.",
   "modalidad:virtual": "Partimos con fotos; para firmar coordinamos una visita corta.",
   "modalidad:llamada": "Te llamamos en horario de atención.",
@@ -644,16 +637,10 @@ function actualizaPerfil(tipKey) {
 function pantallaFinal() {
   const d = datos(), p = perfilConsigna(d);
   document.documentElement.style.setProperty("--tone", TONO[p.arquetipo] || "");
-  $("ring").setAttribute("stroke-dashoffset", "0");
-  $("avFin").innerHTML = $("av").innerHTML.replace(' id="ring"', "");
-  $("finName").textContent = p.cliente.nombre;
-  $("finPlan").textContent = p.cliente.plan;
-  pintaChips($("finChips"), chipsDe(d), false);
-  $("finPaso").textContent = p.cliente.paso || "Te escribimos por WhatsApp en horario de atención para coordinar la tasación.";
-  $("nomOk").textContent = d.nombre.split(" ")[0];
-  $("btnIcs").hidden = !picks.cita;
-  const dj = ["prioridad", "cuando", "publicado", "cambio"].map(k => RESUELVE[k] && RESUELVE[k][d[k]]).filter(Boolean).slice(0, 3);
-  $("finDijiste").innerHTML = dj.map(([a, b]) => `<li><b>${esc(a)}</b>${esc(b)}</li>`).join("");
+  $("ring").setAttribute("stroke-dashoffset", "0"); document.body.classList.add("fin");
+  const nom = d.nombre.split(" ")[0]; $("nomOk").textContent = nom ? ", " + nom : "";
+  $("finCita").hidden = !picks.cita;
+  if (picks.cita) $("finPaso").textContent = (picks.modalidad === "virtual" ? "Videollamada el " : "Te esperamos el ") + fechaLarga(picks.cita.fecha) + " a las " + picks.cita.hora + ".";
   pf.hidden = true;
 }
 

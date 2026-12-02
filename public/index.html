@@ -3160,7 +3160,11 @@ const banderaHoy=r=>r.banderaHoy===hoy()&&rNivel(r)<0&&!r.noContactar&&r.estadoA
 const avisoNuevo=r=>!!r.avisoNuevo&&r.avisoNuevo>=sgPlus(hoy(),-5)&&rNivel(r)<0&&!r.noContactar&&r.estadoAviso!=="no publicado";
 const seguirHoy=r=>{const n=rNivel(r),p=rProx(r);return (n===2||(n===0&&(Number(r.nContactos)||0)<3))&&!r.noContactar&&r.estadoAviso!=="no publicado"&&!!p&&p<=hoy()};
 /* ---------- Filtros personales del Radar (se guardan por consignador en este navegador) ---------- */
-const RFX_DEF={q:"",trans:"",pmin:"",pmax:"",adesde:"",kmax:"",src:"",sub:"",liq:"",smin:"",comuna:"",media:"",ord:""};
+const RFX_DEF={q:"",trans:"",pmin:"",pmax:"",adesde:"",kmax:"",src:"",sub:"",liq:"",smin:"",comuna:"",media:"",zona:"",ord:""};
+/* Zona local del panel (comunas donde el dueño llega fácil a la sucursal). Lo demás es "fuera de zona". */
+const ZONA_LOCAL=new Set("{{PM_ZONA_LOCAL}}".split("|").map(rfxTxt0=>rfxTxt0.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim()).filter(Boolean));
+/* Solo los pedidos especiales traen avisos de otras regiones: el resto del Radar ya es de la zona (incluye barrios como Peñuelas o La Florida). */
+const esLocal=r=>{if(r.ruta!=="Pedido especial")return true;const c=String(r.comuna||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();return !c||ZONA_LOCAL.has(c)};
 const rfxKey=team=>"ansar_rfx_"+team+"_"+(rCons()||"");
 function rfx(team){S.rfx=S.rfx||{};const k=rfxKey(team);if(!S.rfx[k]){let v={};try{v=JSON.parse(lsGet(k)||"{}")}catch(_){}S.rfx[k]={...RFX_DEF,...v}}return S.rfx[k]}
 function rfxSave(team){lsSet(rfxKey(team),JSON.stringify(rfx(team)))}
@@ -3180,6 +3184,8 @@ function rfxApply(arr,X,virt){
   if(X.trans)arr=arr.filter(r=>X.trans==="sd"?!rTrans(r):rTrans(r)===X.trans);
   if(X.liq)arr=arr.filter(r=>r.liq===X.liq);
   if(X.comuna)arr=arr.filter(r=>rfxTxt(r.comuna).includes(rfxTxt(X.comuna)));
+  if(X.zona==="local")arr=arr.filter(esLocal);
+  if(X.zona==="fuera")arr=arr.filter(r=>!esLocal(r));
   if(X.media==="con")arr=arr.filter(r=>Number(r.med)>0);
   if(X.media==="sin")arr=arr.filter(r=>!(Number(r.med)>0));
   if(sm!=null)arr=arr.filter(r=>Number(virt?r.rateC:r.puntaje)>=sm);
@@ -3279,7 +3285,7 @@ function vRadar(team){
     <div class="rdsel">
       <label><span>Quién</span><select data-rqs="1" data-team="${team}">${[["","Todo el equipo"],["libres","Libres"],["mios","Míos"]].map(([k,l])=>`<option value="${k}" ${F.quien===k?"selected":""}>${l}</option>`).join("")}</select></label>
       <label><span>Motor</span><select data-rms="1" data-team="${team}">${[["","Todos"],...MOTORES.map(m=>[m,m])].map(([k,l])=>`<option value="${k}" ${F.motor===k?"selected":""}>${l}</option>`).join("")}</select></label>
-      ${(()=>{const base=F.vista==="todos"?all:F.vista==="hoy"?all.filter(seguirHoy):KV[F.vista]?all.filter(KV[F.vista][1]):all.filter(r=>rGrupo(r)===F.vista);const cur=rfx(team).src||"";const ord=["Mercado Libre","Facebook Marketplace","Yapo","Chileautos"];const otras=[...new Set(base.map(r=>r.src).filter(s=>s&&!ord.includes(s)))].sort();const lista=[...ord,...otras].filter(s=>s===cur||base.some(r=>r.src===s));const lab=s=>SRCP[s]?SRCP[s][1].replace("⚑ ",""):s;return `<div class="rsrcf" role="group" aria-label="Filtrar por fuente del aviso"><span>Fuente</span><button type="button" class="mkpbtn" data-rsrc="" data-team="${team}" aria-pressed="${!cur}">Todas <span class="num">${base.length}</span></button>${lista.map(s=>`<button type="button" class="mkpbtn" data-rsrc="${esc(s)}" data-team="${team}" aria-pressed="${cur===s}">${esc(lab(s))} <span class="num">${base.filter(r=>r.src===s).length}</span></button>`).join("")}</div>`})()}
+      ${(()=>{const base=F.vista==="todos"?all:F.vista==="hoy"?all.filter(seguirHoy):KV[F.vista]?all.filter(KV[F.vista][1]):all.filter(r=>rGrupo(r)===F.vista);const cur=rfx(team).src||"";const ord=["Mercado Libre","Facebook Marketplace","Yapo","Chileautos"];const otras=[...new Set(base.map(r=>r.src).filter(s=>s&&!ord.includes(s)))].sort();const lista=[...ord,...otras].filter(s=>s===cur||base.some(r=>r.src===s));const lab=s=>SRCP[s]?SRCP[s][1].replace("⚑ ",""):s;return `<div class="rsrcf" role="group" aria-label="Filtrar por fuente del aviso"><span>Fuente</span><button type="button" class="mkpbtn" data-rsrc="" data-team="${team}" aria-pressed="${!cur}">Todas <span class="num">${base.length}</span></button>${lista.map(s=>`<button type="button" class="mkpbtn" data-rsrc="${esc(s)}" data-team="${team}" aria-pressed="${cur===s}">${esc(lab(s))} <span class="num">${base.filter(r=>r.src===s).length}</span></button>`).join("")}</div>${(()=>{const zc=rfx(team).zona||"",nF=base.filter(r=>!esLocal(r)).length;return `<div class="rsrcf" role="group" aria-label="Filtrar por zona del aviso"><span>Zona</span><button type="button" class="mkpbtn" data-rzona="" data-team="${team}" aria-pressed="${!zc}">Todas <span class="num">${base.length}</span></button><button type="button" class="mkpbtn" data-rzona="local" data-team="${team}" aria-pressed="${zc==="local"}" title="{{PM_ZONA_LOCAL_TXT}}">{{PM_CIUDAD}} y alrededores <span class="num">${base.length-nF}</span></button><button type="button" class="mkpbtn" data-rzona="fuera" data-team="${team}" aria-pressed="${zc==="fuera"}" title="Avisos de otras regiones (pedidos especiales)">Fuera de zona <span class="num">${nF}</span></button></div>`})()}`})()}
       <button type="button" class="mkpbtn" data-rsub="${team}" aria-pressed="${rfx(team).sub==="Alta Gama"}">◆ Alta Gama <span class="num">${(F.vista==="todos"?all:F.vista==="hoy"?all.filter(seguirHoy):KV[F.vista]?all.filter(KV[F.vista][1]):all.filter(r=>rGrupo(r)===F.vista)).filter(r=>r.subtema==="Alta Gama").length}</span></button>
       <button type="button" class="mkpbtn" data-rold="1" aria-pressed="${!!S.verViejos}" title="Los avisos anteriores a 2015 están ocultos, no borrados">${S.verViejos?"Ocultar":"Ver"} anteriores a 2015 <span class="num">${nViejos}</span></button>
       <label><span>Antigüedad</span><select data-rtrs="1" data-team="${team}">${[["","Toda"],...TRAMOS,["Otros","Otros / sin dato"]].map(([k,l])=>`<option value="${k}" ${(F.tramo||"")===k?"selected":""}>${l}${k?" ("+all.filter(r=>rGrupo(r)==="pend"&&(k==="Otros"?!TRAMOS.some(t=>t[0]===rTramo(r)):rTramo(r)===k)).length+")":""}</option>`).join("")}</select></label>
@@ -4577,6 +4583,7 @@ document.addEventListener("click",e=>{
   if(t.dataset.cgo){const [sec,v,vista]=t.dataset.cgo.split("|");if(v==="radar"&&vista&&S.rf&&S.rf.pres)S.rf.pres.vista=vista;if(sec&&SEC_INI[sec]){S.sec=sec;lsSet("ansar_sec",sec)}S.view=v;ensureCalls();render();window.scrollTo(0,0);return}
   if(t.dataset.v){S.view=t.dataset.v;ensureCalls();if(S.view==="reloj")relojCargar(true);render();window.scrollTo(0,0);return}
   if(t.dataset.rv){S.rf[t.dataset.team||"pres"].vista=t.dataset.rv;render();return}
+  if(t.dataset.rzona!=null&&t.dataset.team){const tm=t.dataset.team,X=rfx(tm),v=t.dataset.rzona;X.zona=X.zona===v?"":v;rfxSave(tm);render();return}
   if(t.dataset.rsrc!=null&&t.dataset.team){const tm=t.dataset.team,X=rfx(tm),v=t.dataset.rsrc;X.src=X.src===v?"":v;rfxSave(tm);render();return}
   if(t.dataset.rmkp){const tm=t.dataset.rmkp,X=rfx(tm);X.src=X.src==="Facebook Marketplace"?"":"Facebook Marketplace";rfxSave(tm);render();return}
   if(t.dataset.rold){S.verViejos=!S.verViejos;render();return}

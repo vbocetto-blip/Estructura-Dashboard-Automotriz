@@ -23,6 +23,15 @@ export const CIUDADES = {
     soloSegmentoCConPuntaje: 80,
     maxNuevosPorDia: 60,
     minimoEnRadar: 0,
+    /* Pedidos especiales de Ansar (2-dic-2026): modelos que Ansar quiere consignar sí o sí.
+       Se buscan en Mercado Libre de TODO Chile (solo particulares) y entran con criterio flojo:
+       si no dan la ganancia de $1,5M igual entran, ordenados por puntaje y con el margen a la vista.
+       El dueño trae el auto a la sucursal de La Serena para tasar. */
+    pedidos: [
+      { nombre: "Audi Q3 2022+", rutas: ["audi/q3"], modelos: ["Q3"], anioMin: 2022, precioMax: 23_000_000 },
+      { nombre: "Jeep Cherokee / Grand Cherokee", rutas: ["jeep/cherokee", "jeep/grand-cherokee"], modelos: ["Cherokee", "Grand Cherokee"], anioMin: 2012, precioMax: 23_000_000 },
+    ],
+    pedidoMaxPorModelo: 40,
   },
 };
 

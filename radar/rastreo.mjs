@@ -252,13 +252,17 @@ async function indiceTasador(lista, hist) {
 async function pedidosCiudad(c, hist, traerLista = mlLista) {
   const out = [];
   for (const pd of c.pedidos || []) {
-    const mods = new Set(pd.modelos.map(norm));
+    const mods = new Set(pd.modelos.map(norm)), zonaC = new Set(c.comunas.map(norm));
     const todos = [], part = new Set();
     for (const ruta of pd.rutas) {
       try {
         /* Mercado: todos los vendedores del modelo (hasta 3 páginas), para la mediana por año */
         (await traerLista(ruta, "nacional", 3)).forEach(y => todos.push(y));
-        (await traerLista(ruta + "/particular", "nacional", 5, `PriceRange_0CLP-${pd.precioMax}CLP`)).forEach(y => { part.add(y.id); todos.push(y); });
+        const filtro = `PriceRange_0CLP-${pd.precioMax}CLP`;
+        let ps;
+        try { ps = await traerLista(ruta + (pd.region ? "/" + pd.region : "") + "/particular", pd.region || "nacional", 5, filtro); }
+        catch (e) { if (!pd.region) throw e; ps = await traerLista(ruta + "/particular", "nacional", 8, filtro); } // si la ruta por región falla, nacional y se filtra por comuna
+        ps.forEach(y => { part.add(y.id); todos.push(y); });
       } catch (e) { log("  pedido sin datos:", ruta, String(e.message || e)); }
       await espera(1200);
     }
@@ -268,7 +272,8 @@ async function pedidosCiudad(c, hist, traerLista = mlLista) {
     const cands = [];
     for (const x of lista) {
       if (!part.has(x.id) || AUTOMOTORA.test(x.titulo) || EXCLUIR.test(x.titulo)) continue;
-      if (!(x.precio >= 1_000_000 && x.precio <= pd.precioMax) || !x.anio || x.anio < pd.anioMin) continue;
+      if (!(x.precio >= 1_000_000 && x.precio <= pd.precioMax) || !x.anio || x.anio < pd.anioMin || (pd.anioMax && x.anio > pd.anioMax)) continue;
+      if (pd.soloZona && !zonaC.has(norm(x.comuna))) continue;
       x.particular = true;
       const m = comparar(x); x.med = m.med; x.n = m.n; x.ganancia = m.med ? m.med - x.precio : null;
       x.medFuente = m.med ? `mediana de ${m.n} avisos Mercado Libre nacional (${x.modelo} ${x.anio} ±1)` : "";
@@ -280,7 +285,7 @@ async function pedidosCiudad(c, hist, traerLista = mlLista) {
       cands.push({ ...x, dias, ...sc, pedido: pd.nombre });
     }
     cands.sort((a, b) => b.puntaje - a.puntaje);
-    log(`Pedido ${pd.nombre}: ${cands.length} particulares bajo ${clp(pd.precioMax)} en Chile`);
+    log(`Pedido ${pd.nombre}: ${cands.length} particulares bajo ${clp(pd.precioMax)} ${pd.soloZona ? "en la zona" : "en Chile"}`);
     out.push(...cands.slice(0, c.pedidoMaxPorModelo || 40));
   }
   return out;

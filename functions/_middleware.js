@@ -22,6 +22,8 @@ const CIUDADES = {
     PM_INICIO_TXT: "2 nov 2026",
     PM_DIRECCION: "Av. Balmaceda 1351, La Serena, al lado del estadio La Portada, frente al Unimarc.",
     PM_ZONA_RADAR: "La Serena, Coquimbo y el resto de la IV Región",
+    PM_ZONA_LOCAL: "La Serena|Coquimbo|Vicuña|Andacollo|La Higuera|Paihuano",
+    PM_ZONA_LOCAL_TXT: "La Serena, Coquimbo, Vicuña, Andacollo, La Higuera y Paihuano",
     PM_COMUNAS: ["La Serena", "Coquimbo", "Ovalle", "Vicuña", "Andacollo", "La Higuera", "Paihuano", "Monte Patria", "Punitaqui", "Río Hurtado", "Combarbalá", "Illapel", "Salamanca", "Los Vilos", "Canela"],
   },
 };

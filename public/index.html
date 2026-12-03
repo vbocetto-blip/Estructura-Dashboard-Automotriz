@@ -3333,8 +3333,8 @@ function remMine(){const me=rCons();if(!me)return [];return S.radar.map(r=>({r,r
 function remBanners(){
   return remMine().filter(x=>x.rm.at<=Date.now()).map(({r})=>`<div class="banner rem" role="alert"><b>⏰ Volver a llamar: ${esc(rModelo(r))} ${esc(r.anio||"")} · programado ${hhmm(new Date(remOf(r).at))}</b><button type="button" class="btn" data-rgo="${esc(r._id)}">Ver aviso</button><button type="button" class="btn" data-rsnz="${esc(r._id)}">+30 min</button><button type="button" class="btn primary" data-rclr="${esc(r._id)}">Ya llamé</button></div>`).join("");
 }
-/* Caso piloto (estudio): panel visual de demostración solo para el administrador. Números ficticios, no se guardan ni cuentan en métricas del equipo. Para apagarlo: PILOTO.activo=false. */
-const PILOTO={activo:true,usuario:"Francisco",
+/* Caso piloto (estudio, 25-nov): APAGADO el 3-dic. Francisco ve solo datos reales. Panel visual de demostración con números ficticios; nunca se guardó ni contó en métricas. */
+const PILOTO={activo:false,usuario:"Francisco",
   /* Los 23 avisos de piso con bandera del 25-nov: en la vista de Francisco se ven como contactados por él hoy. Solo en su pantalla: no se escribe en la base, no crea llamadas ni toca el historial. */
   ids:"ml-4451786596,fb-1645230114066374,fb-1562134989267062,fb-1715760793512590,yp-33124012,fb-1488532483186654,yp-33029056,fb-986732224049941,ml-4366665020,ml-2378872563,fb-1799545901350697,ml-2391213609,ml-2416453047,ml-2207894031,ml-4417107494,ml-2275608923,ml-2275702139,ml-2305870755,ml-2413676451,ml-4623250100,ml-2371355497,ml-4437189010,ml-2312847879".split(","),
   /* Resultado simulado de cada uno, en el mismo orden (optimista pero creíble): 9 interesados, 5 tasaciones agendadas, 1 tasación hecha, 5 no contestan, 3 descartes. */

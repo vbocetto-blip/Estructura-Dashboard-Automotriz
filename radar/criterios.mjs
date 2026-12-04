@@ -7,11 +7,13 @@ export const PESOS = { margen: 30, motivacion: 20, salida: 20, frescura: 10, rie
 export const CIUDADES = {
   /* Ansar Automotriz · La Serena. Criterio de Ansar: solo particulares, ganancia de $1,5M para arriba,
      avisos frescos primero (los de 0 a 5 días puntúan más), autos 2015 o más nuevos (el Radar ya oculta los anteriores).
-     Zona: provincia de Elqui. Ovalle/Limarí queda para el Radar de Pulso Motor Ovalle, para no llamar dos veces al mismo dueño. */
+     Zona: provincia de Elqui + provincia de Choapa (4-dic-2026: potenciar consignación en toda la IV Región).
+     Ovalle/Limarí queda para el Radar de Pulso Motor Ovalle, para no llamar dos veces al mismo dueño. */
   ansar: {
     nombre: "La Serena",
     panel: "https://estructura-dashboard-automotriz.pages.dev",
-    comunas: ["La Serena", "Coquimbo", "Vicuña", "Andacollo", "La Higuera", "Paihuano"],
+    comunas: ["La Serena", "Coquimbo", "Vicuña", "Andacollo", "La Higuera", "Paihuano",
+              "Illapel", "Salamanca", "Los Vilos", "Canela"],
     comunaCentral: "La Serena",
     precioMin: 5_000_000, precioMax: 60_000_000,
     anioMin: 2015,
@@ -21,8 +23,8 @@ export const CIUDADES = {
     anioMenosMargen: 2100,            // sin excepción: todo auto debe dejar $1,5M o más
     gananciaMinNuevos: 1_500_000,
     soloSegmentoCConPuntaje: 80,
-    maxNuevosPorDia: 60,
-    minimoEnRadar: 0,
+    maxNuevosPorDia: 80,
+    minimoEnRadar: 30,                // 4-dic-2026: si no hay 30 que den $1,5M, completa con los mejores bajo la mediana (marcados "completa mínimo diario")
     /* Pedidos especiales de Ansar (2-dic-2026): modelos que Ansar quiere consignar sí o sí.
        Se buscan en Mercado Libre de TODO Chile (solo particulares) y entran con criterio flojo:
        si no dan la ganancia de $1,5M igual entran, ordenados por puntaje y con el margen a la vista.
@@ -32,6 +34,10 @@ export const CIUDADES = {
       { nombre: "Jeep Cherokee / Grand Cherokee", rutas: ["jeep/cherokee", "jeep/grand-cherokee"], modelos: ["Cherokee", "Grand Cherokee"], anioMin: 2012, precioMax: 23_000_000 },
       /* 2-dic-2026: Suzuki Baleno 2023, solo La Serena / Coquimbo y alrededores (comunas de la ciudad) */
       { nombre: "Suzuki Baleno 2023", rutas: ["suzuki/baleno"], modelos: ["Baleno"], anioMin: 2023, anioMax: 2023, precioMax: 60_000_000, region: "coquimbo", soloZona: true },
+      /* 4-dic-2026: Ford Ranger diésel 2024 en adelante, toda la IV Región. Hay compradores esperando con pago al contado:
+         va primero en el Radar. La Ranger nueva en Chile es diésel salvo la Raptor (bencina): se excluye Raptor y cualquier aviso que diga bencina. */
+      { nombre: "Ford Ranger diésel 2024+", rutas: ["ford/ranger"], modelos: ["Ranger"], anioMin: 2024, precioMax: 60_000_000, region: "coquimbo",
+        excluir: /raptor|bencina|gasolina|nafta|ecoboost/i, prioridad: 25, nota: "compradores al contado esperando · confirmar diésel en el llamado" },
     ],
     pedidoMaxPorModelo: 40,
   },

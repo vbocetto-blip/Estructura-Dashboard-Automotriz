@@ -274,18 +274,20 @@ async function pedidosCiudad(c, hist, traerLista = mlLista) {
       if (!part.has(x.id) || AUTOMOTORA.test(x.titulo) || EXCLUIR.test(x.titulo)) continue;
       if (!(x.precio >= 1_000_000 && x.precio <= pd.precioMax) || !x.anio || x.anio < pd.anioMin || (pd.anioMax && x.anio > pd.anioMax)) continue;
       if (pd.soloZona && !zonaC.has(norm(x.comuna))) continue;
+      if (pd.excluir && pd.excluir.test(x.titulo + " " + x.desc)) continue;
       x.particular = true;
       const m = comparar(x); x.med = m.med; x.n = m.n; x.ganancia = m.med ? m.med - x.precio : null;
       x.medFuente = m.med ? `mediana de ${m.n} avisos Mercado Libre nacional (${x.modelo} ${x.anio} ±1)` : "";
       x.seg = segmento(x);
       const h = hist[x.id], dias = h ? Math.max(0, diasEntre(h.f0, HOY)) : null;
       const sc = puntuar(x, c, dias);
+      if (pd.prioridad) sc.puntaje = Math.min(100, sc.puntaje + pd.prioridad); // pedido con comprador esperando: arriba del Radar
       const flojo = !(x.ganancia >= c.gananciaMin);
-      sc.senal = [`Pedido Ansar: ${pd.nombre}`, flojo ? (x.ganancia == null ? "sin mediana: tasar" : "margen bajo $1,5M: negociar") : "", sc.senal].filter(Boolean).join(" · ");
+      sc.senal = [`Pedido Ansar: ${pd.nombre}`, pd.nota || "", flojo ? (x.ganancia == null ? "sin mediana: tasar" : "margen bajo $1,5M: negociar") : "", sc.senal].filter(Boolean).join(" · ");
       cands.push({ ...x, dias, ...sc, pedido: pd.nombre });
     }
     cands.sort((a, b) => b.puntaje - a.puntaje);
-    log(`Pedido ${pd.nombre}: ${cands.length} particulares bajo ${clp(pd.precioMax)} ${pd.soloZona ? "en la zona" : "en Chile"}`);
+    log(`Pedido ${pd.nombre}: ${cands.length} particulares bajo ${clp(pd.precioMax)} ${pd.soloZona ? "en la zona" : pd.region ? "en la región" : "en Chile"}`);
     out.push(...cands.slice(0, c.pedidoMaxPorModelo || 40));
   }
   return out;

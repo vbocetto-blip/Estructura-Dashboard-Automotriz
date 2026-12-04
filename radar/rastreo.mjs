@@ -356,7 +356,7 @@ function paraCiudad(clave, c, avisos, hist) {
     const okMargen = x.n >= 3 && (x.ganancia >= c.gananciaMin || (x.anio >= c.anioMenosMargen && x.ganancia >= c.gananciaMinNuevos));
     const okSeg = x.seg !== "C" || it.puntaje >= c.soloSegmentoCConPuntaje;
     if (okBase && okDias && okMargen && okSeg) estrictos.push(it);
-    else if (x.precio > 0 && x.anio && (x.ganancia == null || x.ganancia > 0)) blandos.push(it); // relleno: nunca un auto sobre la mediana
+    else if (x.precio > 0 && x.anio && okDias && (x.ganancia == null || x.ganancia > 0)) blandos.push(it); // relleno: nunca un auto sobre la mediana ni más viejo que diasMax
   }
   const por = (a, b) => b.puntaje - a.puntaje;
   let sel = estrictos.sort(por);
@@ -438,13 +438,13 @@ async function main() {
     const ya = new Set(zonaSel.map(x => x.id));
     const sel = zonaSel.concat(ped.filter(x => !ya.has(x.id))).map(aDoc).sort((a, b) => b.puntaje - a.puntaje);
     /* Bandera "contactar hoy": los N mejores del día (pedidos primero por su prioridad), aunque no lleguen a 75 */
-    sel.forEach((d, i) => { if (i < (c.contactarHoy || 0) || d.puntaje >= 75) d.hoy = true; });
+    sel.forEach(d => { d.hoy = true; }); // candidatos; el panel marca solo los N mejores libres (contactarHoy)
     /* Los avisos de pedido cuentan como "vistos" para que el panel no los marque como no publicados */
     const idsZona = lista.filter(x => c.comunas.map(norm).includes(norm(x.comuna))).map(x => x.id).concat(ped.map(x => x.id));
     if (ped.length) actualizarHistoria(hist, ped);
-    const cuerpo = { ciudad: clave, fecha: HOY, fuentesOk, vistos: idsZona, items: sel, zona: IV_REGION };
+    const cuerpo = { ciudad: clave, fecha: HOY, fuentesOk, vistos: idsZona, items: sel, zona: IV_REGION, contactarHoy: c.contactarHoy || 0 };
     fs.writeFileSync(path.join(SALIDA, clave + ".json"), JSON.stringify(cuerpo, null, 1));
-    const hoy75 = sel.filter(x => x.hoy).length;
+    const hoy75 = Math.min(sel.length, c.contactarHoy || 0);
     log(`${c.nombre}: ${sel.length} avisos al Radar (${hoy75} para contactar hoy) · ${idsZona.length} avisos vistos en la zona`);
     if (!tok) { log("  (modo seco: no se envía)"); continue; }
     /* Si el panel se está publicando (push recién hecho), espera hasta 6 min a que la ruta exista */

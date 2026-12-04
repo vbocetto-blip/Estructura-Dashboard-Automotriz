@@ -15,17 +15,17 @@ export const CIUDADES = {
     comunas: ["La Serena", "Coquimbo", "Vicuña", "Andacollo", "La Higuera", "Paihuano",
               "Illapel", "Salamanca", "Los Vilos", "Canela"],
     comunaCentral: "La Serena",
-    precioMin: 5_000_000, precioMax: 60_000_000,
+    precioMin: 3_000_000, precioMax: 60_000_000,   // 4-dic-2026: desde $3M para sumar más autos con negocio
     anioMin: 2015,
     kmMaxCamioneta: 250_000, kmMaxAuto: 200_000,
-    diasMax: 30,
+    diasMax: 20,                      // 4-dic-2026: avisos de hasta 20 días publicados (antes 30); aplica también al relleno
     gananciaMin: 1_500_000,
     anioMenosMargen: 2100,            // sin excepción: todo auto debe dejar $1,5M o más
     gananciaMinNuevos: 1_500_000,
     soloSegmentoCConPuntaje: 80,
-    maxNuevosPorDia: 80,
-    minimoEnRadar: 55,                // 4-dic-2026: meta mínima de 55 avisos para contactar al día; si no hay 55 que den $1,5M, completa con los mejores bajo la mediana (marcados "completa mínimo diario")
-    contactarHoy: 55,                 // los 55 mejores del día llevan bandera "contactar hoy" aunque no lleguen a 75 puntos
+    maxNuevosPorDia: 150,
+    minimoEnRadar: 120,               // 4-dic-2026: manda hasta 120 para que, descontando los ya contactados, queden 55 libres; completa con los mejores bajo la mediana (marcados "completa mínimo diario")
+    contactarHoy: 55,                 // el panel pone bandera "contactar hoy" a los 55 mejores AVISOS LIBRES (sin contactar), aunque no lleguen a 75 puntos
     rellenoAnioMin: 2015, rellenoPrecioMin: 3_000_000,  // piso del relleno; nunca anteriores a 2015 (el panel los oculta)
     /* Pedidos especiales de Ansar (2-dic-2026): modelos que Ansar quiere consignar sí o sí.
        Se buscan en Mercado Libre de TODO Chile (solo particulares) y entran con criterio flojo:

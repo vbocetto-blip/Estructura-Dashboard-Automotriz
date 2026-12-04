@@ -51,5 +51,5 @@ jobs:
         if: always()
         run: |
           for f in radar/salida/*.json; do
-            [ -f "$f" ] && node -e 'const o=require("./'"$f"'");if(!Array.isArray(o.items))process.exit(0);const t=o.items.filter(x=>x.hoy||x.puntaje>=75).length;console.log(`${o.ciudad}: ${o.items.length} avisos al Radar · ${t} para contactar hoy · fuentes: ${(o.fuentesOk||[]).join(", ")}`)' >> "$GITHUB_STEP_SUMMARY"
+            [ -f "$f" ] && node -e 'const o=require("./'"$f"'");if(!Array.isArray(o.items))process.exit(0);const t=Math.min(o.items.length,o.contactarHoy||o.items.length);console.log(`${o.ciudad}: ${o.items.length} avisos al Radar · ${t} para contactar hoy · fuentes: ${(o.fuentesOk||[]).join(", ")}`)' >> "$GITHUB_STEP_SUMMARY"
           done

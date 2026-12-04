@@ -360,7 +360,12 @@ function paraCiudad(clave, c, avisos, hist) {
   }
   const por = (a, b) => b.puntaje - a.puntaje;
   let sel = estrictos.sort(por);
-  if (sel.length < c.minimoEnRadar) sel = sel.concat(blandos.sort(por).slice(0, c.minimoEnRadar - sel.length).map(x => ({ ...x, relleno: true })));
+  if (sel.length < c.minimoEnRadar) {
+    /* Relleno con piso de calidad primero; si aun así falta, el resto de los blandos */
+    const sano = x => x.anio >= (c.rellenoAnioMin || 0) && x.precio >= (c.rellenoPrecioMin || 0) && (!x.km || x.km <= (x.tipo === "pickup" ? c.kmMaxCamioneta : c.kmMaxAuto));
+    const b = blandos.sort(por), rel = b.filter(sano).concat(b.filter(x => !sano(x)));
+    sel = sel.concat(rel.slice(0, c.minimoEnRadar - sel.length).map(x => ({ ...x, relleno: true })));
+  }
   return sel.slice(0, Math.max(c.maxNuevosPorDia, c.minimoEnRadar));
 }
 
@@ -431,13 +436,15 @@ async function main() {
     const zonaSel = paraCiudad(clave, c, lista.filter(x => !x.duplicado), hist);
     const ped = (c.pedidos || []).length ? await pedidosCiudad(c, hist) : [];
     const ya = new Set(zonaSel.map(x => x.id));
-    const sel = zonaSel.concat(ped.filter(x => !ya.has(x.id))).map(aDoc);
+    const sel = zonaSel.concat(ped.filter(x => !ya.has(x.id))).map(aDoc).sort((a, b) => b.puntaje - a.puntaje);
+    /* Bandera "contactar hoy": los N mejores del día (pedidos primero por su prioridad), aunque no lleguen a 75 */
+    sel.forEach((d, i) => { if (i < (c.contactarHoy || 0) || d.puntaje >= 75) d.hoy = true; });
     /* Los avisos de pedido cuentan como "vistos" para que el panel no los marque como no publicados */
     const idsZona = lista.filter(x => c.comunas.map(norm).includes(norm(x.comuna))).map(x => x.id).concat(ped.map(x => x.id));
     if (ped.length) actualizarHistoria(hist, ped);
     const cuerpo = { ciudad: clave, fecha: HOY, fuentesOk, vistos: idsZona, items: sel, zona: IV_REGION };
     fs.writeFileSync(path.join(SALIDA, clave + ".json"), JSON.stringify(cuerpo, null, 1));
-    const hoy75 = sel.filter(x => x.puntaje >= 75).length;
+    const hoy75 = sel.filter(x => x.hoy).length;
     log(`${c.nombre}: ${sel.length} avisos al Radar (${hoy75} para contactar hoy) · ${idsZona.length} avisos vistos en la zona`);
     if (!tok) { log("  (modo seco: no se envía)"); continue; }
     /* Si el panel se está publicando (push recién hecho), espera hasta 6 min a que la ruta exista */

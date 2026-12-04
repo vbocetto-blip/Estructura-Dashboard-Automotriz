@@ -24,7 +24,9 @@ export const CIUDADES = {
     gananciaMinNuevos: 1_500_000,
     soloSegmentoCConPuntaje: 80,
     maxNuevosPorDia: 80,
-    minimoEnRadar: 30,                // 4-dic-2026: si no hay 30 que den $1,5M, completa con los mejores bajo la mediana (marcados "completa mínimo diario")
+    minimoEnRadar: 55,                // 4-dic-2026: meta mínima de 55 avisos para contactar al día; si no hay 55 que den $1,5M, completa con los mejores bajo la mediana (marcados "completa mínimo diario")
+    contactarHoy: 55,                 // los 55 mejores del día llevan bandera "contactar hoy" aunque no lleguen a 75 puntos
+    rellenoAnioMin: 2012, rellenoPrecioMin: 3_000_000,  // piso de calidad del relleno (si aun así no se llega a 55, entra el resto)
     /* Pedidos especiales de Ansar (2-dic-2026): modelos que Ansar quiere consignar sí o sí.
        Se buscan en Mercado Libre de TODO Chile (solo particulares) y entran con criterio flojo:
        si no dan la ganancia de $1,5M igual entran, ordenados por puntaje y con el margen a la vista.

@@ -363,7 +363,7 @@ function paraCiudad(clave, c, avisos, hist) {
   if (sel.length < c.minimoEnRadar) {
     /* Relleno con piso de calidad primero; si aun así falta, el resto de los blandos */
     const sano = x => x.anio >= (c.rellenoAnioMin || 0) && x.precio >= (c.rellenoPrecioMin || 0) && (!x.km || x.km <= (x.tipo === "pickup" ? c.kmMaxCamioneta : c.kmMaxAuto));
-    const b = blandos.sort(por), rel = b.filter(sano).concat(b.filter(x => !sano(x)));
+    const b = blandos.filter(x => x.anio >= (c.anioMin || 0)).sort(por), rel = b.filter(sano).concat(b.filter(x => !sano(x))); // nunca bajo el año mínimo: el panel los oculta
     sel = sel.concat(rel.slice(0, c.minimoEnRadar - sel.length).map(x => ({ ...x, relleno: true })));
   }
   return sel.slice(0, Math.max(c.maxNuevosPorDia, c.minimoEnRadar));

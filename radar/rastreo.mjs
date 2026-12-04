@@ -9,7 +9,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { reconocer, CATALOGO } from "../public/js/catalogo-autos.js";
-import { CIUDADES, PESOS, EXCLUIR, AUTOMOTORA, MOTIVO, RIESGO } from "./criterios.mjs";
+import { CIUDADES, PESOS, EXCLUIR, AUTOMOTORA, MOTIVO, RIESGO, IV_REGION } from "./criterios.mjs";
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const HIST = path.join(DIR, ".hist", "historia.json");
@@ -274,6 +274,7 @@ async function pedidosCiudad(c, hist, traerLista = mlLista) {
       if (!part.has(x.id) || AUTOMOTORA.test(x.titulo) || EXCLUIR.test(x.titulo)) continue;
       if (!(x.precio >= 1_000_000 && x.precio <= pd.precioMax) || !x.anio || x.anio < pd.anioMin || (pd.anioMax && x.anio > pd.anioMax)) continue;
       if (pd.soloZona && !zonaC.has(norm(x.comuna))) continue;
+      if (pd.region === "coquimbo" && !IV_REGION.map(norm).includes(norm(x.comuna))) continue; // nunca otra región (RM, etc.)
       if (pd.excluir && pd.excluir.test(x.titulo + " " + x.desc)) continue;
       x.particular = true;
       const m = comparar(x); x.med = m.med; x.n = m.n; x.ganancia = m.med ? m.med - x.precio : null;
@@ -434,7 +435,7 @@ async function main() {
     /* Los avisos de pedido cuentan como "vistos" para que el panel no los marque como no publicados */
     const idsZona = lista.filter(x => c.comunas.map(norm).includes(norm(x.comuna))).map(x => x.id).concat(ped.map(x => x.id));
     if (ped.length) actualizarHistoria(hist, ped);
-    const cuerpo = { ciudad: clave, fecha: HOY, fuentesOk, vistos: idsZona, items: sel };
+    const cuerpo = { ciudad: clave, fecha: HOY, fuentesOk, vistos: idsZona, items: sel, zona: IV_REGION };
     fs.writeFileSync(path.join(SALIDA, clave + ".json"), JSON.stringify(cuerpo, null, 1));
     const hoy75 = sel.filter(x => x.puntaje >= 75).length;
     log(`${c.nombre}: ${sel.length} avisos al Radar (${hoy75} para contactar hoy) · ${idsZona.length} avisos vistos en la zona`);

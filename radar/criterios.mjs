@@ -30,8 +30,9 @@ export const CIUDADES = {
        si no dan la ganancia de $1,5M igual entran, ordenados por puntaje y con el margen a la vista.
        El dueño trae el auto a la sucursal de La Serena para tasar. */
     pedidos: [
-      { nombre: "Audi Q3 2022+", rutas: ["audi/q3"], modelos: ["Q3"], anioMin: 2022, precioMax: 23_000_000 },
-      { nombre: "Jeep Cherokee / Grand Cherokee", rutas: ["jeep/cherokee", "jeep/grand-cherokee"], modelos: ["Cherokee", "Grand Cherokee"], anioMin: 2012, precioMax: 23_000_000 },
+      /* 4-dic-2026: todos los pedidos solo IV Región (nada de Región Metropolitana ni otras regiones) */
+      { nombre: "Audi Q3 2022+", rutas: ["audi/q3"], modelos: ["Q3"], anioMin: 2022, precioMax: 23_000_000, region: "coquimbo" },
+      { nombre: "Jeep Cherokee / Grand Cherokee", rutas: ["jeep/cherokee", "jeep/grand-cherokee"], modelos: ["Cherokee", "Grand Cherokee"], anioMin: 2012, precioMax: 23_000_000, region: "coquimbo" },
       /* 2-dic-2026: Suzuki Baleno 2023, solo La Serena / Coquimbo y alrededores (comunas de la ciudad) */
       { nombre: "Suzuki Baleno 2023", rutas: ["suzuki/baleno"], modelos: ["Baleno"], anioMin: 2023, anioMax: 2023, precioMax: 60_000_000, region: "coquimbo", soloZona: true },
       /* 4-dic-2026: Ford Ranger diésel 2024 en adelante, toda la IV Región. Hay compradores esperando con pago al contado:
@@ -42,6 +43,11 @@ export const CIUDADES = {
     pedidoMaxPorModelo: 40,
   },
 };
+
+/* Las 15 comunas de la IV Región. Los pedidos especiales (region: "coquimbo") solo aceptan avisos de estas comunas,
+   y el panel saca del Radar los avisos automáticos sin tomar que queden fuera de esta lista. */
+export const IV_REGION = ["La Serena", "Coquimbo", "Andacollo", "La Higuera", "Paihuano", "Vicuña",
+  "Illapel", "Canela", "Los Vilos", "Salamanca", "Ovalle", "Combarbalá", "Monte Patria", "Punitaqui", "Río Hurtado"];
 
 /* Palabras que sacan un aviso (no se puede consignar) */
 export const EXCLUIR = /sin papeles|con deuda|para desarme|desarme|solo repuestos|por partes|remate|siniestrad|sin permiso de circulaci|embargad|prenda vigente|leasing/i;

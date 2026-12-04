@@ -1,17 +1,23 @@
 # Radar automático de Ansar (sistema Pulso Motor): rastreo diario gratuito (Yapo + Mercado Libre, IV Región).
-# Corre todos los días ~06:40 de Chile y deja los avisos en el Radar de cada ciudad antes de la lista de las 8:30.
+# 06:40 Chile → corre en el Mac de Luis (runner propio, conexión de casa: Yapo no lo bloquea).
+# 07:40 Chile → respaldo en la nube (solo Mercado Libre) SOLO si el Mac no corrió hoy (apagado o dormido).
 # Sin claves guardadas: el panel verifica un token OIDC firmado por GitHub para este repositorio.
 name: Radar automático
 
 on:
   schedule:
-    - cron: "40 9 * * *"     # 09:40 UTC = 06:40 Chile (horario de verano)
+    - cron: "40 9 * * *"     # 09:40 UTC = 06:40 Chile (horario de verano) → Mac
+    - cron: "40 10 * * *"    # 10:40 UTC = 07:40 Chile → respaldo en la nube
   workflow_dispatch:
     inputs:
       ciudad:
         description: "Solo una ciudad (ansar). Vacío = todas"
         required: false
         default: ""
+      donde:
+        description: "mac = corre en el Mac (con Yapo) · nube = servidores de GitHub"
+        required: false
+        default: "mac"
   push:
     branches: [main]
     paths: ["radar/**", ".github/workflows/radar.yml"]
@@ -20,36 +26,76 @@ permissions:
   contents: read
   id-token: write
 
-concurrency:
-  group: radar-auto
-  cancel-in-progress: false
-
 jobs:
-  rastreo:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
+  mac:
+    if: (github.event_name == 'schedule' && github.event.schedule == '40 9 * * *') || (github.event_name == 'workflow_dispatch' && inputs.donde != 'nube')
+    runs-on: [self-hosted, macOS, radar]
+    timeout-minutes: 40
+    concurrency: { group: radar-mac, cancel-in-progress: false }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with:
-          node-version: 22
+        with: { node-version: 22 }
       - name: Recuperar historia de precios
         uses: actions/cache/restore@v4
-        with:
-          path: radar/.hist
-          key: radar-hist-${{ github.run_id }}
-          restore-keys: radar-hist-
-      - name: Rastrear, puntuar y enviar al Radar
+        with: { path: radar/.hist, key: "radar-hist-${{ github.run_id }}", restore-keys: radar-hist- }
+      - name: Rastrear (Yapo + Mercado Libre), puntuar y enviar al Radar
         run: node radar/rastreo.mjs ${{ inputs.ciudad && format('--ciudad={0}', inputs.ciudad) || '' }}
       - name: Guardar historia de precios
         if: always()
         uses: actions/cache/save@v4
-        with:
-          path: radar/.hist
-          key: radar-hist-${{ github.run_id }}
+        with: { path: radar/.hist, key: "radar-hist-${{ github.run_id }}" }
+      - name: Marcar que el Mac corrió hoy
+        run: mkdir -p radar/.ok && date -u +%F > radar/.ok/dia && echo "DIA=$(date -u +%F)" >> "$GITHUB_ENV"
+      - uses: actions/cache/save@v4
+        with: { path: radar/.ok, key: "radar-ok-${{ env.DIA }}" }
       - name: Resumen
         if: always()
         run: |
           for f in radar/salida/*.json; do
-            [ -f "$f" ] && node -e 'const o=require("./'"$f"'");if(!Array.isArray(o.items))process.exit(0);const t=Math.min(o.items.length,o.contactarHoy||o.items.length);console.log(`${o.ciudad}: ${o.items.length} avisos al Radar · ${t} para contactar hoy · fuentes: ${(o.fuentesOk||[]).join(", ")}`)' >> "$GITHUB_STEP_SUMMARY"
+            [ -f "$f" ] && node -e 'const o=require("./'"$f"'");if(!Array.isArray(o.items))process.exit(0);console.log(`${o.ciudad} (Mac): ${o.items.length} avisos · fuentes: ${(o.fuentesOk||[]).join(", ")}`)' >> "$GITHUB_STEP_SUMMARY"
           done
+
+  nube:
+    if: (github.event_name == 'schedule' && github.event.schedule == '40 10 * * *') || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.donde == 'nube')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency: { group: radar-nube, cancel-in-progress: false }
+    steps:
+      - name: ¿Ya corrió el Mac hoy?
+        if: github.event_name == 'schedule'
+        id: ok
+        uses: actions/cache/restore@v4
+        with: { path: radar/.ok, key: "radar-ok-${{ github.run_id }}-x", restore-keys: "radar-ok-", lookup-only: true }
+      - name: Fecha del último Mac
+        id: dia
+        if: github.event_name == 'schedule'
+        run: |
+          echo "hoy=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+          echo "clave=${{ steps.ok.outputs.cache-matched-key }}" >> "$GITHUB_OUTPUT"
+      - name: Saltar (el Mac ya trajo los avisos de hoy)
+        if: github.event_name == 'schedule' && steps.dia.outputs.clave == format('radar-ok-{0}', steps.dia.outputs.hoy)
+        run: |
+          echo "El Mac ya corrió hoy (${{ steps.dia.outputs.hoy }}), no hace falta el respaldo." >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/checkout@v4
+        if: github.event_name != 'schedule' || steps.dia.outputs.clave != format('radar-ok-{0}', steps.dia.outputs.hoy)
+      - uses: actions/setup-node@v4
+        if: github.event_name != 'schedule' || steps.dia.outputs.clave != format('radar-ok-{0}', steps.dia.outputs.hoy)
+        with: { node-version: 22 }
+      - name: Recuperar historia de precios
+        if: github.event_name != 'schedule' || steps.dia.outputs.clave != format('radar-ok-{0}', steps.dia.outputs.hoy)
+        uses: actions/cache/restore@v4
+        with: { path: radar/.hist, key: "radar-hist-${{ github.run_id }}", restore-keys: radar-hist- }
+      - name: Rastrear, puntuar y enviar al Radar
+        if: github.event_name != 'schedule' || steps.dia.outputs.clave != format('radar-ok-{0}', steps.dia.outputs.hoy)
+        run: node radar/rastreo.mjs ${{ inputs.ciudad && format('--ciudad={0}', inputs.ciudad) || '' }}
+      - name: Guardar historia de precios
+        if: always() && (github.event_name != 'schedule' || steps.dia.outputs.clave != format('radar-ok-{0}', steps.dia.outputs.hoy))
+        uses: actions/cache/save@v4
+        with: { path: radar/.hist, key: "radar-hist-${{ github.run_id }}" }
+      - name: Resumen
+        if: always()
+        run: |
+          for f in radar/salida/*.json; do
+            [ -f "$f" ] && node -e 'const o=require("./'"$f"'");if(!Array.isArray(o.items))process.exit(0);console.log(`${o.ciudad} (nube): ${o.items.length} avisos · fuentes: ${(o.fuentesOk||[]).join(", ")}`)' >> "$GITHUB_STEP_SUMMARY"
+          done || true

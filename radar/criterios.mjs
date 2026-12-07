@@ -15,16 +15,16 @@ export const CIUDADES = {
     comunas: ["La Serena", "Coquimbo", "Vicuña", "Andacollo", "La Higuera", "Paihuano",
               "Illapel", "Salamanca", "Los Vilos", "Canela"],
     comunaCentral: "La Serena",
-    precioMin: 3_000_000, precioMax: 60_000_000,   // 4-dic-2026: desde $3M para sumar más autos con negocio
+    precioMin: 3_000_000, precioMax: 120_000_000,  // 4-dic: desde $3M · 7-dic-2026: hasta $120M para sumar alta gama
     anioMin: 2015,
-    kmMaxCamioneta: 250_000, kmMaxAuto: 200_000,
+    kmMaxCamioneta: 125_000, kmMaxAuto: 125_000,  // 7-dic-2026: solo autos con menos de 125.000 km (también en el relleno)
     diasMax: 20,                      // 4-dic-2026: avisos de hasta 20 días publicados (antes 30); aplica también al relleno
     gananciaMin: 1_500_000,
     anioMenosMargen: 2100,            // sin excepción: todo auto debe dejar $1,5M o más
     gananciaMinNuevos: 1_500_000,
     soloSegmentoCConPuntaje: 80,
-    maxNuevosPorDia: 150,
-    minimoEnRadar: 120,               // 4-dic-2026: manda hasta 120 para que, descontando los ya contactados, queden 55 libres; completa con los mejores bajo la mediana (marcados "completa mínimo diario")
+    maxNuevosPorDia: 250,             // 7-dic-2026: la mayor cantidad posible con margen (antes 150)
+    minimoEnRadar: 150,               // 7-dic: 150 (antes 120) · manda hasta ese mínimo para que, descontando los ya contactados, queden 55 libres; completa con los mejores bajo la mediana (marcados "completa mínimo diario")
     contactarHoy: 55,                 // el panel pone bandera "contactar hoy" a los 55 mejores AVISOS LIBRES (sin contactar), aunque no lleguen a 75 puntos
     rellenoAnioMin: 2015, rellenoPrecioMin: 3_000_000,  // piso del relleno; nunca anteriores a 2015 (el panel los oculta)
     /* Pedidos especiales de Ansar (2-dic-2026): modelos que Ansar quiere consignar sí o sí.

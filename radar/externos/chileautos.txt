@@ -1,0 +1,142 @@
+#capturado:2026-12-07
+#Chileautos · particulares IV Región · 2015+, $3M-$120M, hasta 125.000 km · avisos más recientes (id ≥ 20.900.000)
+#ruta|marca|modelo|año|km|precio|comuna|publicado|combustible|transmisión|tracción|descuento|descripción
+CL-AD-21068451/|MG|Zs|2019|108000|7000000|Coquimbo||Bencina|Manual||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21212846/|Ford|Territory|2021|59123|10890000|Coquimbo||Bencina|Automática||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21217003/|Kia|Rio 5|2023|65000|11600000|Coquimbo||Bencina|Manual||0|Hatchback · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21193783/|Peugeot|2008|2026|9800|19500000|Coquimbo||Bencina|Automática||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21159013/|BMW|X1|2021|92000|20800000|Coquimbo||Bencina|Automática||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21151224/|Gac Motor|Gs3|2021|73000|8100000|Coquimbo||Bencina|Manual||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21166915/|Haval|Jolion|2022|65174|13800000|Coquimbo||Bencina|Automática||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-20981828/|Peugeot|2008|2022|29000|12500000|Coquimbo||Bencina|Manual||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21150442/|Ford|Ranger Raptor|2025|10000|49500000|Coquimbo||Bencina|Automática|4x4|0|Pick-up · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21213278/|Ram|1000|2021|73000|13500000|Coquimbo||Bencina|Automática||0|Pick-up · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21080004/|Exeed|Lx|2023|59500|11000000|Coquimbo||Bencina|Automática||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21213606/|JAC|S1|2019|70203|4000000|Coquimbo||Bencina|Manual||0|Hatchback · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21142835/|Ram|Rampage|2025|28481|29490000|Coquimbo||Diesel|Automática|4x4|0|Pick-up · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21017805/|Ford|Fiesta|2019|87000|8290000|Coquimbo||Bencina|Automática||0|Hatchback · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-20933248/|Chevrolet|Spin|2019|103000|7500000|Coquimbo||Bencina|Automática||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21032013/|Peugeot|Landtrek|2023|42158|14000000|Coquimbo||Diesel|Manual|4x4|0|Pick-up · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21118795/|Citroën|C4 Cactus|2018|96000|11200000|Coquimbo||Diesel|Automática||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-20994470/|BMW|318|2018|63200|16000000|Coquimbo||Bencina|Automática||0|Sedán · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-20990680/|Volkswagen|Amarok|2023|76000|24200000|Coquimbo||Diesel|Automática|4x4|0|Pick-up · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-20970959/|Ford|Ranger|2024|85000|25480000|Coquimbo||Diesel|Manual|4x4|0|Pick-up · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21067809/|MINI|Cooper|2017|93000|16800000|Coquimbo||Bencina|Manual||0|Hatchback · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-20959341/|Haval|Jolion|2024|20467|10700000|Coquimbo||Bencina|Manual||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21099239/|Ford|Ranger|2019|94350|16490000|Coquimbo||Diesel|Manual|4x4|0|Pick-up · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-20998421/|Mazda|3|2019|36000|13380000|Coquimbo||Bencina|Manual||0|Sedán · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-20974386/|Chevrolet|Silverado|2024|28000|49500000|Coquimbo||Diesel|Automática|4x4|0|Pick-up · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21002440/|Great Wall|Poer|2024|120372|14900000|Coquimbo||Diesel|Manual|4x4|0|Pick-up · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21079869/|Volkswagen|Amarok|2023|30000|37600000|Coquimbo||Diesel|Automática|4x4|0|Pick-up · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-20911551/|Suzuki|Grand Nomade|2019|84000|10000000|Coquimbo||Bencina|Automática||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-20948322/|Ford|Escape|2020|77000|13200000|Coquimbo||Bencina|Automática||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21053546/|Peugeot|3008|2017|95600|11900000|Coquimbo||Bencina|Automática||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-20951441/|Chevrolet|Captiva|2022|40000|13350000|Coquimbo||Bencina|Manual||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21096279/|Toyota|Rav4|2020|117000|15100000|Coquimbo||Bencina|Manual||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-20995342/|MG|Gt|2022|42000|9500000|Coquimbo||Bencina|Manual||0|Sedán · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-20955669/|Subaru|Forester|2020|53000|20000000|Coquimbo||Bencina|Automática|4x4|0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21013758/|Toyota|Corolla Cross|2023|35000|18200000|Coquimbo||Bencina|Automática||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21015385/|Maxus|T60|2021|124000|10990000|Coquimbo||Diesel|Manual|4x4|0|Pick-up · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21072278/|Chevrolet|Tahoe|2022|48000|44890000|Coquimbo||Bencina|Automática|4x4|0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21170404/|Nissan|March|2019|21000|7000000|Coquimbo||Bencina|Manual||0|Hatchback · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21094783/|Nissan|Qashqai|2021|34000|14790000|Coquimbo||Bencina|Manual||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21179622/|Renault|Duster|2022|100500|11500000|Coquimbo||Bencina|Manual||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21194204/|Haval|Jolion|2024|20844|11500000|Coquimbo||Bencina|Manual||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21216915/|SKODA|Spaceback|2018|83680|8500000|Coquimbo||Bencina|Automática||0|Hatchback · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-20937967/|Mahindra|Xuv 500|2016|98384|8000000|Coquimbo||Diesel|Manual||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-20963539/|Hyundai|Santa Fe|2017|49000|16500000|Coquimbo||Bencina|Manual||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21076218/|Chevrolet|Traverse|2018|93000|16000000|Coquimbo||Bencina|Automática|4x4|0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21167255/|Peugeot|508|2020|79000|17000000|Coquimbo||Bencina|Automática||0|Sedán · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-20951279/|Mitsubishi|Lancer|2017|109000|8000000|Coquimbo||Bencina|Manual||0|Sedán · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21071957/|Nissan|X-Trail|2018|108000|11700000|Coquimbo||Bencina|Automática||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21041025/|Mazda|Cx-5|2019|125000|15400000|Coquimbo||Bencina|Automática||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21080492/|Nissan|Np300|2018|78989|16900000|Coquimbo||Diesel|Manual|4x4|0|Pick-up · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21086270/|Toyota|Corolla Cross|2023|45000|21900000|Coquimbo||Híbrido|Automática||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21100406/|Toyota|Hilux|2026|15000|42000000|Coquimbo||Diesel|Automática|4x4|0|Pick-up · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21151043/|Kia|Sportage|2019|61000|13890000|Coquimbo||Bencina|Automática||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21179438/|Great Wall|Poer|2024|36000|19990000|Coquimbo||Diesel|Automática|4x4|0|Pick-up · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21217004/|Hyundai|Grand I10|2022|109000|8990000|Coquimbo||Bencina|Manual||0|Hatchback · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21228271/|Audi|A3|2017|125000|11000000|Coquimbo||Bencina|Automática||0|Hatchback · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-20941902/|Volkswagen|T-Cross|2022|56000|12900000|Coquimbo||Bencina|Manual||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-20948700/|Volkswagen|Gol|2022|85400|7290000|Coquimbo||Bencina|Manual||0|Hatchback · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-20986483/|Peugeot|208|2016|78000|6990000|Coquimbo||Bencina|Automática||0|Hatchback · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21014086/|Renault|Clio|2020|49500|9490000|Coquimbo||Bencina|Manual||0|Hatchback · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21080443/|Citroën|C3|2023|25000|13000000|Coquimbo||Diesel|Manual||0|Hatchback · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21068993/|Kia|Morning|2022|95000|7000000|Coquimbo||Bencina|Manual||0|Hatchback · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21136442/|Peugeot|108|2018|65000|7680000|Coquimbo||Bencina|Manual||0|Hatchback · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21163266/|Nissan|Np300|2019|61000|16500000|Coquimbo||Diesel|Manual|4x4|0|Pick-up · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21175656/|Nissan|Murano|2021|105000|18500000|Coquimbo||Bencina|Automática|4x4|0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21094619/|BMW|X1|2015|125000|12500000|Coquimbo||Bencina|Automática||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21187494/|MG|Mg6|2023|72000|9600000|Coquimbo||Bencina|Automática||0|Sedán · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-20992458/|Ford|Explorer|2019|56000|19990000|Coquimbo||Bencina|Automática||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21041380/|Chevrolet|Spin|2021|53700|8290000|Coquimbo||Bencina|Manual||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21088607/|Suzuki|Celerio|2019|105000|4700000|Coquimbo||Bencina|Manual||0|Hatchback · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21163173/|Hyundai|Tucson|2019|87000|12990000|Coquimbo||Bencina|Manual||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21170409/|Ford|Ranger|2024|50800|26700000|Coquimbo||Diesel|Automática|4x4|0|Pick-up · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21209101/|Mazda|2|2018|92000|9500000|Coquimbo||Bencina|Automática||0|Hatchback · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21005759/|Suzuki|Ciaz|2020|90317|8350000|Coquimbo||Bencina|Manual||0|Sedán · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21021720/|Volvo|V60|2019|71000|17000000|Coquimbo||Diesel|Automática|4x4|0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21018941/|Suzuki|Swift|2024|55000|10650000|Coquimbo||Bencina|Manual||0|Hatchback · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21045933/|Baic|X55|2023|17000|8790000|Coquimbo||Bencina|Manual||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21056492/|Ford|Territory|2024|33000|15000000|Coquimbo||Bencina|Automática||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21163080/|Suzuki|Swift|2022|69900|10800000|Coquimbo||Bencina|Automática||0|Hatchback · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21164409/|Mazda|Cx-5|2024|15000|18990000|Coquimbo||Bencina|Manual||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21220475/|Jeep|Grand Cherokee|2022|100000|22900000|Coquimbo||Bencina|Automática|4x4|0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21220699/|Peugeot|2008|2023|31000|18500000|Coquimbo||Diesel|Automática||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21023408/|Renault|Koleos|2022|65319|15000000|Coquimbo||Bencina|Automática||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21046790/|Honda|Wr-V|2022|19000|12800000|Coquimbo||Bencina|Manual||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21047970/|Kia|Sportage|2024|28000|23990000|Coquimbo||Diesel|Automática||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21217024/|Citroën|C3 Aircross|2020|98000|8950000|Coquimbo||Diesel|Manual||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21067673/|Peugeot|2008|2023|41862|14000000|Coquimbo||Bencina|Automática||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21107463/|Peugeot|208|2023|81000|7800000|Coquimbo||Bencina|Manual||0|Hatchback · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21056258/|Mercedes-Benz|Gla 220|2018|108000|22850000|Coquimbo||Diesel|Automática|4x4|0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21178908/|Suzuki|Swift|2017|98000|6790000|Coquimbo||Bencina|Manual||0|Hatchback · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-20978084/|Volkswagen|Golf|2017|118000|10000000|Coquimbo||Diesel|Automática||0|Hatchback · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21040813/|Haval|H6|2024|33517|16500000|Coquimbo||Bencina|Automática||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21041194/|Subaru|Forester|2022|14800|23500000|Coquimbo||Bencina|Automática|4x4|0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21067412/|Toyota|Rav4|2021|35500|18780000|Coquimbo||Bencina|Manual|4x4|0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21072733/|Suzuki|Baleno|2022|55000|10000000|Coquimbo||Bencina|Manual||0|Hatchback · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21079584/|Mitsubishi|L200|2024|57000|16800000|Coquimbo||Diesel|Manual||0|Pick-up · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21156562/|SsangYong|Rexton|2021|99000|18500000|Coquimbo||Diesel|Automática||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21159039/|Suzuki|Swift|2022|95000|10290000|Coquimbo||Híbrido|Manual||0|Hatchback · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21221756/|Subaru|Outback|2019|95730|15490000|Coquimbo||Bencina|Automática|4x4|0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-20962895/|Subaru|Outback|2024|44000|30000000|Coquimbo||Bencina|Automática|4x4|0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-20970939/|Toyota|Hilux|2024|63620|19980000|Coquimbo||Diesel|Manual|4x4|0|Pick-up · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-20986608/|Chevrolet|Sail|2021|103000|7200000|Coquimbo||Bencina|Manual||0|Sedán · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21017456/|Peugeot|5008|2021|79000|18190000|Coquimbo||Diesel|Automática||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21049938/|Mercedes-Benz|Gle 350 D|2017|86000|26900000|Coquimbo||Diesel|Automática|4x4|0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21075587/|Peugeot|2008|2025|22200|20000000|Coquimbo||Diesel|Automática||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21090622/|Mazda|6|2024|34500|21990000|Coquimbo||Bencina|Automática||0|Sedán · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21217375/|Hyundai|Tucson|2022|94000|16990000|Coquimbo||Bencina|Manual||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-20903468/|Peugeot|3008|2025|24500|25000000|Coquimbo||Híbrido|Automática||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21139027/|Nissan|Versa|2022|100150|8900000|Coquimbo||Bencina|Manual||0|Sedán · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21100053/|Renault|Duster|2019|116000|7500000|Coquimbo||Bencina|Manual||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21026194/|Subaru|Impreza|2020|16000|14000000|Coquimbo||Bencina|Automática|4x4|0|Sedán · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21056367/|Jeep|Grand Cherokee|2020|100000|32490000|Coquimbo||Diesel|Automática|4x4|0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21107313/|MG|Gt|2024|11900|11500000|Coquimbo||Bencina|Automática||0|Sedán · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21071864/|Jeep|Compass|2019|96500|10500000|Coquimbo||Bencina|Manual||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21050088/|Audi|A1|2022|66000|17500000|Coquimbo||Bencina|Automática||0|Hatchback · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21148255/|Hyundai|Santa Fe|2019|91500|16800000|Coquimbo||Diesel|Manual||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-20974690/|Ford|Ecosport|2019|115000|8500000|Coquimbo||Bencina|Manual||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21009780/|Peugeot|208|2021|96824|11500000|Coquimbo||Diesel|Manual||0|Hatchback · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21129351/|Audi|Q2|2024|29300|22800000|Coquimbo||Bencina|Automática||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21143490/|Subaru|Outback|2025|58000|29000000|Coquimbo||Bencina|Automática|4x4|0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21176837/|Chevrolet|Montana|2024|56000|15890000|Coquimbo||Bencina|Automática||0|Pick-up · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-20991491/|Dongfeng|Df6|2023|67000|11100000|Coquimbo||Diesel|Manual|4x4|0|Pick-up · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21063872/|Volkswagen|Gol|2022|86000|7900000|Coquimbo||Bencina|Manual||0|Hatchback · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21136570/|Suzuki|Celerio|2015|104000|4200000|Coquimbo||Bencina|Manual||0|Hatchback · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21208879/|Toyota|Corolla Cross|2024|40000|16800000|Coquimbo||Híbrido|Automática||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-20960826/|Volkswagen|Saveiro|2022|87000|6800000|Coquimbo||Bencina|Manual||0|Pick-up · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-20963808/|Toyota|4Runner|2022|33500|30990000|Coquimbo||Bencina|Automática||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-20974335/|Chevrolet|Tracker|2015|111500|6200000|Coquimbo||Bencina|Manual||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21056290/|Maxus|T60|2022|62000|11000000|Coquimbo||Diesel|Manual||0|Pick-up · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21053611/|Kia|Sportage|2016|99000|12500000|Coquimbo||Diesel|Manual||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21098728/|BMW|218|2025|38000|29490000|Coquimbo||Bencina|Automática||0|Sedán · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21142311/|Jaguar|Xf|2015|115000|13500000|Coquimbo||Bencina|Automática||0|Sedán · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-20998468/|Toyota|Yaris|2022|57400|11900000|Coquimbo||Bencina|Manual||0|Sedán · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21228263/|Haval|Jolion|2023|58000|10500000|Coquimbo||Bencina|Automática||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21073079/|Mazda|3|2022|43000|16000000|Coquimbo||Bencina|Manual||0|Hatchback · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21127910/|BMW|420|2018|96900|20990000|Coquimbo||Bencina|Automática||0|Coupé · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21096217/|Dongfeng|T5|2024|18000|10500000|Coquimbo||Bencina|Manual||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-20995666/|Toyota|Yaris Cross|2025|11000|20000000|Coquimbo||Bencina|Automática||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21090470/|Chevrolet|Tracker|2023|51000|11090000|Coquimbo||Bencina|Manual||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado

@@ -137,6 +137,38 @@ async function mlRegion(region) {
   return todos;
 }
 
+/* ---------------- Fuentes externas (Yapo / Chileautos / Marketplace capturados desde el Chrome de Luis) ----------------
+   radar/externos/<fuente>.txt · una fila por aviso separada por "|", primera línea "#capturado:AAAA-MM-DD".
+   Columnas: ruta/id|marca|modelo|año|km|precio|comuna|publicado|combustible|transmisión|tracción|descuento|descripción
+   Solo particulares de la IV Región. El archivo vence a los 4 días de capturado (para no llamar por autos ya vendidos). */
+const EXTERNOS = {
+  yapo: { src: "Yapo", pre: "ya", url: r => "https://www.yapo.cl/autos-usados/" + r, id: r => r.split("/").pop() },
+  chileautos: { src: "Chileautos", pre: "ca", url: r => "https://www.chileautos.cl/vehiculos/detalles/" + r, id: r => (r.match(/CL-[A-Z]+-(\d+)/) || [, r])[1] },
+  marketplace: { src: "Marketplace", pre: "fb", url: r => "https://www.facebook.com/marketplace/item/" + r.split("/").pop() + "/", id: r => r.split("/").pop() },
+};
+function leerExternos() {
+  const out = [], dir = path.join(DIR, "externos");
+  for (const [k, f] of Object.entries(EXTERNOS)) {
+    let txt; try { txt = fs.readFileSync(path.join(dir, k + ".txt"), "utf8"); } catch { continue; }
+    const cap = (txt.match(/#capturado:(\d{4}-\d{2}-\d{2})/) || [])[1];
+    if (!cap || diasEntre(cap, HOY) > 4) { log(`Externos ${f.src}: archivo vencido o sin fecha, se omite`); continue; }
+    let n = 0;
+    for (const l of txt.split("\n")) {
+      if (!l.trim() || l.startsWith("#")) continue;
+      const [ruta, marca, modelo, anio, km, precio, comuna, pub, comb, trans, trac, desc0, desc] = l.split("|");
+      const titulo = [marca, modelo, anio].filter(Boolean).join(" ");
+      out.push({ id: f.pre + f.id(ruta), src: f.src, url: f.url(ruta), region: "coquimbo", titulo, desc: (desc || "").slice(0, 900),
+        marcaTxt: marca, modeloTxt: modelo, anio: parseInt(anio, 10) || null, km: kmOk(parseInt(km, 10)), precio: Math.round(Number(precio) || 0),
+        comuna: (comuna || "").trim(), combustible: comb || "", transmision: trans || "", traccion: trac || "",
+        particular: !AUTOMOTORA.test(titulo + " " + (desc || "")), vendedor: "", descuento: Number(desc0) || 0,
+        publicado: /^\d{4}-\d{2}-\d{2}$/.test(pub) ? pub : null, repost: false });
+      n++;
+    }
+    log(`Externos ${f.src}: ${n} avisos (capturados ${cap})`);
+  }
+  return out;
+}
+
 /* ---------------- Marca, modelo y tipo ---------------- */
 const MARCAS = Object.keys(CATALOGO);
 function identificar(x) {
@@ -157,12 +189,15 @@ function identificar(x) {
   return { marca: r.marca || tok[0] || "", modelo: r.modelo || tok[1] || "", tipo: r.tipo || null };
 }
 const PERFIL = { suv: "SUV", pickup: "Pickup", sedan: "Sedán", hatch: "Hatchback", van: "Furgón / Van", minivan: "Minivan", coupe: "Sedán" };
+/* 7-dic-2026: alta gama entra al Radar de Ansar (SUV alta gama = salida A; sedán/hatch alta gama = B) */
+const MARCAS_ALTA = /bmw|mercedes|audi|volvo|lexus|porsche|land rover|range rover|mini|jaguar|alfa romeo|genesis|infiniti|cupra|lincoln|cadillac/i;
 const MARCAS_LIQUIDAS = /toyota|suzuki|hyundai|kia|chevrolet|nissan|mazda|mitsubishi|peugeot|volkswagen|honda|ford/i;
 function segmento(x) {
   const diesel = /di[eé]sel|petr[oó]leo|\bd4d\b|\bcrdi\b|\btdi\b|\bhdi\b/i.test(x.combustible + " " + x.titulo + " " + x.desc);
   const cuatro = /4x4|4wd|awd/i.test(x.traccion + " " + x.titulo + " " + x.desc);
   if (x.tipo === "pickup") return (cuatro || diesel) ? "A" : "B";
-  if (x.tipo === "suv") return x.precio >= 9_000_000 ? "A" : "B";
+  if (x.tipo === "suv") return x.precio >= 9_000_000 || MARCAS_ALTA.test(x.marca) ? "A" : "B";
+  if (MARCAS_ALTA.test(x.marca)) return "B";
   if ((x.tipo === "sedan" || x.tipo === "hatch") && MARCAS_LIQUIDAS.test(x.marca)) return "B";
   return "C";
 }
@@ -356,7 +391,8 @@ function paraCiudad(clave, c, avisos, hist) {
     const okMargen = x.n >= 3 && (x.ganancia >= c.gananciaMin || (x.anio >= c.anioMenosMargen && x.ganancia >= c.gananciaMinNuevos));
     const okSeg = x.seg !== "C" || it.puntaje >= c.soloSegmentoCConPuntaje;
     if (okBase && okDias && okMargen && okSeg) estrictos.push(it);
-    else if (x.precio > 0 && x.anio && okDias && (x.ganancia == null || x.ganancia > 0)) blandos.push(it); // relleno: nunca un auto sobre la mediana ni más viejo que diasMax
+    else if (x.precio > 0 && x.anio && okDias && (x.ganancia == null || x.ganancia > 0)
+      && (!x.km || x.km <= (camioneta ? c.kmMaxCamioneta : c.kmMaxAuto))) blandos.push(it); // 7-dic: el tope de km también manda en el relleno // relleno: nunca un auto sobre la mediana ni más viejo que diasMax
   }
   const por = (a, b) => b.puntaje - a.puntaje;
   let sel = estrictos.sort(por);
@@ -397,6 +433,10 @@ async function main() {
     try { const a = await fn(); avisos.push(...a); oks.add(src); }
     catch (e) { log("FALLÓ", src, String(e.message || e)); fallas.add(src); }
   }
+  const ext = leerExternos();
+  /* Si Yapo directo respondió, sus avisos mandan; los externos solo suman los que falten */
+  const ids0 = new Set(avisos.map(x => x.id));
+  ext.filter(x => !ids0.has(x.id)).forEach(x => { avisos.push(x); oks.add(x.src); if (x.src === "Yapo") fallas.delete("Yapo"); });
   const fuentesOk = [...oks].filter(s => !fallas.has(s));
   if (!avisos.length) { console.error("Ninguna fuente respondió."); process.exit(1); }
 
@@ -449,8 +489,8 @@ async function main() {
     if (!tok) { log("  (modo seco: no se envía)"); continue; }
     /* Si el panel se está publicando (push recién hecho), espera hasta 6 min a que la ruta exista */
     for (let i = 0; i < 24; i++) {
-      const s = await fetch(c.panel + "/api/radar/ingesta").then(r => r.status).catch(() => 0);
-      if (s === 405) break;
+      const [s, t] = await fetch(c.panel + "/api/radar/ingesta").then(async r => [r.status, await r.text()]).catch(() => [0, ""]);
+      if (s === 405 && /"v":\s*2/.test(t)) break; // v2 = el panel ya acepta Chileautos y Marketplace
       log(`  esperando que el panel publique la ruta (HTTP ${s})…`);
       await espera(15000);
     }

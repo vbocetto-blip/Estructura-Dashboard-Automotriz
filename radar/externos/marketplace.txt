@@ -1,0 +1,50 @@
+#capturado:2026-12-07
+#Marketplace · La Serena radio 65 km · más recientes · filtro FB: desde $3M, 2015+, hasta 125.000 km · sin motos, camiones ni carros
+#id|marca|modelo|año|km|precio|comuna|publicado|combustible|transmisión|tracción|descuento %|descripción
+2218574562198975|Haval|H6|2019||8900000|La Serena|||||11|bajó de $9.990.000
+2016593955652840|Audi|A5|2020||28890000|La Serena|||||0|
+2142383386629918|Chevrolet|Silverado|2024||55000000|La Serena|||||0|
+2099504397308563|Jetour|X70 Plus|2024||12890000|La Serena||||Automática|0|1.5 automático
+1995576937819308|Kia|Seltos|2023||14500000|Coquimbo|||||6|bajó de $15.500.000
+1034317849439880|Nissan|Navara|2023||18890000|La Serena||Diesel|Manual|4x4|0|2.3 XE 4x4 diesel mecánica
+912647514802528|Ford|EcoSport|2018||8000000|La Serena|||||5|bajó de $8.450.000
+1591258256002404|Nissan|Navara|2021||18000000|Coquimbo|||||0|
+1316183347061742|Ford|Territory|2022||12990000|La Serena|||||0|
+1748492859514949|Ford|Explorer|2019||16500000|Coquimbo|||||6|bajó de $17.500.000
+1809274920509591|Hyundai|Santa Fe|2016||10800000|La Serena|||||17|bajó de $13.000.000
+1700375371043012|Hyundai|Creta|2022||14190000|La Serena|||||0|
+2922356594777337|Renault|Duster|2021||9300000|Coquimbo|||||0|Zen
+2177987233137516|Ford|Explorer|2018||16000000|La Serena|||||11|bajó de $18.000.000
+1046399981233687|Ford|EcoSport|2017||7000000|Coquimbo|||||0|
+1056762040014738|Nissan|X-Trail|2020||11500000|La Serena|||||15|bajó de $13.600.000
+4055892128044658|Brilliance|Konect|2020||5800000|La Serena|||||17|bajó de $7.000.000
+1450826393477961|Peugeot|3008|2018||11000000|Coquimbo|||||21|bajó de $13.900.000
+1037955048841611|BMW|Serie 5|2020||35990000|La Serena|||||0|
+1462563592308418|Peugeot|3008|2020||13500000|Coquimbo|||||0|
+1014169261592437|Land Rover|Range Rover Velar|2018||33990000|La Serena|||||11|bajó de $37.990.000
+2612221022627342|Chevrolet|Captiva|2022||13500000|Coquimbo|||||0|
+1546236520234383|Toyota|Hilux|2022||22990000|La Serena|||||0|
+2493285981102440|Mitsubishi|L200|2021||22990000|La Serena|||||0|Dakar
+1511992597607687|Mercedes-Benz|Clase A|2016||16500000|La Serena|||||0|
+1982209305734490|Volkswagen|Tiguan|2019||16490000|La Serena|||||8|bajó de $17.990.000
+1644317126853062|Kia|Morning|2020||8500000|La Serena|||||0|
+35698820663066838|Toyota|RAV4|2019||17990000|La Serena|||||0|
+962217633457577|Ford|Explorer|2017||16890000|La Serena|||||0|
+27478950735025240|Fiat|Uno|2017||6500000|La Serena|||||0|Way
+981031431021264|Ford|EcoSport|2017||6700000|La Serena|||||21|Titanium 1.6 · bajó de $8.500.000
+1481384097024581|Kia|Sportage|2020||14490000|La Serena|||||0|
+25694344483572618|Mazda|3|2021||14990000|La Serena|||||0|
+2130174697781997|Brilliance|X30|2024||8800000|La Serena|||||0|
+2771705469855235|Mazda|CX-5|2020||16990000|La Serena|||||13|bajó de $19.490.000
+929969139441828|Toyota|Yaris|2025||15000000|La Serena|||||0|
+947498191169314|Peugeot|208|2016||6990000|La Serena||||Automática|0|
+2321833341624529|MG|ZS|2019||10200000|La Serena|||||7|bajó de $10.990.000
+1463451215143308|BMW|X5|2026||73900000|La Serena|||||11|bajó de $82.900.000
+1252882393357960|Changan|CX70|2022||7600000|La Serena||||Automática|22|bajó de $9.800.000
+1414928290328494|Chevrolet|Tracker|2018||7500000|Coquimbo|||||9|bajó de $8.200.000
+1535681570903794|JAC|S3|2018||5000000|La Serena|||||33|bajó de $7.500.000
+1161263102882564|MG|3|2021||8590000|La Serena|||||0|
+24944769298511283|Hyundai|Tucson|2019||14990000|La Serena|||||0|
+1286242472991249|Toyota|RAV4|2019||17000000|Coquimbo|||||0|
+1127043065869779|Chevrolet|Colorado|2021||20500000|La Serena|||||20|High Country · bajó de $25.500.000
+5945958532139122|Mitsubishi|L200|2017||10900000|La Serena|||4x4|29|Katana 4x4 · bajó de $15.290.000

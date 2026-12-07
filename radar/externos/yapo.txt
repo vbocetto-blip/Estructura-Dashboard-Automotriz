@@ -1,0 +1,27 @@
+#capturado:2026-12-07
+#slug/id|marca|modelo|año|km|precio|comuna|publicado|combustible|transmisión|tracción|descuento|descripción
+haval-jolion-elite-2023/32724187|Haval|Jolion|2023|77900|11790000|La Serena|2026-12-03|Bencina|Automática||0|Modelo JOLION ELITE Motor 1.5 Año 2023 Automático Kms 77.900 Pantalla táctil con Apple CarPlay y Android Auto
+toyota-rav4-hybrid-xse-2022/32752049|Toyota|RAV4 Hybrid|2022|88000|29900000|La Serena|2026-12-03|Híbrido|Automática||0|Toyota Rav4 Hybrid XSE 2022 Único dueño 88mil km Transmisión Automática 219 HP
+dongfeng-t5-2025/32944871|Dongfeng|T5L TURBO|2025|11100|9990000|La Serena|2026-12-03|Bencina|Manual||5|Dongfeng T5 2025 Motor 1.6 Mecanico Bencinera Pantalla táctil Cámara de retroceso
+impecable-estado/33260273|Kia|Morning|2022|39715|7990000|La Serena|2026-12-02|Bencina|Manual||0|
+toyota-fortuner-srx-2-8-diesel-4x4-automatica-2023-full-equipo/33279715|Toyota|Fortuner|2023|71000|36180000|Coquimbo|2026-12-03|Diesel|Automática|4WD|0|
+chery-tiggo-7-pro-gls-1-5t-2024/33065041|Chery|Tiggo 7 Pro|2024|41200|12490000|La Serena|2026-11-28|Bencina|Automática||0|
+chevrolet-groove-premier-1-5-mt-2024/33067061|Chevrolet|Groove|2024|15900|11490000|La Serena|2026-11-28|Bencina|Manual||0|
+ford-escape-hybrid-2026/33323316|Ford|Escape Hybrid|2026|25688|27490000|La Serena|2026-11-28|Híbrido|Automática|AWD|0|Vendo mi Ford Escape Platinum 2026, un SUV moderno, cómodo y económico
+ford-edge-2018/26322094|Ford|Edge|2018|113000|15000000|Coquimbo|2026-12-04|Bencina|Automática||9|Vehículo particular Al día hasta 2027 y transferible Mantención recién hecha Se vende por renovación
+audi-q7-2022/33316292|Audi|Q7|2022|47000|39990000|La Serena|2026-11-26|Bencina|Automática|4WD|0|
+ssang-yong-korando-2022/33317432|SsangYong|Korando|2022|104000|11690000|Coquimbo|2026-11-27|Bencina|Manual|4x2|0|Ssangyong NEW KORANDO LX 1.5 motor como nuevo sin detalles muy bien cuidado único dueño
+toyota-yaris-gli-1-5-2019-manual/33275054|Toyota|Yaris|2019|46500|10300000|Coquimbo|2026-11-17|Bencina|Manual|FWD|0|
+chevrolet-equinox-lt-1-8-turbo/33276932|Chevrolet|Equinox|2018|118000|8500000|Coquimbo|2026-11-17|Bencina|Automática|2WD|0|Vendo Chevrolet Equinox LT 1.5 Turbo 2018. Automático de 6 Velocidades. Vehículo en buenas condiciones
+venta-jeep-renegade-2018/33288667|Jeep|Renegade|2018|98000|9500000|La Serena|2026-11-20|Bencina|Manual|2WD|0|Jeep Renegade 1.8 MT 4x2 2018 Precio: $9.990.000 Kilometraje: 97.000 kms
+nissan-kicks-2024/33290815|Nissan|Kicks|2024|61000|13890000|La Serena|2026-11-20|Bencina|Manual||0|Nissan Kicks 2024 Motor 1.6 Kms 60.510 Transmisión manual de 5 velocidades
+toyota-aygo-2020/33353346|Toyota|Aygo|2020|117000|6500000|La Serena|2026-12-06|Bencina|Manual|4x2|0|Original japones muy económico Está impecable a toda prueba Papeles al día
+amarok-2016-4x4/33310000|Volkswagen|Amarok|2016|125000|10000000|Coquimbo|2026-11-25|Diesel|Manual|4WD|0|Vendo mi amarok 2016 4x4 2.0 biTurbo 2 llaves aire acondicionado
+vendo-suzuki-alto-2017-unica-duena/33311518|Suzuki|Alto|2017|84000|3990000|Coquimbo|2026-11-25|Bencina|Manual|2WD|0|Vendo Suzuki Alto 2017 Única dueña 84000 KM Mantenciones al día 2 llaves Precio Conversable
+se-vende-unico-dueno/33274869|Opel|Corsa|2023|60000|7900000|La Serena|2026-11-17|Bencina|Manual|2WD|7|Se vende por renovación. Económico y bien equipado.
+se-vende-mazda-cx5/33277778|Mazda|CX-5|2023|45000|21000000|Coquimbo|2026-11-17|Bencina|Automática|4x2|0|Vendo Mazda cx5 automática con poco kilometraje real
+maxus-t60-2022/33278630|Maxus|T60|2022|108000|10500000|La Serena|2026-11-18|Diesel|Manual|4x2|0|Maxus T60, 2022, 4x2, 2.8, diesel, impecable, audio jbl, neumáticos nuevos
+nissan-kicks-2022/33323452|Nissan|Kicks|2022|74000|15550000|Coquimbo|2026-11-28|Bencina|Manual||0|Vehiculo en muy buen estado llegar y transferir
+excelente-estado-del-vehiculo/33281988|Kia|Soluto|2022|56274|8600000|La Serena|2026-11-18|Bencina|Manual||0|KIA SOLUTO 2022 1.4
+vendo-joyita-por-renovacion/33238034|Kia|Carnival|2018|125000|17300000|Coquimbo|2026-11-28|Diesel|Automática||5|KIA CARNIVAL 2.2 Año 2018 diesel, familiar, puertas laterales eléctricas. Por renovación
+vendo-changan-cs35-plus-2020/33282641|Changan|CS35 Plus|2020|119000|7300000|Coquimbo|2026-11-18|Bencina|Manual||0|Changan cs35 plus Neumáticos al 90% Disco de embrague nuevo Bateria nueva

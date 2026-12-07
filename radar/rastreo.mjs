@@ -486,6 +486,10 @@ async function main() {
     fs.writeFileSync(path.join(SALIDA, clave + ".json"), JSON.stringify(cuerpo, null, 1));
     const hoy75 = Math.min(sel.length, c.contactarHoy || 0);
     log(`${c.nombre}: ${sel.length} avisos al Radar (${hoy75} para contactar hoy) · ${idsZona.length} avisos vistos en la zona`);
+    const porSrc = {}; sel.forEach(d => { porSrc[d.src] = (porSrc[d.src] || 0) + 1; });
+    log(`  por fuente: ${Object.entries(porSrc).map(([k, v]) => k + " " + v).join(" · ")} · con margen ≥ ${clp(c.gananciaMin)}: ${sel.filter(d => d.ganancia >= c.gananciaMin).length}`);
+    sel.filter(d => d.ganancia > 0).sort((a, b) => b.puntaje - a.puntaje || b.ganancia - a.ganancia).slice(0, 8)
+      .forEach(d => log(`  top: ${d.marca} ${d.modelo} ${d.anio} · ${d.km ?? "?"} km · ${clp(d.precio)} · mediana ${clp(d.med)} · margen ${clp(d.ganancia)} · ${d.puntaje} pts · ${d.src} · ${d.comuna}`));
     if (!tok) { log("  (modo seco: no se envía)"); continue; }
     /* Si el panel se está publicando (push recién hecho), espera hasta 6 min a que la ruta exista */
     for (let i = 0; i < 24; i++) {

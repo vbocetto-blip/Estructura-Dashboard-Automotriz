@@ -1,4 +1,4 @@
-#capturado:2026-12-07
+#capturado:2026-12-09
 #Chileautos · particulares IV Región · 2015+, $3M-$120M, hasta 125.000 km · avisos más recientes (id ≥ 20.900.000)
 #ruta|marca|modelo|año|km|precio|comuna|publicado|combustible|transmisión|tracción|descuento|descripción
 CL-AD-21068451/|MG|Zs|2019|108000|7000000|Coquimbo||Bencina|Manual||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
@@ -133,3 +133,7 @@ CL-AD-21127910/|BMW|420|2018|96900|20990000|Coquimbo||Bencina|Automática||0|Cou
 CL-AD-21096217/|Dongfeng|T5|2024|18000|10500000|Coquimbo||Bencina|Manual||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
 CL-AD-20995666/|Toyota|Yaris Cross|2025|11000|20000000|Coquimbo||Bencina|Automática||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
 CL-AD-21090470/|Chevrolet|Tracker|2023|51000|11090000|Coquimbo||Bencina|Manual||0|SUV · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21232350/|Volkswagen|Scirocco|2018|75135|15500000|Coquimbo||Bencina|Automática||0|Hatchback · 1.4 TSI · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21233131/|Maxus|T60|2022|101800|10490000|Coquimbo||Diésel|Manual||0|Pick-up · 2.8 DX diésel doble cabina 4x2 · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21235029/|Suzuki|Vitara|2018|92000|10600000|Coquimbo||Bencina|Manual||0|SUV · 1.6 GLS · Chileautos muestra solo la región: confirmar comuna en el llamado
+CL-AD-21236394/|Ford|F-150|2023|83500|33900000|Coquimbo||Bencina|Automática|4x4|0|Pick-up · 3.5 Platinum doble cabina 4x4 · Chileautos muestra solo la región: confirmar comuna en el llamado

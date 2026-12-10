@@ -1,27 +1,100 @@
-#capturado:2026-12-07
+#capturado:2026-12-10
 #slug/id|marca|modelo|año|km|precio|comuna|publicado|combustible|transmisión|tracción|descuento|descripción
-haval-jolion-elite-2023/32724187|Haval|Jolion|2023|77900|11790000|La Serena|2026-12-03|Bencina|Automática||0|Modelo JOLION ELITE Motor 1.5 Año 2023 Automático Kms 77.900 Pantalla táctil con Apple CarPlay y Android Auto
-toyota-rav4-hybrid-xse-2022/32752049|Toyota|RAV4 Hybrid|2022|88000|29900000|La Serena|2026-12-03|Híbrido|Automática||0|Toyota Rav4 Hybrid XSE 2022 Único dueño 88mil km Transmisión Automática 219 HP
-dongfeng-t5-2025/32944871|Dongfeng|T5L TURBO|2025|11100|9990000|La Serena|2026-12-03|Bencina|Manual||5|Dongfeng T5 2025 Motor 1.6 Mecanico Bencinera Pantalla táctil Cámara de retroceso
-impecable-estado/33260273|Kia|Morning|2022|39715|7990000|La Serena|2026-12-02|Bencina|Manual||0|
-toyota-fortuner-srx-2-8-diesel-4x4-automatica-2023-full-equipo/33279715|Toyota|Fortuner|2023|71000|36180000|Coquimbo|2026-12-03|Diesel|Automática|4WD|0|
-chery-tiggo-7-pro-gls-1-5t-2024/33065041|Chery|Tiggo 7 Pro|2024|41200|12490000|La Serena|2026-11-28|Bencina|Automática||0|
-chevrolet-groove-premier-1-5-mt-2024/33067061|Chevrolet|Groove|2024|15900|11490000|La Serena|2026-11-28|Bencina|Manual||0|
-ford-escape-hybrid-2026/33323316|Ford|Escape Hybrid|2026|25688|27490000|La Serena|2026-11-28|Híbrido|Automática|AWD|0|Vendo mi Ford Escape Platinum 2026, un SUV moderno, cómodo y económico
-ford-edge-2018/26322094|Ford|Edge|2018|113000|15000000|Coquimbo|2026-12-04|Bencina|Automática||9|Vehículo particular Al día hasta 2027 y transferible Mantención recién hecha Se vende por renovación
-audi-q7-2022/33316292|Audi|Q7|2022|47000|39990000|La Serena|2026-11-26|Bencina|Automática|4WD|0|
-ssang-yong-korando-2022/33317432|SsangYong|Korando|2022|104000|11690000|Coquimbo|2026-11-27|Bencina|Manual|4x2|0|Ssangyong NEW KORANDO LX 1.5 motor como nuevo sin detalles muy bien cuidado único dueño
+impecable-estado/33260273|Kia|Morning|2022|39715|7990000|La Serena|2026-12-02|Bencina|Manual||0|impecable estado
+opel-combo-2022-mt-diesel/33050030|Opel|Combo|2022|95000|9990000|La Serena|2026-12-07|Diesel|Manual||5|Opel Combo 2022 MT Diesel *Mecánico *95.000 km * Motor: 1.6 hdi *Combustible: Diésel * Cierre centralizado. *Alzavidrios electricos *Aire acondicionad
+toyota-fortuner-srx-2-8-diesel-4x4-automatica-2023-full-equipo/33279715|Toyota|Fortuner|2023|72000|34690000|Coquimbo|2026-12-03|Diesel|Automática|4WD|4|TOYOTA FORTUNER SRX 2.8 DIÉSEL 4X4 AUTOMÁTICA 2023 FULL EQUIPO $21
+ford-escape-hybrid-2026/33323316|Ford|Escape Hybrid|2026|25688|27490000|La Serena|2026-11-28|Híbrido|Automática|AWD|0|Ford Escape Hybrid 2026 Vendo mi Ford Escape Platinum 2026, un SUV moderno, cómodo y económico para el uso diario y los viajes en familia. Su motor hí
+ford-edge-2018/26322094|Ford|EDGE|2018|113000|15000000|Coquimbo|2026-12-04|Bencina|Automática||9|Ford edge 2018 Vehículo particular Al día hasta 2027 y transferible Mantención recién hecha Se vende por renovación
+ford-fiesta-titanium-2019/33159488|Ford|Fiesta|2019|48600|8500000|La Serena|2026-10-27|Bencina|Manual|4x2|0|
+citroen-berlingo-2024/33022977|Citroen|Berlingo|2024|47739|11500000|La Serena|2026-09-22|Diesel|Manual||11|
+jetour-x70-plus-2024/33024018|Jetour|X70PLUS|2024|66953|12900000|La Serena|2026-09-22|Bencina|Automática||0|
+subaru-xv-ano-2020-excelente-estado/33255599|Subaru|XV|2020|119400|15500000|La Serena|2026-11-12|Bencina|Automática|AWD|0|
+hyundai-staria-2023/33072494|Hyundai|Staria|2023|105120|15900000|La Serena|2026-10-01|Diesel|Manual||0|
+nissan-navara-2024/33072549|Nissan|Navara|2024|70831|17900000|La Serena|2026-10-01|Diesel|Manual||10|
+zx-auto-terralord-2022/33072980|ZX Auto|Terralord|2022|57844|7900000|La Serena|2026-10-01|Diesel|Manual||20|
+great-wall-wingle-5-2023/33164651|Great Wall|Wingle|2023|76823|7900000|La Serena|2026-10-22|Diesel|Manual||20|
+volkswagen-t-cross-2025/32937140|Volkswagen|TCross|2025|44152|14500000|La Serena|2026-09-02|Bencina|Automática||0|
+peugeot-landtrek-2023/32845780|Peugeot|Landtrek|2023|87137|9900000|La Serena|2026-08-14|Diesel|Manual||23|
+ram-rampage-laramie-2025-4x4-automatica-tope-de-linea/33263774|Ram|1500 Laramie|2025|28481|29490000|La Serena|2026-11-14|Diesel|Automática|4WD|0|
+2019-ford-ecosport-1-5-se-4x2-mt-5p/33127767|Ford|Ecosport|2019|22600|10990000|La Serena|2026-10-14|Bencina|Manual||0|
+mg-zs-2020/33357233|MG|ZS|2020|98000|7800000|Combarbalá|2026-12-07|Bencina|Manual|4x2|0|Mg ZS 2020 MG ZS 1.5 MT.COM Gasolina Única dueña SUV que destaca por su diseño moderno, comodidad, espacio interior, ideal para la familia y el uso di
+toyoya-fortuner-srx-2019-tope-de-gama/33267125|Toyota|Fortuner|2019|115000|21999990|Coquimbo|2026-11-15|Bencina|Automática|2WD|0|
+bmw-x3-xdrive-20d-2022/32855792|BMW|X3 xDrive20d|2022|68100|33990000|La Serena|2026-10-25|Diesel|Automática|4WD|0|
+subaru-forester-ano-2021-unico-dueno/33268095|Subaru|Forester|2021|80136|16500000|La Serena|2026-11-16|Bencina|Automática|AWD|0|
+mg-mg5-2025/33361568|MG|MG 5|2025|22000|9000000|La Serena|2026-12-08|Bencina|Manual|4x2|0|Mg MG5 2025 Mg 5 •Año: 2025 • Motor: 1.5L • 20.141 Km • Transmisión: Caja mecánica (MT) • Color: Blanco • Asientos de Cuero • Sistema Autohold • Modo
+audi-q7-2022/33316292|Audi|Q7|2022|47000|39990000|La Serena|2026-11-26|Bencina|Automática|4WD|0|Audi Q7 2022 $21
+ford-explorer-xlt-3-5-2019/33316311|Ford|Explorer|2019|82000|18990000|La Serena|2026-11-26|Diesel|Automática|4x2|0|Ford Explorer XLT 3.5 2019 tenemos un ford explorer 2019 usado, con un precio de $18.990.000, este vehiculo cuenta con una carroceria suv, traccion 4x
+ssang-yong-korando-2022/33317432|SsangYong|Korando|2022|104000|11690000|Coquimbo|2026-11-27|Bencina|Manual|4x2|0|Ssang Yong Korando 2022 Ssangyong NEW KORANDO LX 1.5 -Station Wagon -motor como nuevo sin detalles muy bien cuidado único dueño -blanco -104 mil klm -
+peugeot-landtrek-2023/33045891|Peugeot|Landtrek|2023|57168|9900000|La Serena|2026-09-26|Diesel|Manual||23|
 toyota-yaris-gli-1-5-2019-manual/33275054|Toyota|Yaris|2019|46500|10300000|Coquimbo|2026-11-17|Bencina|Manual|FWD|0|
-chevrolet-equinox-lt-1-8-turbo/33276932|Chevrolet|Equinox|2018|118000|8500000|Coquimbo|2026-11-17|Bencina|Automática|2WD|0|Vendo Chevrolet Equinox LT 1.5 Turbo 2018. Automático de 6 Velocidades. Vehículo en buenas condiciones
-venta-jeep-renegade-2018/33288667|Jeep|Renegade|2018|98000|9500000|La Serena|2026-11-20|Bencina|Manual|2WD|0|Jeep Renegade 1.8 MT 4x2 2018 Precio: $9.990.000 Kilometraje: 97.000 kms
-nissan-kicks-2024/33290815|Nissan|Kicks|2024|61000|13890000|La Serena|2026-11-20|Bencina|Manual||0|Nissan Kicks 2024 Motor 1.6 Kms 60.510 Transmisión manual de 5 velocidades
-toyota-aygo-2020/33353346|Toyota|Aygo|2020|117000|6500000|La Serena|2026-12-06|Bencina|Manual|4x2|0|Original japones muy económico Está impecable a toda prueba Papeles al día
-amarok-2016-4x4/33310000|Volkswagen|Amarok|2016|125000|10000000|Coquimbo|2026-11-25|Diesel|Manual|4WD|0|Vendo mi amarok 2016 4x4 2.0 biTurbo 2 llaves aire acondicionado
-vendo-suzuki-alto-2017-unica-duena/33311518|Suzuki|Alto|2017|84000|3990000|Coquimbo|2026-11-25|Bencina|Manual|2WD|0|Vendo Suzuki Alto 2017 Única dueña 84000 KM Mantenciones al día 2 llaves Precio Conversable
-se-vende-unico-dueno/33274869|Opel|Corsa|2023|60000|7900000|La Serena|2026-11-17|Bencina|Manual|2WD|7|Se vende por renovación. Económico y bien equipado.
-se-vende-mazda-cx5/33277778|Mazda|CX-5|2023|45000|21000000|Coquimbo|2026-11-17|Bencina|Automática|4x2|0|Vendo Mazda cx5 automática con poco kilometraje real
-maxus-t60-2022/33278630|Maxus|T60|2022|108000|10500000|La Serena|2026-11-18|Diesel|Manual|4x2|0|Maxus T60, 2022, 4x2, 2.8, diesel, impecable, audio jbl, neumáticos nuevos
-nissan-kicks-2022/33323452|Nissan|Kicks|2022|74000|15550000|Coquimbo|2026-11-28|Bencina|Manual||0|Vehiculo en muy buen estado llegar y transferir
-excelente-estado-del-vehiculo/33281988|Kia|Soluto|2022|56274|8600000|La Serena|2026-11-18|Bencina|Manual||0|KIA SOLUTO 2022 1.4
-vendo-joyita-por-renovacion/33238034|Kia|Carnival|2018|125000|17300000|Coquimbo|2026-11-28|Diesel|Automática||5|KIA CARNIVAL 2.2 Año 2018 diesel, familiar, puertas laterales eléctricas. Por renovación
-vendo-changan-cs35-plus-2020/33282641|Changan|CS35 Plus|2020|119000|7300000|Coquimbo|2026-11-18|Bencina|Manual||0|Changan cs35 plus Neumáticos al 90% Disco de embrague nuevo Bateria nueva
+chevrolet-equinox-lt-1-8-turbo/33276932|Chevrolet|Equinox|2018|118000|8500000|Coquimbo|2026-11-17|Bencina|Automática|2WD|0|
+toyota-hilux-gr-sport-2025-impecable/33232280|Toyota|Hilux|2025|18270|44000000|La Serena|2026-11-07|Diesel|Automática||0|
+zx-auto-terralord-2023/32866742|ZX Auto|Terralord|2023|62734|10900000|La Serena|2026-08-19|Diesel|Automática||8|
+peugeot-partner-2024/33187798|Peugeot|Partner|2024|73093|12900000|La Serena|2026-10-28|Diesel|Manual||0|
+venta-jeep-renegade-2018/33288667|Jeep|Renegade|2018|98000|9500000|La Serena|2026-11-20|Bencina|Manual|2WD|0|Venta Jeep Renegade 2018 Jeep Renegade 1.8 MT 4x2 2018 – Estilo, comodidad y versatilidad Precio: $9.990.000 Kilometraje: 97.000 kms Transmisión: Manu
+citroen-berlingo-2024/32970942|Citroen|Berlingo|2024|65643|11900000|La Serena|2026-09-09|Diesel|Manual||8|
+bmw-x7-m50i-4x4-4-4-aut-2023/33022997|BMW|X7|2023|75000|59990000|La Serena|2026-10-20|Bencina|Automática||5|
+toyota-rav-4/33252764|Toyota|RAV4|2022|81000|18990000|Canela|2026-11-12|Bencina|Automática|2WD|0|
+bmw-x3-sdrive-20-2-0-aut/33023909|BMW|X3|2026|14200|44990000|La Serena|2026-09-22|Bencina|Automática||0|
+vede-maxus-t60/33300593|Maxus|T60|2023|62000|11000000|La Serena|2026-11-23|Diesel|Manual|4x2|0|Vede maxus T60 Se vende maxus T60 año 2023 4x2 con tan solo 62 mil km en muy buenas condiciones, motor 2.8 diésel ,cuenta con a/c, alza vidrios eléctr
+mini-cooper-jcw-2-0-2026/33072054|MINI|John Cooper Works|2026|2200|38680000|La Serena|2026-10-01|Bencina|Automática||6|
+kia-rio-2022/33347655|Kia|RIO|2022|17000|12200000|La Serena|2026-12-04|Bencina|Manual||5|Kia RIO 2022 Se vende kia rio 5 impecable estado casi nuevo mantencion y papeles al dia llegar y difrutar precio conversable
+ano-2022-maximo-equipo/33256240|Ford|F-150|2022|49596|39990000|La Serena|2026-11-12|Bencina|Automática|4WD|0|
+toyota-yaris-2015/33349973|Toyota|Yaris|2015|107818|6800000|Coquimbo|2026-12-05|Bencina|Manual|4x2|0|Toyota Yaris 2015 Se vende auto económico detalles estéticos conversable presencial auto a toda prueba con sus mantenciones al día Transferible Docume
+toyota-aygo-2020/33353346|Toyota|Aygo|2020|117000|6500000|La Serena|2026-12-06|Bencina|Manual|4x2|0|Toyota Aygo 2020 Original japones muy económico Está impecable a toda prueba Papeles al día Fono Pablo
+nissan-versa-2022/33262456|Nissan|Versa|2022|85000|10500000|La Serena|2026-11-13|Bencina|Manual|2WD|0|
+mitsubishi-l-con-56-000-km-pisadera-antivuelco-y-snorkel-2-copias-de-llave-al-dia-transferencis-inmediata/33262884|Mitsubishi|L 200|2024|56000|16500000|La Serena|2026-11-13|Diesel|Manual|4WD|0|
+ford-territory-titanium-a-la-venta-precio-conversable/33262957|Ford|Territory|2023|21582|12000000|Coquimbo|2026-11-13|Bencina|Automática||0|
+amarok-2016-4x4/33310000|Volkswagen|Amarok|2016|125000|10000000|Coquimbo|2026-11-25|Diesel|Manual|4WD|0|Amarok 2016 4x4 Vendo mi amarok 2016 4x4 2.0 biTurbo - 2 llaves - aire acondicionado - alarma y cierre centralizado de fábrica - radio original cd, bl
+ssangyong-familiar-poco-kilometraje-en-ovalle/33081200|SsangYong|Stavic|2019|82000|13800000|Ovalle|2026-10-03|Diesel|Manual||1|
+vendo-suzuki-alto-2017-unica-duena/33311518|Suzuki|Alto|2017|84000|3990000|Coquimbo|2026-11-25|Bencina|Manual|2WD|0|Vendo Suzuki Alto 2017 Única dueña Vendo Suzuki Alto 2017 Única dueña 84000 KM Mantenciones al día 2 llaves Precio Conversable
+honda-city-2019/33265906|Honda|City|2019|70000|10500000|La Serena|2026-11-15|Bencina|Manual||0|
+chevrolet-d-max-2021/33360204|Chevrolet|D-Max|2021|103000|12500000|Coquimbo|2026-12-08|Diesel|Manual||0|Chevrolet D-Max 2021 Chevrolet D-Max 2021 4x4 Vendo Chevrolet D-Max año 2021, motor 2.5 diésel, tracción 4x4. Excelente alternativa para uso particula
+venta-o-permuta-x-retroexcavadora/33177129|Mitsubishi|Canter|2020|21133|43000000|Combarbalá|2026-10-26|Diesel|Manual||0|
+toyota-rush-2022/33269084|Toyota|Rush|2022|77800|12900000|La Serena|2026-11-16|Bencina|Manual||0|
+kia-morning-2022/33315424|Kia|Morning|2022|87000|6900000|Ovalle|2026-11-26|Bencina|Manual|4x2|0|Kia Morning 2022 Auto en perfectas condiciones , un dueño, no fumador, dos llaves originales, documentación al dia
+bmw-x3-xdrive-20d-2-0-aut/33041450|BMW|X3 xDrive20d|2025|10200|49990000|La Serena|2026-10-05|Diesel|Automática||0|
+chevrolet-tracker-2025-1-2t-ltz-at/33179064|Chevrolet|Tracker|2025|29899|13990000|La Serena|2026-11-11|Bencina|Automática||7|
+subaru-crosstrek-2024-2-0-at/33179129|Subaru|Crosstrek|2024|42173|19990000|La Serena|2026-11-11|Bencina|Automática||0|
+chery-grand-tiggo-2015/33364339|Chery|Grand Tiggo|2015|14000|7000000|Coquimbo|2026-12-09|Bencina|Manual|AWD|0|Chery Grand Tiggo 2015 VENTA: CHERY GRAND TIGGO GLS 2015 Año: 2015 Versión: GLS Transmisión: Mecánica Motor: 2.0 Kilometraje: 14x.xxx Combustible: Ben
+se-vende-furgon-maxus/33272813|Maxus|G10 MINIBUS|2025|102350|21000000|Coquimbo|2026-11-16|Diesel|Manual||0|
+se-vende-unico-dueno/33274869|Opel|Corsa|2023|60000|7900000|La Serena|2026-11-17|Bencina|Manual|2WD|7|
+chevrolet-tracker-2025-1-2t-ltz-at/33183485|Chevrolet|Tracker|2025|34144|13990000|La Serena|2026-10-27|Bencina|Automática||7|
+bmw-x3-sdrive-20i-2-0-aut/33184426|BMW|X3|2026|9700|44790000|La Serena|2026-10-27|Bencina|Automática||0|
+nissan-kicks-2022/33323452|Nissan|Kicks|2022|74000|15550000|Coquimbo|2026-11-28|Bencina|Manual||0|Nissan Kicks 2022 Vehiculo en muy buen estado llegar y transferir mi telefono de contacto
+se-vende-mazda-cx5/33277778|Mazda|CX-5|2023|45000|21000000|Coquimbo|2026-11-17|Bencina|Automática|4x2|0|
+grat-wall-m4/33049124|Great Wall|M4|2021|47796|7000000|Los Vilos|2026-09-29|Bencina|Manual||0|
+maxus-t60-2022/33278630|Maxus|T60|2022|108000|10500000|La Serena|2026-11-18|Diesel|Manual|4x2|0|
+chevrolet-tracker-2025/33050050|Chevrolet|Tracker|2025|25612|13990000|La Serena|2026-10-19|Bencina|Automática||7|
+citroen-cactus-c4-2018-diesel-1-6-automatico/33235000|Citroen|C4 Cactus|2018|96000|11200000|La Serena|2026-11-08|Diesel|Automática|2WD|10|
+excelente-estado-del-vehiculo/33281988|Kia|Soluto|2022|56274|8600000|La Serena|2026-11-18|Bencina|Manual||0|
+vendo-changan-cs35-plus-2020/33282641|Changan|CS35 Plus|2020|119000|7300000|Coquimbo|2026-11-18|Bencina|Manual||0|
+vendo-joyita-por-renovacion/33238034|Kia|Carnival|2018|125000|17300000|Coquimbo|2026-11-28|Diesel|Automática||5|Vendo joyita por Renovación KIA CARNIVAL 2.2 Año 2018 diesel , familiar y transporte pasajeros turismo ,puertas laterales eléctricas , asientos de cue
+changan-cx70-2022/33331340|Changan|CX70|2022|16000|10500000|Ovalle|2026-12-01|Bencina|Manual|4x2|0|Changan CX70 2022 Vehículo en perfecto estado, mantenciones al día, poco kilometraje, para el viaje de 7 personas cómodamente.
+ssang-yong-rexton-2021/33331755|SsangYong|Rexton|2021|99000|18500000|Coquimbo|2026-12-01|Diesel|Automática||0|Ssang Yong Rexton 2021 Impecable vehículo a toda prueba sin fallas sin choques se vende solo por renovación todas sus mantenciones al día llegar y dis
+bmw-x3-xdrive-30i-2-0-aut/33195726|BMW|X3|2025|11600|39990000|La Serena|2026-10-29|Bencina|Automática||0|
+beiculo-particular-exelente-estado/33288146|Chevrolet|Sail|2024|26000|8700000|La Serena|2026-11-19|Bencina|Manual||0|
+chebrolet-sail-1-5-en-perfecto-estado/33288225|Chevrolet|Sail|2024|26000|8700000|La Serena|2026-11-19|Bencina|Manual||0|
+renault-clio-2017/33334134|Renault|Clio|2017|119000|8100000|Ovalle|2026-12-01|Bencina|Manual|AWD|0|Renault Clio 2017 *SE VENDE* Segundo dueño!!! Renaul clio, expresión Año 2017 Exterior e interior impecable Full equipo, cierre centralizado Motor 1.2
+ford-explorer-impecable-unico-dueno/33290021|Ford|Explorer|2019|110000|17000000|La Serena|2026-11-20|Bencina|Automática|2WD|0|Ford Explorer impecable único dueño Se vende por cambio Ford Explorer única dueña, impecable mantenciones al día. Revisión técnica hasta septiembre 20
+volkswagen-tiguan-comfortline-1-4-tsi-2020/33246740|Volkswagen|Tiguan|2020|41500|16490000|La Serena|2026-11-11|Bencina|Automática|4x2|0|
+kia-carnival-2015/33293250|Kia|Carnival|2015|61500|18000000|Coquimbo|2026-11-21|Diesel|Automática|4WD|0|Kia carnival 2015 Vendo Kia grand carnival 2015, zona franca liberada, único dueño en Chile, 2.2 automática, polarizado certificado, batería nueva, ll
+mercedes-benz-gla-200-hb-1-6-turbo/33018920|Mercedes Benz|GLA200|2019|13700|23590000|La Serena|2026-09-21|Bencina|Automática||0|
+suzuki-fronx-tope-de-linea/33295606|Suzuki|Fronx|2025|19800|16990000|Illapel|2026-11-22|Bencina|Automática|2WD|0|Suzuki Fronx Tope de Línea •Full Automático Top de Linea •Full led •Motor 1.5 •Todos sus Vidrios tintados de fábrica •acceso a vehículo sin llave •enc
+chevrolet-onix-2018/33341789|Chevrolet|Onix|2018|69301|6990000|La Serena|2026-12-03|Bencina|Manual||0|Chevrolet Onix 2018 unico dueño
+ford-f150-dcab-xlt-4x4-5-0-aut-2021/33296267|Ford|F150 DCAB XLT 4X4 5.0 AUT|2021|83763|36800000|Coquimbo|2026-11-22|Bencina|Automática||0|Ford F150 DCAB XLT 4X4 5.0 AUT 2021 Neumaticos Cooper aro 20; llantas Fuel, suspensión Rancho 9000XL
+vendo-camioneta/32979961|Maxus|T60|2018|210|6200000|Coquimbo|2026-09-11|Diesel|Manual||0|
+mercedes-benz-gla200-2024/33346508|Mercedes Benz|GLA200|2024|28000|32000000|La Serena|2026-12-04|Bencina|Automática|4x2|0|Mercedes Benz GLA200 2024 Vendo Automóvil Mercedes Benz año 2024, automático, bencinero, único dueño Llamar Fono
+suzuki-s-presso-2021/33347483|Suzuki|S-Presso|2021|80687|6200000|Ovalle|2026-12-04|Bencina|Manual||0|Suzuki S-Presso 2021 Vendo! Suzuki S-Presso Año 2021 80.687 kilometros Mecanico - Motor 1.0 Excelente estado Semi full: aire acondicionado, radio con
+venta-de-auto-usado/33302599|Mitsubishi|ASX|2021|94000|7800000|Los Vilos|2026-11-24|Bencina|Manual||0|Venta de auto usado Vehículo usado Mitsubishi modelo asx, único dueño , año 2021, 94.000 kilómetros, algunos detalles , precio conversable. Sector los
+suv-dongfeng-t5l-turbo/33212548|Dongfeng|T5L TURBO|2024|18000|10500000|Coquimbo|2026-11-03|Bencina|Manual|4x2|0|
+colectivo-toyota-yaris-2018/33355570|Toyota|Yaris|2018|34000|15000000|Coquimbo|2026-12-07|Bencina|Manual||0|Colectivo Toyota Yaris 2018 ¡COLECTIVO TOYOTA YARIS 2018 EN VENTA! Se vende Toyota Yaris año 2018, color negro. Kilometraje: 340.000 km Valor: $15.000
+ford-territory-titanium/33312553|Ford|Territory|2024|30000|15000000|La Serena|2026-11-26|Bencina|Automática|2WD|0|Ford Territory Titanium Se vende por renovación, motor 1.5 turbo, automática, 4x2, full equipamiento multimedia y seguridad. 30.000 km mantencion hech
+hyundai-tucson-2019/33361499|Hyundai|Tucson|2019|1260|13500000|La Serena|2026-12-08|Bencina|Automática|4x2|0|Hyundai Tucson 2019 2 llaves Neumáticos cambiados hace un par de meses
+chevrolet-spark-2021/33361997|Chevrolet|Spark|2021|78000|5000000|La Serena|2026-12-08|Bencina|Manual|4x2|0|Chevrolet Spark 2021 Se vende vehículo porque me cambiaré de ciudad y no tengo tiempo para repararlo. Se vende al mejor postor. Más detalles por Inbox
+se-vende-por-renovacion/33276177|Suzuki|Dzire|2021|95000|7500000|Monte Patria|2026-11-17|Bencina|Automática||0|
+jac-js4-ano-2022/33093492|Jac|J4|2022|104000|9000000|Coquimbo|2026-10-06|Bencina|Manual||0|
+renault-duster-zen-1-6/33278144|Renault|Duster|2018|125000|6500000|La Serena|2026-11-18|Bencina|Manual|2WD|0|
+vendo-patente-de-radio-taxi-mas-radio-taxi/33100934|Toyota|Yaris|2015|200|14000000|La Serena|2026-10-07|Bencina|Manual||0|
+hyundai-i10-buen-estado/33240217|Hyundai|i10|2019|108000|5500000|Coquimbo|2026-11-09|Bencina|Manual||19|
+vendo-joyita/33292643|Hyundai|Grand i10|2025|70000|8500000|Coquimbo|2026-11-20|Bencina|Manual||0|Vendo joyita

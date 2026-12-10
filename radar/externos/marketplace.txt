@@ -1,135 +1,210 @@
-#capturado:2026-12-09
+#capturado:2026-12-10
 #Marketplace · La Serena radio 65 km · más recientes · filtro: desde $3M, 2015+, hasta 125.000 km · sin motos, camiones ni carros
 #id|marca|modelo|año|km|precio|comuna|publicado|combustible|transmisión|tracción|descuento %|descripción
-4297543980545322|Toyota|RAV4|2016||5000000|La Serena|||||0|
-1527878909235928|Peugeot|3008|2018||12900000|Coquimbo|||||0|
-4744143589148491|Mitsubishi|L200|2015||9000000|La Serena|||||0|
-1749107816886211|Suzuki|Scross|2016||3500000|Coquimbo|||||0|
+1169450775786661|Toyota|RAV4|2018||11800000|Coquimbo|2026-12-10||||0|
+1842359460342413|Toyota|RAV4|2018||11990000|La Serena|2026-12-10||||0|
+1461346022646460|Hyundai|i30|2016||8500000|La Serena|2026-12-10||||0|
+1151435980929061|Peugeot|3008|2022||13980000|Coquimbo|2026-12-10||||0|Peugeot 3008 full equipo
+1201708966146184|Nissan|Pathfinder|2018||9500000|Andacollo|2026-12-10||||0|
+1129131950128679|Suzuki|Grand Nomade|2016||10500000|La Serena|2026-12-10||||0|Suzuki gran nomade
+2569325000220646|Toyota|RAV4|2023||19000000|La Serena|2026-12-10||||0|
+991844403663421|Chevrolet|Spin|2019||8990000|La Serena|||||0|Chevrolet spin ltz
 40634065832905968|Ford|Ranger|2015||8950000|La Serena|||||0|
-1142344498428249|Kia|Morning|2022||4200000|La Serena|||||0|
+1860401261821932|Ford|EcoSport|2020||8000000|La Serena|||||0|
+4744143589148491|Mitsubishi|L200|2015||9000000|La Serena|||||0|
 1710714753737627|Toyota|RAV4|2020||13500000|Coquimbo|||||0|
-2418432805640681|Mitsubishi|L200|2022||17200000|La Serena|||||0|Mitsubishi l200 dakar
-2554889458249992|Peugeot|208|2020||6990000|La Serena|||||0|
-1535681570903794|JAC|S3|2018||5000000|La Serena|||||33|bajó de $7.500.000
-1557580475969545|Mitsubishi|L200|2022||14390000|La Serena|||||0|Mitsubishi l200 work 4x2
-1160952203596022|Great Wall|Poer|2023||12490000|La Serena|||||0|Great Wall poer full diede
-1713293703848573|Ford|Ecosport|2020||8000000|La Serena|||||0|
-1065423559282153|Peugeot|2008|2021||9500000|Coquimbo|||||10|bajó de $10.500.000
-1174256488451539|Mitsubishi|L200|2022||16400000|Coquimbo|||||0|
-1869660897381450|MG|ZS|2024||7700000|Coquimbo|||||0|
-1168794662515525|Toyota|Hilux|2024||21490000|La Serena|||||0|Toyota Hilux DX 2.4 4x4
-29421854247466681|Peugeot|5008|2020||15500000|La Serena|||||0|
-1254860297208483|Hyundai|Tucson|2018||11800000|Coquimbo|||||0|
-1681628746788780|Kia|Morning|2022||8700000|Coquimbo|||||0|
 1939579944144502|Kia|Sorento|2016||10500000|La Serena|||||0|Kia sorento sorento
+1887598845885148|Citroën|C-Elysée|2018||15000000|Coquimbo|||||0|
 2679009192610026|Hyundai|Creta|2025||16500000|La Serena|||||0|
-1956050382022994|Jeep|Compass|2018||9800000|La Serena|||||0|
-1547377850484176|Dongfeng|Aeolus|2025||11500000|Coquimbo|||||0|Dongfeng aeolus y3 luxury
-4619783491621563|Ford|Maverick|2023||17500000|La Serena|||||0|Ford maverick lariat
+1158968186902631|Toyota|4Runner|2020||24490000|La Serena|||||0|
+1749107816886211|Suzuki|S-Cross|2016||3500000|Coquimbo|||||0|
+2291555424908697|MG|ZS|2020||5800000|La Serena|||||0|
 2505331186540273|Changan|CS55|2023||9750000|Coquimbo|||||0|
-1698548281943686|JAC|T8|2022||13280000|La Serena|||||0|
-4681228512157391|Chevrolet|Dmax|2019||9000000|Coquimbo|||||0|
-1931270954707582|Hyundai|Tucson|2021||16000000|La Serena|||||0|
-1624849848839693|Ssangyong|Korando|2022||11690000|Coquimbo|||||0|Ssangyong new korando lx 1
-1142646561685706|Opel|Mokka|2022||11000000|Coquimbo|||||0|
-2189764841928419|JAC|Js4|2025||10300000|La Serena|||||0|JAC js4 turbo
-1084768064298106|Subaru|Forester|2016||8970000|Coquimbo|||||25|bajó de $11.890.000
-3039861593023403|Ford|Territory|2021||11900000|Coquimbo|||||0|Ford territory 1.5
-2148428772547177|Hyundai|Creta|2018||8800000|La Serena|||||0|
-3861675547334755|Subaru|Outback|2016||8000000|Coquimbo|||||0|
-1114197134526825|Ford|Ecosport|2020||9990000|La Serena|||||0|Ford eco sport freestyle
-1041244548300694|Hyundai|Verna|2022||8100000|Coquimbo|||||5|bajó de $8.500.000
-1052470873860369|Geely|Coolray|2023||10390000|La Serena|||||10|bajó de $11.500.000
-1132808349569630|Chevrolet|Colorado|2023||16500000|La Serena|||||0|
-3855422191283257|Dongfeng|Forthine|2023||13500000|Coquimbo|||||0|Dongfeng forthine t5 evo
-1686715619831931|JMC|Vigus|2022||6300000|La Serena|||||0|JMC vigus work 2.5 4x2
-1590488446181703|Volkswagen|Amarok|2021||15680000|La Serena|||||0|
-981031431021264|Ford|Ecosport|2017||6700000|La Serena|||||21|Ford ecosport titanium 1.6 · bajó de $8.500.000
-1940204450087807|Mitsubishi|L200|2024||22990000|La Serena|||||0|Mitsubishi l200 xrt 4x4
-1649962543585261|Ford|Ecosport|2021||9500000|La Serena|||||0|
-1970767530216781|Mercedes-Benz|Clase X|2020||22000000|La Serena|||||17|Mercedes-Benz x 250d 4mati · bajó de $26.489.999
-1001311075857181|Kia|Sorento|2021||21500000|La Serena|||||0|
-1701192378129052|BAIC|X55|2023||5700000|La Serena|||||0|BAIC x55 210 td
-1852813009297925|Chevrolet|Dmax|2021||12500000|Coquimbo|||||0|
-2557141061389118|Fiat|Strada|2017||6700000|La Serena|||||8|bajó de $7.300.000
-1451870486810637|Changan|CS35|2021||8000000|Coquimbo|||||11|bajó de $9.000.000
-2466618853764433|MG|ZS|2019||6990000|Coquimbo|||||0|MG zs full credito o conta
-2382006802364441|Ssangyong|Actyon|2017||8480000|La Serena|||||0|Ssangyong actyon sport
-1792178218502329|Ford|Focus|2015||6600000|Coquimbo|||||0|
-1411569190790615|Haval|Jolion|2024||11690000|Coquimbo|||||0|Haval jolion elite
-978332422014560|Jetour|X70|2024||10000000|Coquimbo|||||5|bajó de $10.500.000
+1869660897381450|MG|ZS|2024||7700000|Coquimbo|||||0|
 1677357167123713|Hyundai|Tucson|2022||15500000|La Serena|||||0|
-1513605453942780|Ford|Ecosport|2015||5700000|La Serena|||||7|bajó de $6.100.000
-1577153560836577|Kia|Cerato|2017||9700000|La Serena|||||0|
-1473555284981954|Haval|Dargo|2025||19500000|La Serena|||||0|
-1020289310549752|Kia|Sorento|2016||11490000|La Serena|||||0|
-998603215896513|Volkswagen|Amarok|2021||14500000|La Serena|||||0|
-3732324493591470|Nissan|Kicks|2017||8490000|La Serena|||||0|
-1056762040014738|Nissan|X-Trail|2020||11500000|La Serena|||||15|bajó de $13.600.000
-1043899178151402|Chevrolet|Dmax|2022||12900000|La Serena|||||0|Chevrolet dmax 2.5 4x4 tur
-2265584627351460|Changan|CS55|2026||17000000|La Serena|||||0|
-1487075443533579|Suzuki|Vitara|2016||7600000|La Serena|||||0|
 1207859485532174|Toyota|Hilux|2022||16990000|La Serena|||||0|
-2608670112927903|Toyota|Hilux|2023||18499000|Coquimbo|||||0|
-1514608707073006|Chevrolet|Colorado|2023||19900000|La Serena|||||0|Chevrolet colorado lt 2.8
-1795919218758233|Subaru|Xv|2019||18900000|Coquimbo|||||0|Subaru xv eyesight
-3007262192961382|Ford|Territory|2021||11900000|Coquimbo|||||0|Ford territory 1.5
-1182115134155532|Chevrolet|Onix|2021||7000000|La Serena|||||0|
-2697771174012786|BMW|240i|2023||41500000|La Serena|||||0|
-28153676620954792|Kia|Carens|2017||10990000|Coquimbo|||||8|bajó de $11.990.000
-34016584014652975|JAC|T8|2021||7300000|La Serena|||||6|JAC t8 pro · bajó de $7.750.000
-1787137259230174|Chevrolet|Equinox|2018||8100000|Coquimbo|||||5|bajó de $8.500.000
-28149040904787518|Kia|Spectra|2016||5000000|La Serena|||||9|bajó de $5.500.000
-1409859474315378|MG|ZS|2024||8700000|La Serena|||||0|MG zs full cuero automatic
-1162709896701396|Changan|CS35|2020||6500000|La Serena|||||13|bajó de $7.500.000
-3522465341248635|Changan|CS15|2021||6000000|Coquimbo|||||0|
-2334579007376781|Chevrolet|Tracker|2020||11900000|La Serena|||||0|
-1904685784301400|MG|ZS|2020||10000000|Coquimbo|||||0|
-1184267840613170|Kia|Cerato|2019||5500000|Coquimbo|||||0|
-1084884151206142|Toyota|Rav4|2024||21290000|La Serena|||||0|Toyota rav4 le 2.0 4x2 mt6
-1637003254785632|Mitsubishi|L200|2017||9000000|La Serena|||||5|bajó de $9.500.000
-1436188248285220|Toyota|RAV4|2023||15800000|Coquimbo|||||0|
-1477208997708838|Changan|CS15|2023||8000000|La Serena|||||6|bajó de $8.500.000
-1645230114066374|Renault|Duster|2018||5200000|La Serena|||||0|
-1880427226324830|Toyota|Hilux|2020||16500000|La Serena|||||0|
-3606639149517857|Changan|CS55|2023||10500000|Coquimbo|||||0|
-3589061347941485|Hyundai|Santa|2019||15780000|Coquimbo|||||0|Hyundai Santa Fe
-1326703132918333|Ford|Ecosport|2019||7990000|La Serena|||||0|Ford ecosport full a/c
-1143327921882111|Renault|Oroch|2024||11500000|La Serena|||||0|
-29995379993420257|Hyundai|Santa|2022||19980000|Coquimbo|||||0|Hyundai Santa Fe
-28652951674380056|Volkswagen|Tiguan|2021||11500000|Coquimbo|||||0|
-5945958532139122|Mitsubishi|L200|2017||10900000|La Serena|||||29|Mitsubishi l200 katana 4x4 · bajó de $15.290.000
-2039179930077868|Chevrolet|Colorado|2022||13900000|La Serena|||||0|
-2194618834467526|Changan|CS35|2025||13000000|La Serena|||||0|
-1809274920509591|Hyundai|Santa|2016||10800000|La Serena|||||17|Hyundai Santa Fe · bajó de $13.000.000
-1531510495321719|Ford|Ranger|2022||24990000|La Serena|||||15|Ford ranger limited · bajó de $29.500.000
-1095777259840180|Chevrolet|Colorado|2020||17900000|La Serena|||||0|
-1817242479273611|Ford|Ranger|2018||17000000|La Serena|||||0|
-986732224049941|Haval|H6|2022||12300000|La Serena|||||9|Haval h6 2.0t · bajó de $13.500.000
-28830738393248561|Porsche|Cayenne|2016||25990000|La Serena|||||13|bajó de $29.989.999
-1774763293131538|Renault|Koleos|2022||17900000|La Serena|||||0|
-1714464327006313|Renault|Captur|2016||5250000|Coquimbo|||||0|
-1167930275694611|Toyota|RAV4|2022||18780000|La Serena|||||0|
-2176565789917729|Subaru|Outback|2016||8400000|La Serena|||||30|bajó de $12.000.000
-1479828516808125|Chery|Tiggo|2024||11700000|La Serena|||||0|Chery tiggo 7 pro
-1501930368745297|Kia|Sportage|2017||10500000|Andacollo|||||0|
-2381751752647870|Hyundai|Santa|2018||12850000|La Serena|||||0|Hyundai Santa Fe
-1126205277075118|Chevrolet|Onix|2019||5700000|La Serena|||||0|
-4055892128044658|Brilliance|Konect|2020||5800000|La Serena|||||17|bajó de $7.000.000
-1870683758021150|Volkswagen|Amarok|2020||20900000|La Serena|||||0|Volkswagen amarok highline
-3052202758488292|Mahindra|Xuv500|2020||7390000|Coquimbo|||||6|bajó de $7.890.000
-1465873479086242|Ford|Escape|2017||7600000|La Serena|||||16|Ford escape 2.5 aut · bajó de $9.000.000
-1733231775121731|Kia|Sportage|2023||8000000|La Serena|||||0|Kia sportage diesel
-1552924962773504|Haval|H6|2020||10990000|Coquimbo|||||0|Haval h6 deluxe
-2655383198296684|JMC|Touring|2021||17000000|La Serena|||||0|
-1715760793512590|Chevrolet|Tracker|2022||12900000|Coquimbo|||||0|
-929969139441828|Toyota|Yaris|2025||15000000|La Serena|||||0|
-1718205332951791|Changan|Uni-t|2023||14500000|Coquimbo|||||0|
-1651483703323767|MG|ZS|2023||8000000|Coquimbo|||||0|MG zs full
-1104072642449114|Chery|Arrizo|2017||4000000|Coquimbo|||||0|Chery Arrizo 3
-1107247545694083|BMW|Serie 5|2015||16200000|La Serena|||||0|BMW Series 5
-1890995272259391|MG|ZS|2020||8900000|La Serena|||||6|bajó de $9.500.000
-2348604595965873|Ford|Territory|2023||13490000|Coquimbo|||||0|
+1174901508459318|Chevrolet|Tracker|2019||8800000|La Serena|||||0|
+1174256488451539|Mitsubishi|L200|2022||16400000|Coquimbo|||||0|
+1797447552269577|MG|ZS|2024||8500000|La Serena|||||0|MG zs full cuero
+2189764841928419|JAC|JS4|2025||10300000|La Serena|||||0|JAC js4 turbo
+1720593473001330|Maxus|T60|2021||12000000|Coquimbo|||||0|Maxus t60 glx
+1681628746788780|Kia|Morning|2022||8700000|Coquimbo|||||0|
+1795919218758233|Subaru|XV|2019||18900000|Coquimbo|||||0|Subaru xv eyesight
+1133539303012056|Suzuki|Swift|2019||12500000|La Serena|||||0|
+1162944436487959|Renault|Symbol|2017||4900000|La Serena|||||0|
+1468591691424864|Peugeot|3008|2018||11000000|La Serena|||||0|
+2406577286822471|Ford|EcoSport|2019||7300000|Coquimbo|||||0|
+2396834864502528|Nissan|Qashqai|2018||10690000|La Serena|||||0|
+1458926169749591|Honda|CR-V|2017||11990000|La Serena|||||0|
 1152915204156281|Kia|Rio|2022||11000000|Coquimbo|||||0|
-1490076776403285|Volkswagen|Amarok|2018||12900000|La Serena|||||0|Volkswagen amarok 4x4 auto
-4527452177494014|Changan|Cx70|2018||6800000|Coquimbo|||||0|
+1479828516808125|Chery|Tiggo 7 Pro|2024||11700000|La Serena|||||0|Chery tiggo 7 pro
+29995379993420257|Hyundai|Santa Fe|2022||19980000|Coquimbo|||||0|Hyundai Santa Fe
+1487075443533579|Suzuki|Vitara|2016||7600000|La Serena|||||0|
+1473555284981954|Haval|Dargo|2025||19500000|La Serena|||||0|
+1501930368745297|Kia|Sportage|2017||10500000|Andacollo|||||0|
+1184267840613170|Kia|Cerato|2019||5500000|Coquimbo|||||0|
+1182115134155532|Chevrolet|Onix|2021||7000000|La Serena|||||0|
+2243802279500604|Ford|Ranger|2019||12500000|La Serena|||||0|
+1771984457203429|Great Wall|M4|2019||6500000|La Serena|||||0|Great Wall m4
+1153364187319047|Subaru|Outback|2019||15490000|La Serena|||||0|
+1467554902224213|Mitsubishi|L200|2023||17000000|La Serena|||||0|
+1468869138183040|Hyundai|H-1|2018||12500000|La Serena|||||0|
+1436188248285220|Toyota|RAV4|2023||15800000|Coquimbo|||||0|
+2125746508050873|Nissan|Kicks|2022||12990000|La Serena|||||0|Nissan kicks sense 1.6 mt
+[card number redacted]|Maxus|T60|2019||8980000|La Serena|||||0|
+29421854247466681|Peugeot|5008|2020||15500000|La Serena|||||0|
+1714464327006313|Renault|Captur|2016||5250000|Coquimbo|||||0|
+2039179930077868|Chevrolet|Colorado|2022||13900000|La Serena|||||0|
+1595714852323935|Chevrolet|Spark|2019||5200000|La Serena|||||0|
+3039861593023403|Ford|Territory|2021||11900000|Coquimbo|||||0|Ford territory 1.5
+4716954931922837|Citroën|C3|2022||10990000|La Serena|||||0|
+1110859071778938|MG|ZS|2021||7000000|La Serena|||||0|
+1409859474315378|MG|ZS|2024||8700000|La Serena|||||0|MG zs full cuero automÁtico
+2770572630011153|Ford|Transit|2023||16500000|La Serena|||||0|
+927392403698399|SsangYong|Korando|2021||8990000|La Serena|||||0|
+1326703132918333|Ford|EcoSport|2019||7990000|La Serena|||||0|Ford ecosport full a/c
+1143327921882111|Renault|Oroch|2024||11500000|La Serena|||||0|
+1792178218502329|Ford|Focus|2015||6600000|Coquimbo|||||0|
+1904685784301400|MG|ZS|2020||10000000|Coquimbo|||||0|
+1152686937125987|Chevrolet|Colorado|2022||24890000|La Serena|||||0|
+2148428772547177|Hyundai|Creta|2018||8800000|La Serena|||||0|
+4527452177494014|Changan|CX70|2018||6800000|Coquimbo|||||0|
+1073515982424322|Toyota|RAV4|2024||21500000|Coquimbo|||||0|
+1873706873978496|Citroën|C-Elysée|2020||7000000|La Serena|||||7|bajó de $7.500.000
+2398925597512686|Suzuki|Swift|2025||8900000|La Serena|||||0|
+1136057559291751|Ford|Territory|2021||9800000|La Serena|||||0|
+1411569190790615|Haval|Jolion|2024||11690000|Coquimbo|||||0|Haval jolion elite
+1651483703323767|MG|ZS|2023||8000000|Coquimbo|||||0|MG zs full
+1620187489880143|Subaru|Forester|2019||10000000|Coquimbo|||||5|bajó de $10.500.000
+1479987133461811|Mazda|BT-50|2022||19980000|La Serena|||||9|bajó de $21.980.000
+3589061347941485|Hyundai|Santa Fe|2019||15780000|Coquimbo|||||0|Hyundai Santa Fe
+1011793898624262|Changan|MD201|2025||6500000|La Serena|||||0|Changan md201 pick up
+1688034206385450|JAC|JS4|2021||9500000|La Serena|||||0|JAC js4 full luxury 1.5 turbo
+1001311075857181|Kia|Sorento|2021||21500000|La Serena|||||0|
+2381751752647870|Hyundai|Santa Fe|2018||12850000|La Serena|||||0|Hyundai Santa Fe
+1931270954707582|Hyundai|Tucson|2021||16000000|La Serena|||||0|
+1791834362952711|Fiat|Fiorino|2016||3800000|Coquimbo|||||0|Fiat fiorino city
+1358117649723783|Peugeot|2008|2022||11450000|La Serena|||||0|
+1701192378129052|BAIC|X55|2023||5700000|La Serena|||||0|BAIC x55 210 td
+2339066776947246|Nissan|Navara|2021||21000000|Coquimbo|||||0|
+1718205332951791|Changan|UNI-T|2023||14500000|Coquimbo|||||0|
+1145670234521894|Porsche|Cayenne|2019||35480000|La Serena|||||0|
+1129968009798505|Maxus|G10|2021||9800000|Coquimbo|||||0|Maxus g10 cargó
+4619783491621563|Ford|Maverick|2023||17500000|La Serena|||||0|Ford maverick lariat
+1171658941887630|Chevrolet|Groove|2021||9300000|La Serena|||||7|bajó de $9.990.000
+1113585964815354|Audi|A3|2015||8990000|Coquimbo|||||5|bajó de $9.498.000
+1653422252995474|Hyundai|Elantra|2017||7600000|La Serena|||||0|
+2265584627351460|Changan|CS55|2026||17000000|La Serena|||||0|
+1715760793512590|Chevrolet|Tracker|2022||12900000|Coquimbo|||||0|
+2367580530312877|Chery|Arrizo 5|2017||4000000|Coquimbo|||||0|Chery Arrizo 3
+1675762977283214|Ford|F-150|2021||35900000|La Serena||||4x4|0|Ford f-150 platinum 4x4 ecoboost
+1465873479086242|Ford|Escape|2017||7600000|La Serena|||||16|Ford escape 2.5 aut · bajó de $9.000.000
+986732224049941|Haval|H6|2022||12300000|La Serena|||||9|Haval h6 2.0t · bajó de $13.500.000
+28947473288264938|Peugeot|Expert|2020||11500000|La Serena|||||0|
+2194618834467526|Changan|CS35|2025||13000000|La Serena|||||0|
+1881721596320109|Kia|Soluto|2022||8600000|La Serena|||||0|
+1619038179306304|Hyundai|H-1|2020||15000000|La Serena|||||0|
+1432736948846282|Haval|H6|2022||12500000|La Serena|||||0|Haval h6 turbo 2.0 aut
+1708534257298238|Ford|Ranger|2016||11490000|La Serena|||||0|Ford ranger xl 4x2
+2611912309330245|Ford|Explorer|2019||13200000|Coquimbo|||||5|bajó de $13.850.000
+1142646561685706|Opel|Mokka|2022||11000000|Coquimbo|||||0|
+1857444911919553|Kia|Morning|2016||5600000|Coquimbo|||||0|
+1767388695391023|Kia|Morning|2024||9200000|Coquimbo|||||0|
+1645230114066374|Renault|Duster|2018||5200000|La Serena|||||0|Renault duster 2018
+2176565789917729|Subaru|Outback|2016||8400000|La Serena|||||30|bajó de $12.000.000
+1466294311688484|RAM|700|2022||8290000|La Serena|||||0|Dodge ram 700
+2189950044923040|JAC|JS2|2021||8000000|La Serena|||||0|
+1002311435611630|Suzuki|Dzire|2021||7000000|La Serena|||||0|
+1467439765488512|Citroën|C-Elysée|2022||8990000|La Serena|||||0|
+1706432487544216|Hyundai|Grand i10|2019||6850000|La Serena|||||0|Hyundai Grand i10
+1816556682596617|Foton|Midi|2020||4200000|Coquimbo|||||19|Foton midi truck · bajó de $5.200.000
+1162709896701396|Changan|CS35|2020||6500000|La Serena|||||13|bajó de $7.500.000
+1712057437007291|Ford|EcoSport|2016||6980000|La Serena|||||0|
+[card number redacted]|Chevrolet|Spark|2020||4000000|La Serena|||||5|bajó de $4.200.000
+1694070978779714|Citroën|C3|2024||11000000|Coquimbo|||||0|
+1631056155384966|Mitsubishi|L200|2023||17800000|La Serena|||||0|Mitsubishi l200 crt
+2299986420541140|Chevrolet|Colorado|2023||17500000|La Serena|||||5|bajó de $18.500.000
+[card number redacted]|Hyundai|Santa Fe|2015||10500000|Andacollo|||||0|Hyundai Santa Fe
+1751679589266044|Chevrolet|Spark|2020||7500000|Coquimbo|||||0|
+1799251404621647|Chevrolet|Tracker|2018||9200000|La Serena|||||0|
+3768531816620780|Hyundai|Accent|2023||13500000|La Serena|||||0|
+1463461569080133|Great Wall|Wingle 7|2022||9200000|La Serena|||||0|Great Wall wingle 7
+1079146861790853|Toyota|Yaris|2023||10999900|La Serena|||||0|
+1073793385640857|Honda|HR-V|2021||15000000|Coquimbo|||||0|
+4473662222962205|Changan|CS15|2022||10000000|Coquimbo|||||0|
+1082887347893506|BMW|X1|2019||17990000|La Serena|||||0|BMW x1 2.0 diesel
+1653284242960941|Ford|F-150|2025||55500000|La Serena||||4x4|0|Ford f150 lariat black 4x4 ,5.0 aut
+1100447029370170|Audi|A3|2015||9980000|Coquimbo|||||0|Audi a3 full equipo
+4424463087819011|Mitsubishi|Montero|2019||22500000|La Serena|||||0|
+2118982778749803|Toyota|Yaris|2017||15500000|Coquimbo|||||0|
+1513605453942780|Ford|EcoSport|2015||5700000|La Serena|||||7|bajó de $6.100.000
+2885350338501318|Ford|Focus|2019||7000000|Coquimbo|||||0|
+1859905945005068|Ford|Territory|2022||13900000|Coquimbo|||||0|
+1890995272259391|MG|ZS|2020||8900000|La Serena|||||6|bajó de $9.500.000
+29193503853600428|Changan|MD201|2022||5500000|La Serena|||||8|bajó de $6.000.000
+2293848318065618|Hyundai|Elantra|2021||11590000|La Serena|||||0|
+2325453368228905|Hyundai|Tucson|2015||7600000|La Serena|||||0|
+1100208609264028|Ford|Fusion|2017||10500000|La Serena|||||0|
+1637003254785632|Mitsubishi|L200|2017||9000000|La Serena|||||5|bajó de $9.500.000
+1798111664837444|Volkswagen|Transporter|2015||14200000|Coquimbo|||||5|bajó de $15.000.000
+1451522026865505|Hyundai|Tucson|2024||19490000|La Serena|||||0|Hyundai tucson nx4 1.6t value 7at 4x2
+1401324708697795|Jaecoo|7|2025||18300000|Coquimbo|||||0|
+1086760124273757|Kia|Sorento|2016||11990000|La Serena|||||14|bajó de $13.990.000
+1188682310391681|Nissan|Kicks|2020||11990000|Coquimbo|||||0|
+975393931558434|Haval|Jolion|2022||11590000|La Serena|||||7|Haval holion elite 1.5 automático · bajó de $12.490.000
+1727829671614750|MG|ZS|2022||7300000|La Serena|||||0|
+1694826955597566|Peugeot|5008|2018||14800000|La Serena|||||0|
+2082246912405409|Opel|Mokka|2024||15500000|La Serena|||||0|
+1451870486810637|Changan|CS35|2021||8000000|Coquimbo|||||11|bajó de $9.000.000
+28889978930627221|Chevrolet|Tahoe|2022||44890000|La Serena|||||0|Chevrolet tahoe z71
+1637480937883300|Volkswagen|Amarok|2023||17500000|La Serena|||||0|
+1813948216452763|Chevrolet|Captiva|2017||8200000|Coquimbo|||||20|bajó de $10.300.000
+1552924962773504|Haval|H6|2020||10990000|Coquimbo|||||0|Haval h6 deluxe
+923986364114840|Hyundai|H-1|2019||22990000|La Serena|||||0|Hyundai hd 35
+1527742399369821|Chevrolet|Sail|2015||4200000|Coquimbo|||||0|
+2038553193483338|Peugeot|3008|2023||18800000|La Serena|||||6|bajó de $20.000.000
+1473151901290925|RAM|1000|2021||3000000|La Serena|||||0|RAM 1000 big horn / autmatica
+28496901259975797|Citroën|C-Elysée|2024||11900000|La Serena|||||0|
+1378941044444100|RAM|700|2023||7500000|La Serena|||||18|bajó de $9.200.000
+1885591282880969|Jeep|Grand Cherokee|2019||26500000|La Serena|||||7|Jeep Grand Cherokee · bajó de $28.500.000
+935667739169878|Citroën|C3|2018||8800000|La Serena|||||0|
+2218574562198975|Haval|H6|2019||8900000|La Serena|||||11|Haval h6 elite · bajó de $9.990.000
+2099504397308563|Jetour|X70 Plus|2024||12890000|La Serena|||||0|JETOUR x70 plus 1.5 automatico
+912647514802528|Ford|EcoSport|2018||8000000|La Serena|||||5|bajó de $8.450.000
+2253130212208687|Jeep|Renegade|2018||9100000|La Serena|||||10|bajó de $10.100.000
+1809274920509591|Hyundai|Santa Fe|2016||10800000|La Serena|||||17|Hyundai Santa Fe · bajó de $13.000.000
+1065423559282153|Peugeot|2008|2021||9500000|Coquimbo|||||10|bajó de $10.500.000
+1052470873860369|Geely|Coolray|2023||10390000|La Serena|||||10|bajó de $11.500.000
+1009117755334260|Suzuki|Baleno|2022||9950000|La Serena|||||0|
+1056762040014738|Nissan|X-Trail|2020||11500000|La Serena|||||15|bajó de $13.600.000
+1557580475969545|Mitsubishi|L200|2022||14390000|La Serena|||||0|Mitsubishi l200 work 4x2, 2.4cc
+2466618853764433|MG|ZS|2019||6990000|Coquimbo|||||0|MG zs full credito o contado
+1035043959520471|Toyota|RAV4|2022||20000000|La Serena|||||0|
+1746255396366578|Mitsubishi|L200|2023||15800000|La Serena||||4x4|0|Mitsubishi l200 katana 2.4 4x4 turbo diesel
+1714964463109513|Peugeot|2008|2024||15300000|La Serena|||||0|
+1580996293491376|Volkswagen|Tiguan|2025||8607000|La Serena|||||0|
+977150775088083|Ford|EcoSport|2015||8990000|La Serena|||||0|Ford ecosport titanium 1.6 mt
+1559937075714673|Chevrolet|Tahoe|2017||22900000|La Serena|||||8|Chevrolet tahoe lt · bajó de $24.900.000
+2786692565051471|Ford|EcoSport|2018||11990000|La Serena|||||0|Ford ecosport titanium 2.0 at
+865378073286311|Suzuki|S-Presso|2023||7990000|La Serena|||||0|Suzuki s-presso hb 1.0
+26608723122160294|Nissan|X-Trail|2019||11000000|Coquimbo|||||8|bajó de $11.900.000
+1626181302844010|SsangYong|Musso|2023||21990000|La Serena|||||0|
+1893881161177191|Nissan|X-Trail|2024||23490000|La Serena|||||0|Nissan xtrail sense at
+962217633457577|Ford|Explorer|2017||16890000|La Serena|||||0|
+1403767161445089|Peugeot|Landtrek|2023||13500000|La Serena|||||0|
+36201269166126900|Ford|F-150|2017||24900000|La Serena|||||7|Ford f150 lariat sport 5.0 v8 · bajó de $26.900.000
+1613351806586683|Peugeot|208|2017||6990000|La Serena|||||0|Peugeot 208 at
+981031431021264|Ford|EcoSport|2017||6700000|La Serena|||||21|Ford ecosport titanium 1.6 · bajó de $8.500.000
+1288756665993475|Fiat|Strada|2017||6500000|La Serena|||||6|bajó de $6.900.000
+1738704770434930|Hyundai|Santa Fe|2016||13000000|Coquimbo|||||8|Hyundai Santa Fe · bajó de $14.200.000
+1336428154975554|Foton|Midi|2024||7750000|La Serena|||||34|Foton midi 1.2 refrigerado · bajó de $11.700.000
+1161574529325818|Ford|EcoSport|2016||7900000|La Serena|||||0|Ford ecosport se 1.6l
+2703957529982323|Peugeot|2008|2018||9990000|La Serena|||||0|Peugeot 2008 active blue hdi
+2657624774621754|Peugeot|2008|2022||13000000|La Serena|||||17|bajó de $15.670.000
+1245352674307308|Opel|Corsa|2023||9900000|La Serena|||||21|bajó de $12.490.000
+1535681570903794|JAC|S3|2018||5000000|La Serena|||||33|bajó de $7.500.000
+702423895920679|Citroën|C5 Aircross|2021||15000000|Coquimbo|||||17|bajó de $18.000.000
+1292553938624074|Mercedes-Benz|GLA|2019||26900000|La Serena|||||0|
+1853783862185161|BMW|Serie 1|2022||40900000|La Serena|||||0|BMW series 4
+2298670420564610|Citroën|Berlingo|2022||17900000|La Serena|||||0|
+5945958532139122|Mitsubishi|L200|2017||10900000|La Serena||||4x4|29|Mitsubishi l200 katana 4x4 · bajó de $15.290.000

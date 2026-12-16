@@ -152,6 +152,9 @@ function leerExternos() {
     let txt; try { txt = fs.readFileSync(path.join(dir, k + ".txt"), "utf8"); } catch { continue; }
     const cap = (txt.match(/#capturado:(\d{4}-\d{2}-\d{2})/) || [])[1];
     if (!cap || diasEntre(cap, HOY) > 4) { log(`Externos ${f.src}: archivo vencido o sin fecha, se omite`); continue; }
+    /* "#parcial": captura puntual (unos pocos avisos). Suman al Radar, pero la fuente no cuenta como "respondió hoy",
+       así el panel no marca "no publicado" al resto de los avisos de ese portal. */
+    const parcial = /^#parcial/m.test(txt);
     let n = 0;
     for (const l of txt.split("\n")) {
       if (!l.trim() || l.startsWith("#")) continue;
@@ -161,7 +164,7 @@ function leerExternos() {
         marcaTxt: marca, modeloTxt: modelo, anio: parseInt(anio, 10) || null, km: kmOk(parseInt(km, 10)), precio: Math.round(Number(precio) || 0),
         comuna: (comuna || "").trim(), combustible: comb || "", transmision: trans || "", traccion: trac || "",
         particular: !AUTOMOTORA.test(titulo + " " + (desc || "")), vendedor: "", descuento: Number(desc0) || 0,
-        publicado: /^\d{4}-\d{2}-\d{2}$/.test(pub) ? pub : null, repost: false });
+        publicado: /^\d{4}-\d{2}-\d{2}$/.test(pub) ? pub : null, repost: false, parcial });
       n++;
     }
     log(`Externos ${f.src}: ${n} avisos (capturados ${cap})`);
@@ -436,7 +439,7 @@ async function main() {
   const ext = leerExternos();
   /* Si Yapo directo respondió, sus avisos mandan; los externos solo suman los que falten */
   const ids0 = new Set(avisos.map(x => x.id));
-  ext.filter(x => !ids0.has(x.id)).forEach(x => { avisos.push(x); oks.add(x.src); if (x.src === "Yapo") fallas.delete("Yapo"); });
+  ext.filter(x => !ids0.has(x.id)).forEach(x => { avisos.push(x); if (!x.parcial) oks.add(x.src); if (x.src === "Yapo") fallas.delete("Yapo"); });
   const fuentesOk = [...oks].filter(s => !fallas.has(s));
   if (!avisos.length) { console.error("Ninguna fuente respondió."); process.exit(1); }
 

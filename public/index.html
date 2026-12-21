@@ -1017,6 +1017,19 @@ nav.tabs .tabind,nav.tabs button[aria-selected="true"]{box-shadow:0 0 0 1px colo
 /* Botones flotantes ($ proyección, Sugerir mejora): vidrio translúcido y más espacio al final, para no tapar texto */
 #ganW>button,#fbHost .fbbtn{-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);background:color-mix(in srgb,var(--surface) 72%,transparent)!important}
 @media(max-width:640px){main{padding-bottom:120px!important}#fbHost .fbbtn{font-size:12px;padding:6px 11px;opacity:.9}}
+/* Celular (Android / iPhone): todo dentro de la pantalla */
+@media (max-width:640px){
+  header.top{position:relative;top:auto}
+  nav.tabs{flex-wrap:wrap;overflow-x:visible;width:auto;max-width:100%}
+  nav.tabs .tabind{display:none}
+  nav.tabs.has-ind button[aria-selected="true"]{background:var(--surface);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 40%,transparent)!important}
+  nav.tabs button{padding:6px 10px}
+  .rexp{grid-template-columns:minmax(0,1fr)}.rexp>*{min-width:0;max-width:100%}
+  .rexp .racts,.rreg{flex-wrap:wrap}.rreg>*{min-width:0}
+  .rnegd>summary{flex-wrap:wrap}.rnegd>summary .vd{white-space:normal}
+  .rpc{grid-template-columns:minmax(0,1fr)!important}
+  main{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+}
 </style>
 
 <header class="top">

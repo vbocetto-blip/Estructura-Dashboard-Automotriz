@@ -4814,7 +4814,7 @@ render();
     S.view="virtual";render();
     const t2=setTimeout(()=>{if(!S.radarLoaded){S.offline="No se pudo cargar la sección Virtual todavía. Revisa tu conexión; se actualizará sola.";setStatus("err","Sin conexión");render()}},10000);
     db.collection("virtual").onSnapshot(s=>{clearTimeout(t2);if(S.offline&&S.offline.startsWith("No se pudo"))S.offline=null;onRadarSnap(s,"virtual");S.lastSync=new Date();setStatus("ok",liveTxt())},err=>{clearTimeout(t2);S.radarErr=err.code;S.radarLoaded=true;setStatus("err","Sin acceso");safeRender()});
-    db.doc("config/virtual").onSnapshot(d=>{S.virtuales=(d.exists&&Array.isArray(d.data().miembros))?d.data().miembros:[];S.equipo=S.virtuales.slice();if(!d.exists){S.sinAccesoVirtual=true;S.canWrite=false}else S.sinAccesoVirtual=false;safeRender()},()=>{S.sinAccesoVirtual=true;S.canWrite=false;safeRender()});
+    db.doc("config/virtual").onSnapshot(d=>{S.virtuales=(d.exists&&Array.isArray(d.data().miembros))?d.data().miembros:[];/* Cada consignadora virtual ve solo su propio panel. */if(miNombre()&&S.virtuales.includes(miNombre()))S.virtuales=[miNombre()];S.equipo=S.virtuales.slice();if(!d.exists){S.sinAccesoVirtual=true;S.canWrite=false}else S.sinAccesoVirtual=false;safeRender()},()=>{S.sinAccesoVirtual=true;S.canWrite=false;safeRender()});
     db.collection("virtualLlamadas").onSnapshot(snap=>{S.segVirt=snap.docs.map(d=>({...d.data(),_id:d.id,_col:"virtualLlamadas"}));S.segCalls=S.segVirt.slice();S.segLoaded=true;safeRender()},()=>{});
     db.collection("cartera").onSnapshot(snap=>{S.cartera=snap.docs.map(d=>({...d.data(),_id:d.id}));safeRender()},()=>{});
     return;

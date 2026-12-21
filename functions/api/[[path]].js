@@ -505,6 +505,20 @@ function canWrite(rol, col) {
   if (rol === "equipo") return col !== "config";
   return VIRTUAL_RW.has(col);
 }
+/* Cada consignadora virtual trabaja su propio panel: ve y edita solo sus avisos, sus llamadas y su cartera,
+   más los avisos virtuales sin dueño (para tomar). Admin y equipo ven todo. */
+const VIRTUAL_PROPIAS = new Set(["virtual", "virtualLlamadas", "cartera"]);
+function esDeOtra(u, col, data) {
+  if (!u || u.rol !== "virtual" || !VIRTUAL_PROPIAS.has(col) || !data) return false;
+  const duena = (col === "virtual" ? (data.asignado || data.consignador) : data.consignador) || "";
+  return !!duena && duena !== u.nombre;
+}
+async function docDeOtra(env, u, col, id) {
+  if (!u || u.rol !== "virtual" || !VIRTUAL_PROPIAS.has(col)) return false;
+  const r = await env.DB.prepare("SELECT data FROM docs WHERE col=? AND id=? AND deleted=0").bind(col, id).first();
+  if (!r) return false;
+  try { return esDeOtra(u, col, JSON.parse(r.data)); } catch { return false; }
+}
 const validName = s => typeof s === "string" && /^[A-Za-z0-9_\-.:@+~]{1,200}$/.test(s);
 
 export async function onRequest(ctx) {
@@ -648,7 +662,12 @@ export async function onRequest(ctx) {
   if (path === "changes" && request.method === "GET") {
     const since = url.searchParams.get("since") || "";
     const rs = await env.DB.prepare("SELECT col,id,data,version,updated_at,deleted FROM docs WHERE updated_at > ? ORDER BY updated_at LIMIT 2000").bind(since).all();
-    const rows = rs.results.filter(r => canRead(u.rol, r.col, r.id)).map(r => ({ col: r.col, id: r.id, v: r.version, t: r.updated_at, del: !!r.deleted, data: r.deleted ? null : JSON.parse(r.data) }));
+    const rows = rs.results.filter(r => canRead(u.rol, r.col, r.id)).map(r => {
+      const data = r.deleted ? null : JSON.parse(r.data);
+      /* Lo de otra consignadora llega como borrado: así desaparece también de su pantalla si se reasigna. */
+      if (data && esDeOtra(u, r.col, data)) return { col: r.col, id: r.id, v: r.version, t: r.updated_at, del: true, data: null };
+      return { col: r.col, id: r.id, v: r.version, t: r.updated_at, del: !!r.deleted, data };
+    });
     return json({ rows, more: rs.results.length === 2000, serverTime: now() });
   }
 
@@ -698,9 +717,11 @@ export async function onRequest(ctx) {
     if (request.method === "GET") {
       if (!canRead(u.rol, col, id)) return json({ exists: false });
       const r = await env.DB.prepare("SELECT data,version,deleted FROM docs WHERE col=? AND id=?").bind(col, id).first();
+      if (r && !r.deleted && esDeOtra(u, col, JSON.parse(r.data))) return json({ exists: false });
       return json(r && !r.deleted ? { exists: true, data: JSON.parse(r.data), v: r.version } : { exists: false });
     }
     if (!canWrite(u.rol, col)) return json({ error: "sin_permiso" }, 403);
+    if (await docDeOtra(env, u, col, id)) return json({ error: "sin_permiso" }, 403);
     const t = now();
     if (request.method === "DELETE") {
       /* Borrar: el admin todo; el resto solo mover avisos de Virtual a Piso y sus propias llamadas. */
@@ -732,6 +753,8 @@ export async function onRequest(ctx) {
         } else if ((col === "radar" || col === "virtual") && "consignador" in data && data.consignador) {
           data.consignador = u.nombre;
         }
+        /* Una consignadora virtual solo puede tomar avisos para sí misma. */
+        if (u.rol === "virtual" && col === "virtual" && data.asignado) data.asignado = u.nombre;
       }
       /* Links: solo http(s). Un "javascript:" guardado en un aviso correría con la sesión de quien le haga clic. */
       for (const k of ["url", "link", "linkAviso"]) if (typeof data[k] === "string" && data[k] && !/^https?:\/\//i.test(data[k].trim())) data[k] = "";

@@ -74,7 +74,7 @@ main{padding-block:16px 60px}
 .it{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:center;background:var(--sup);border:1px solid var(--lin);border-radius:14px;padding:0;overflow:hidden;width:100%;text-align:left}
 .ya{width:100%;min-height:44px;border:0;background:none;color:light-dark(#0A5AA8,#7DBBFF);font-weight:650}
 .it .ph{height:100%;min-height:94px}.it .tx{padding:8px 12px 8px 0}
-.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--ok)}.tag.no{color:var(--avt)}.tag.vi{color:light-dark(#0A5AA8,#7DBBFF)}
+.tag{display:inline-block;margin-right:8px;font-size:13px;font-weight:600;color:var(--ok)}.tag.no{color:var(--avt)}.tag.vi{color:light-dark(#0A5AA8,#7DBBFF)}
 .vac{background:var(--sup);border:1px solid var(--lin);border-radius:16px;padding:24px 18px;text-align:center}
 .vac button{margin-top:12px}
 .mas2{margin-top:22px}
@@ -148,7 +148,7 @@ const pasa=(a,s=E)=>(!s.precio||a.precio&&a.precio<=s.precio)&&(!s.km||a.km&&a.k
 const busca=a=>{const q=E.q.trim();if(!q)return true;const h=norm([a.marca,a.modelo,a.version,a.anio,a.patente].join(' '));return q.split(/\s+/).every(p=>h.includes(norm(p)))};
 
 const foto=(a,w,cl='ph')=>{const u=DEMO?DEMO.fotos[a.id]:a.foto&&WEB+'/_next/image?url='+encodeURIComponent(a.foto)+'&w='+w+'&q=75';return u?`<img class="${cl}" src="${esc(u)}" alt="" loading="lazy" decoding="async"${DEMO?'':` data-o="${esc(a.foto)}"`}>`:`<span class="${cl} sin">Sin foto</span>`};
-const marcaPiso=a=>a.estado&&a.estado!=='Publicado'?`<span class="tag no">${esc(a.estado)}</span>`:enPiso(a)?'<span class="tag">En piso</span>':virtual(a)?'<span class="tag vi">Virtual</span>':'';
+const marcaPiso=a=>(enPiso(a)?'<span class="tag">En piso</span>':virtual(a)?'<span class="tag vi">Virtual</span>':'')+(a.estado&&a.estado!=='Publicado'?` <span class="tag no">${esc(a.estado)}</span>`:'');
 const item=a=>`<li><button class="it" type="button" data-id="${a.id}">${foto(a,384)}<span class="tx"><span class="nm">${esc(nombre(a))}</span><br><span class="pr num">${pesos(a.precio)}</span><br><span class="dt num">${esc(resumen(a))}</span> ${marcaPiso(a)}</span></button>${E.x.virt&&virtual(a)&&!(meta.yo&&meta.yo.rol==='virtual')?`<button class="ya" type="button" data-piso="${a.id}">Está en piso</button>`:''}</li>`;
 
 /* Recomendación: orden simple y explicable. Suma posición por año, km y (según la sección) precio; el menor puntaje gana. */

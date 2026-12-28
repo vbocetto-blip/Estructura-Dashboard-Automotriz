@@ -72,6 +72,7 @@ main{padding-block:16px 60px}
 .dt{color:var(--sec);font-size:14px;line-height:1.35}
 .lis{display:grid;gap:8px;list-style:none;margin:0;padding:0}
 .it{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:center;background:var(--sup);border:1px solid var(--lin);border-radius:14px;padding:0;overflow:hidden;width:100%;text-align:left}
+.ya{width:100%;min-height:44px;border:0;background:none;color:light-dark(#0A5AA8,#7DBBFF);font-weight:650}
 .it .ph{height:100%;min-height:94px}.it .tx{padding:8px 12px 8px 0}
 .tag{display:inline-block;font-size:13px;font-weight:600;color:var(--ok)}.tag.no{color:var(--avt)}.tag.vi{color:light-dark(#0A5AA8,#7DBBFF)}
 .vac{background:var(--sup);border:1px solid var(--lin);border-radius:16px;padding:24px 18px;text-align:center}
@@ -148,7 +149,7 @@ const busca=a=>{const q=E.q.trim();if(!q)return true;const h=norm([a.marca,a.mod
 
 const foto=(a,w,cl='ph')=>{const u=DEMO?DEMO.fotos[a.id]:a.foto&&WEB+'/_next/image?url='+encodeURIComponent(a.foto)+'&w='+w+'&q=75';return u?`<img class="${cl}" src="${esc(u)}" alt="" loading="lazy" decoding="async"${DEMO?'':` data-o="${esc(a.foto)}"`}>`:`<span class="${cl} sin">Sin foto</span>`};
 const marcaPiso=a=>a.estado&&a.estado!=='Publicado'?`<span class="tag no">${esc(a.estado)}</span>`:enPiso(a)?'<span class="tag">En piso</span>':virtual(a)?'<span class="tag vi">Virtual</span>':'';
-const item=a=>`<li><button class="it" type="button" data-id="${a.id}">${foto(a,384)}<span class="tx"><span class="nm">${esc(nombre(a))}</span><br><span class="pr num">${pesos(a.precio)}</span><br><span class="dt num">${esc(resumen(a))}</span> ${marcaPiso(a)}</span></button></li>`;
+const item=a=>`<li><button class="it" type="button" data-id="${a.id}">${foto(a,384)}<span class="tx"><span class="nm">${esc(nombre(a))}</span><br><span class="pr num">${pesos(a.precio)}</span><br><span class="dt num">${esc(resumen(a))}</span> ${marcaPiso(a)}</span></button>${E.x.virt&&virtual(a)&&!(meta.yo&&meta.yo.rol==='virtual')?`<button class="ya" type="button" data-piso="${a.id}">Está en piso</button>`:''}</li>`;
 
 /* Recomendación: orden simple y explicable. Suma posición por año, km y (según la sección) precio; el menor puntaje gana. */
 function recomendar(L){
@@ -210,7 +211,7 @@ const ruta=()=>{const m=/^#auto-(\d+)$/.exec(location.hash);if(m)ficha(+m[1]);el
 const abrir=id=>{if(location.hash==='#auto-'+id)ficha(id);else location.hash='auto-'+id};
 const cerrar=()=>{if(/^#auto/.test(location.hash))location.hash='stock';else $('det').close()};
 
-function usar(r){A=r.autos.map(a=>{a={...a};a.modelo=a.modelo||'';if(a.comb==='Eléctrico'&&/phev|hev|hybrid/i.test(a.modelo))a.comb='Híbrido enchufable';a.tipo=tipoDe(a);return a});if(r.marcas)M=r.marcas;meta=r;estado();todo();ruta()}
+function usar(r){A=r.autos.map(a=>{a={...a};a.modelo=a.modelo||'';if(a.comb==='Eléctrico'&&/phev|hev|hybrid/i.test(a.modelo))a.comb='Híbrido enchufable';a.tipo=tipoDe(a);return a});if(r.marcas)M=DEMO?{...r.marcas,...(lee('piso-marcas')||{})}:r.marcas;meta=r;estado();todo();ruta()}
 let poll=null;
 async function cargar(ya){if(DEMO)return usar(DEMO);const b=$('ref');b.disabled=true;b.textContent='Actualizando…';
  try{const r=await fetch('/api/piso'+(ya?'?ya=1':''),{credentials:'same-origin'});if(r.status===401){guarda('piso-datos');return entrar()}if(!r.ok)throw 0;const j=await r.json();

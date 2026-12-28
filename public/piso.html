@@ -65,6 +65,7 @@ main{padding-block:16px 60px}
 .rec{display:grid;grid-template-columns:128px minmax(0,1fr);background:var(--sup);border:1px solid var(--lin);border-radius:16px;overflow:hidden;text-align:left;padding:0;width:100%}
 .rec .ph{height:100%;min-height:118px}
 .rec .tx{padding:10px 12px}
+.rec .mo{display:block;font-size:14px;font-weight:600;line-height:1.3;margin-block:3px}
 .rec .por{color:var(--rojot);font-size:14px;font-weight:700}
 .ph{background:light-dark(#E6E6EA,#26262B);width:100%;object-fit:cover;display:block}
 .sin{display:grid;place-items:center;color:var(--sec);font-size:13px;text-align:center;padding:6px}
@@ -152,18 +153,21 @@ const foto=(a,w,cl='ph')=>{const u=DEMO?DEMO.fotos[a.id]:a.foto&&WEB+'/_next/ima
 const marcaPiso=a=>(enPiso(a)?'<span class="tag">En piso</span>':virtual(a)?'<span class="tag vi">Virtual</span>':'')+(a.estado&&a.estado!=='Publicado'?` <span class="tag no">${esc(a.estado)}</span>`:'');
 const item=a=>`<li><button class="it" type="button" data-id="${a.id}">${foto(a,384)}<span class="tx"><span class="nm">${esc(nombre(a))}</span><br><span class="pr num">${pesos(a.precio)}</span><br><span class="dt num">${esc(resumen(a))}</span> ${marcaPiso(a)}</span></button>${E.x.virt&&virtual(a)&&!(meta.yo&&meta.yo.rol==='virtual')?`<button class="ya" type="button" data-piso="${a.id}">Está en piso</button>`:''}</li>`;
 
-/* Recomendación: orden simple y explicable. Suma posición por año, km y (según la sección) precio; el menor puntaje gana. */
+/* Recomendación: tres opciones en escalera de precio (económica, intermedia, superior), la mejor de cada tramo.
+   Puntaje: en piso 30 · uso por año 20 · papeles al día 15 · año 15 · pocos dueños 10 · cerca del presupuesto o precio típico 10.
+   Un auto con datos por revisar o papeles vencidos solo entra si no hay suficientes limpios. */
+const edad=a=>Math.max(1,new Date().getFullYear()-a.anio+(new Date().getMonth()+1)/12),kmAnio=a=>a.km/edad(a);
+function puntaje(a,ref){const h=hoy(),alDia=k=>a[k]&&a[k]>=h;
+ return (enPiso(a)?30:0)+20*Math.min(1,Math.max(0,(3e4-kmAnio(a))/2e4))+(alDia('rt')?7:0)+(alDia('pc')?4:0)+(alDia('soap')?4:0)+15*Math.min(1,Math.max(0,(12-edad(a))/10))+(a.duenos===1?10:a.duenos===2?6:0)+10*Math.max(0,1-Math.abs(a.precio-ref)/ref)}
+function motivos(a){const h=hoy(),L=[];if(a.duenos===1)L.push('Único dueño');const k=kmAnio(a);if(k<=15e3)L.push('Poco uso: '+mil(Math.round(k/500)*500)+' km al año');
+ if(a.rt>=h&&a.pc>=h&&a.soap>=h)L.push('Papeles al día');else if(a.rt>=h)L.push('Revisión técnica al día');if(new Date().getFullYear()-a.anio<=2)L.push('Casi nuevo: '+a.anio);if(a.duenos===2&&L.length<2)L.push('2 dueños');return L.slice(0,2).join(' · ')}
 function recomendar(L){
- let P=L.filter(a=>a.estado==='Publicado'&&a.precio&&a.km&&a.anio&&!(a.kmMant>a.km*1.1));
- if(E.sec==='precio'&&E.precio){const c=P.filter(a=>a.precio>=E.precio*.75);if(c.length>=3)P=c}
- if(P.length<2)return[];
- const pos=(f)=>{const o=[...P].sort((a,b)=>f(a)-f(b));return a=>o.findIndex(z=>f(z)===f(a))/o.length};
- const an=pos(a=>-a.anio),km=pos(a=>a.km),pr=pos(a=>a.precio),peso=E.sec==='precio'?.3:1;
- const R=[],pon=(t,o)=>{const a=o.find(z=>!R.some(r=>r.a===z));if(a)R.push({a,t})};
- pon('Mejor equilibrio',[...P].sort((a,b)=>(an(a)+km(a)+peso*pr(a))-(an(b)+km(b)+peso*pr(b))));
- const nuevo=[...P].sort((a,b)=>b.anio-a.anio||a.km-b.km),menos=[...P].sort((a,b)=>a.km-b.km),bar=[...P].sort((a,b)=>a.precio-b.precio);
- const S={precio:[['El más nuevo',nuevo],['El de menos km',menos]],km:[['El más económico',bar],['El más nuevo',nuevo]],tipo:[['El más económico',bar],['El de menos km',menos]]}[E.sec];
- for(const[t,o]of S){/* si el campeón ya salió, el título pasa a ser honesto */const ya=R.some(r=>r.a===o[0]);pon(ya?{'El más nuevo':'Otro de los más nuevos','El de menos km':'Otro con pocos km','El más económico':'Otra opción económica'}[t]:t,o)}
+ const B=L.filter(a=>a.estado==='Publicado'&&a.precio&&a.km&&a.anio);let P=B.filter(a=>!avisos(a).length);if(P.length<3)P=B;
+ if(E.precio){const c=P.filter(a=>a.precio>=E.precio*.65);if(c.length>=3)P=c}
+ const F=P.filter(enPiso);if(F.length>=6)P=F;
+ P=[...P].sort((a,b)=>a.precio-b.precio);const n=P.length;if(!n)return[];
+ const ref=E.precio||P[n>>1].precio,R=[],T=n>=3?[['Opción económica',P.slice(0,Math.ceil(n/3))],['Opción intermedia',P.slice(Math.ceil(n/3),Math.ceil(2*n/3))],['Opción superior',P.slice(Math.ceil(2*n/3))]]:P.map(a=>['Buena opción',[a]]);
+ for(const[t,o]of T){const c=o.filter(a=>!R.some(r=>norm(r.a.modelo)===norm(a.modelo)));const a=(c.length?c:o).sort((x,y)=>puntaje(y,ref)-puntaje(x,ref))[0];if(a)R.push({a,t,m:motivos(a)})}
  return R}
 
 const PRES={precio:[8e6,10e6,12e6,15e6,20e6,30e6],km:[30e3,50e3,80e3,100e3,120e3]};
@@ -180,8 +184,8 @@ function lista(){
  const q=!!E.q.trim();$('ctl').hidden=q;$('qx').hidden=!E.q;
  let L=A.filter(a=>q?busca(a):pasa(a));const s=E.sec;
  L.sort((a,b)=>q||!activo()?(!q&&(b.estado==='Publicado')-(a.estado==='Publicado'))||(b.ingreso||'').localeCompare(a.ingreso||''):s==='precio'?(E.precio?(b.precio||0)-(a.precio||0):(a.precio||9e9)-(b.precio||9e9)):s==='km'?(a.km||9e9)-(b.km||9e9):(a.precio||9e9)-(b.precio||9e9));
- let h='';const R=!q&&activo()?recomendar(L):[];
- if(R.length)h+=`<div class="tit"><h2>Ofrécele primero</h2><button type="button" data-limpiar>Limpiar</button></div><div class="recs">${R.map(({a,t})=>`<button class="rec" type="button" data-id="${a.id}">${foto(a,640)}<span class="tx"><span class="por">${t}</span><br><span class="nm">${esc(nombre(a))}</span><br><span class="pr num">${pesos(a.precio)}</span><br><span class="dt num">${esc(resumen(a))}</span> ${marcaPiso(a)}</span></button>`).join('')}</div>`;
+ let h='';const R=q?[]:recomendar(L);
+ if(R.length)h+=`<div class="tit"><h2>Ofrécele primero</h2>${activo()?'<button type="button" data-limpiar>Limpiar</button>':''}</div><div class="recs">${R.map(({a,t,m})=>`<button class="rec" type="button" data-id="${a.id}">${foto(a,640)}<span class="tx"><span class="por">${t}</span><br><span class="nm">${esc(nombre(a))}</span><br><span class="pr num">${pesos(a.precio)}</span><br><span class="dt num">${esc(resumen(a))}</span>${m?`<span class="mo">${esc(m)}</span>`:' '}${marcaPiso(a)}</span></button>`).join('')}</div>`;
  if(L.length){const v=L.slice(0,max);h+=`<div class="tit"><h2>${q?L.length+(L.length===1?' resultado':' resultados'):activo()?'Todos los que calzan: '+L.length:'Últimos en llegar'}</h2>${!R.length&&!q&&activo()?'<button type="button" data-limpiar>Limpiar</button>':''}</div><ul class="lis">${v.map(item).join('')}</ul>`;if(L.length>max)h+=`<button class="bt mas2" style="width:100%" type="button" data-mas>Ver ${L.length-max} más</button>`}
  else h+=`<div class="vac"><p class="nm">${q?'No hay autos con “'+esc(E.q.trim())+'” en el stock.':'Ningún auto calza con todo eso.'}</p><p class="dt">${q?'Prueba solo con la marca, o con la patente sin guion.':'Quita un filtro o parte de nuevo.'}</p><button class="bt" style="width:100%" type="button" data-limpiar>Empezar de nuevo</button></div>`;
  if(!q&&(E.precio||E.km)){const c=A.filter(a=>!L.includes(a)&&a.estado==='Publicado'&&pasa(a,{...E,precio:E.precio&&E.precio*1.12,km:E.km&&E.km*1.15})).sort((a,b)=>(a.precio||0)-(b.precio||0)).slice(0,4);

@@ -73,7 +73,7 @@ main{padding-block:16px 60px}
 .lis{display:grid;gap:8px;list-style:none;margin:0;padding:0}
 .it{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:center;background:var(--sup);border:1px solid var(--lin);border-radius:14px;padding:0;overflow:hidden;width:100%;text-align:left}
 .it .ph{height:100%;min-height:94px}.it .tx{padding:8px 12px 8px 0}
-.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--ok)}.tag.no{color:var(--avt)}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--ok)}.tag.no{color:var(--avt)}.tag.vi{color:light-dark(#0A5AA8,#7DBBFF)}
 .vac{background:var(--sup);border:1px solid var(--lin);border-radius:16px;padding:24px 18px;text-align:center}
 .vac button{margin-top:12px}
 .mas2{margin-top:22px}
@@ -139,15 +139,15 @@ return L}
 const tracTxt=t=>({FWD:'Delantera','4x2':'4x2','4x4':'4x4',AWD:'AWD'}[t]||t||'');
 
 const E={sec:'precio',precio:null,km:null,tipo:null,x:{},q:''};let A=[],M=lee('piso-marcas')||{},meta={},max=60;
-const enPiso=a=>M[a.id]??(a.sucursal===true);
+const enPiso=a=>M[a.id]??(a.sucursal===true),virtual=a=>M[a.id]===false||M[a.id]==null&&a.sucursal===false;
 const nombre=a=>[a.marca,a.marca&&norm(a.modelo).startsWith(norm(a.marca))?a.modelo.slice(a.marca.length).trim()||a.modelo:a.modelo,a.anio].filter(Boolean).join(' ').replace(/\b[A-ZÑ]{4,}\b/g,w=>/^(PHEV|DFSK)$/.test(w)?w:w[0]+w.slice(1).toLowerCase());
 const resumen=a=>[a.km?mil(a.km)+' km':'Sin km',a.trans,a.comb].filter(Boolean).join(' · ');
-const EX=[['piso','En piso',enPiso],['auto','Automático',a=>a.trans==='Automática'],['man','Manual',a=>a.trans==='Manual'],['die','Diésel',a=>a.comb==='Diésel'],['4x4','4x4',a=>/4x4|awd/i.test(a.tracc||'')]];
+const EX=[['piso','En piso',enPiso],['virt','Virtual',virtual],['auto','Automático',a=>a.trans==='Automática'],['man','Manual',a=>a.trans==='Manual'],['die','Diésel',a=>a.comb==='Diésel'],['4x4','4x4',a=>/4x4|awd/i.test(a.tracc||'')]];
 const pasa=(a,s=E)=>(!s.precio||a.precio&&a.precio<=s.precio)&&(!s.km||a.km&&a.km<=s.km)&&(!s.tipo||a.tipo===s.tipo)&&EX.every(([k,,f])=>!s.x[k]||f(a));
 const busca=a=>{const q=E.q.trim();if(!q)return true;const h=norm([a.marca,a.modelo,a.version,a.anio,a.patente].join(' '));return q.split(/\s+/).every(p=>h.includes(norm(p)))};
 
 const foto=(a,w,cl='ph')=>{const u=DEMO?DEMO.fotos[a.id]:a.foto&&WEB+'/_next/image?url='+encodeURIComponent(a.foto)+'&w='+w+'&q=75';return u?`<img class="${cl}" src="${esc(u)}" alt="" loading="lazy" decoding="async"${DEMO?'':` data-o="${esc(a.foto)}"`}>`:`<span class="${cl} sin">Sin foto</span>`};
-const marcaPiso=a=>a.estado&&a.estado!=='Publicado'?`<span class="tag no">${esc(a.estado)}</span>`:enPiso(a)?'<span class="tag">En piso</span>':'';
+const marcaPiso=a=>a.estado&&a.estado!=='Publicado'?`<span class="tag no">${esc(a.estado)}</span>`:enPiso(a)?'<span class="tag">En piso</span>':virtual(a)?'<span class="tag vi">Virtual</span>':'';
 const item=a=>`<li><button class="it" type="button" data-id="${a.id}">${foto(a,384)}<span class="tx"><span class="nm">${esc(nombre(a))}</span><br><span class="pr num">${pesos(a.precio)}</span><br><span class="dt num">${esc(resumen(a))}</span> ${marcaPiso(a)}</span></button></li>`;
 
 /* Recomendación: orden simple y explicable. Suma posición por año, km y (según la sección) precio; el menor puntaje gana. */
@@ -195,7 +195,7 @@ function mensaje(a){return [nombre(a)+(a.version&&!norm(a.modelo).includes(norm(
 const parecidos=a=>A.filter(b=>b.id!==a.id&&b.estado==='Publicado'&&b.tipo===a.tipo&&b.precio&&a.precio&&Math.abs(b.precio-a.precio)<=a.precio*.2).sort((x,y)=>Math.abs(x.precio-a.precio)/a.precio+Math.abs((x.anio||0)-a.anio)*.04-(Math.abs(y.precio-a.precio)/a.precio+Math.abs((y.anio||0)-a.anio)*.04)).slice(0,3);
 function ficha(id){const a=A.find(x=>x.id===id),d=$('det');if(!a){if(d.open)d.close();return}
  const V=avisos(a),h=hoy(),dias=a.ingreso?Math.max(0,Math.round((Date.parse(h)-Date.parse(a.ingreso))/864e5)):null;
- const f=[['Año',a.anio],['Kilometraje',a.km?mil(a.km)+' km':''],['Transmisión',a.trans],['Combustible',a.comb],['Tracción',tracTxt(a.tracc)],['Dueños',a.duenos&&a.duenos<=10?a.duenos:''],['Color',a.color&&a.color[0].toUpperCase()+a.color.slice(1).toLowerCase()],['Llaves',a.llaves],['Patente',a.patente],['Versión',a.version]].filter(x=>x[1]);
+ const f=[['Año',a.anio],['Kilometraje',a.km?mil(a.km)+' km':''],['Transmisión',a.trans],['Combustible',a.comb],['Tracción',tracTxt(a.tracc)],['Dueños',a.duenos&&a.duenos<=10?a.duenos:''],['Color',a.color&&a.color[0].toUpperCase()+a.color.slice(1).toLowerCase()],['Llaves',a.llaves],['Ubicación',enPiso(a)?'En piso':virtual(a)?'Virtual':''],['Patente',a.patente],['Versión',a.version]].filter(x=>x[1]);
  const p=(k,n)=>`<div><dt>${n}</dt><dd class="${!a[k]?'nd':a[k]<h?'ven':''}">${!a[k]?'Sin dato en GoAuto':(a[k]<h?'Venció ':'Hasta ')+fch(a[k])}</dd></div>`;
  const g=!DEMO&&a.fotos&&a.fotos.length?[a.foto,...a.fotos.filter(x=>x!==a.foto)].filter(Boolean):null,sim=parecidos(a);
  d.innerHTML=`<button class="cer" type="button" data-cerrar aria-label="Cerrar ficha">×</button><div class="gal" tabindex="0" aria-label="Fotos">${g?g.map(u=>foto({id,foto:u},1080,'')).join(''):foto(a,1080,'')}</div><div class="fic">
@@ -203,7 +203,7 @@ function ficha(id){const a=A.find(x=>x.id===id),d=$('det');if(!a){if(d.open)d.cl
  ${V.length?`<div class="avi"><b>Revisa antes de decirlo</b><ul>${V.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
  <dl class="cua">${f.map(([k,v])=>`<div><dt>${k}</dt><dd class="num">${esc(v)}</dd></div>`).join('')}</dl>
  <h3>Papeles</h3><dl class="pap">${p('rt','Revisión técnica')}${p('pc','Permiso de circulación')}${p('soap','SOAP')}${a.kmMant?`<div><dt>Última mantención</dt><dd class="num">${mil(a.kmMant)} km</dd></div>`:''}${dias!=null?`<div><dt>En stock</dt><dd>${dias===0?'Llegó hoy':dias+(dias===1?' día':' días')}</dd></div>`:''}</dl>
- <div class="acc"><button class="bt p" type="button" data-copiar="${id}">Copiar para WhatsApp</button><button class="bt" type="button" data-piso="${id}">${enPiso(a)?'Ya no está en piso':'Marcar en piso'}</button></div>
+ <div class="acc"><button class="bt p" type="button" data-copiar="${id}">Copiar para WhatsApp</button>${meta.yo&&meta.yo.rol==='virtual'?`<button class="bt" type="button" data-cerrar>Volver a la lista</button>`:`<button class="bt" type="button" data-piso="${id}">${enPiso(a)?'Pasar a virtual':'Marcar en piso'}</button>`}</div>
  ${sim.length?`<h3>Si no le convence</h3><ul class="lis" style="grid-template-columns:minmax(0,1fr)">${sim.map(item).join('')}</ul>`:''}</div>`;
  if(!d.open)d.showModal();d.scrollTop=0}
 const ruta=()=>{const m=/^#auto-(\d+)$/.exec(location.hash);if(m)ficha(+m[1]);else if($('det').open)$('det').close()};
@@ -227,14 +227,14 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  else if(s.sec){E.sec=s.sec;E.q='';$('q').value='';max=60;todo()}
  else if(s.pre){const v=+s.pre;E[E.sec]=E[E.sec]===v?null:v;max=60;todo()}
  else if(s.tipo){E.tipo=E.tipo===s.tipo?null:s.tipo;max=60;todo()}
- else if(s.ex){E.x[s.ex]=!E.x[s.ex];if(s.ex==='auto')E.x.man=false;if(s.ex==='man')E.x.auto=false;max=60;todo()}
+ else if(s.ex){E.x[s.ex]=!E.x[s.ex];if(s.ex==='piso')E.x.virt=false;if(s.ex==='virt')E.x.piso=false;if(s.ex==='auto')E.x.man=false;if(s.ex==='man')E.x.auto=false;max=60;todo()}
  else if('limpiar'in s)limpiar();
  else if('mas'in s){max+=60;lista()}
  else if('cerrar'in s)cerrar();
  else if(s.copiar){const a=A.find(x=>x.id===+s.copiar);try{await navigator.clipboard.writeText(mensaje(a));b.textContent='Copiado'}catch{b.textContent='No se pudo copiar'}setTimeout(()=>b.textContent='Copiar para WhatsApp',1800)}
  else if(s.piso){const id=+s.piso,a=A.find(x=>x.id===id),v=!enPiso(a);b.disabled=true;
   if(DEMO){M={...M,[id]:v};guarda('piso-marcas',M)}else try{const r=await fetch('/api/piso/marca',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id,enPiso:v})});if(!r.ok)throw 0;M[id]=v}catch{b.disabled=false;b.textContent='No se guardó, reintenta';return}
-  b.disabled=false;b.textContent=v?'Ya no está en piso':'Marcar en piso';lista()}
+  b.disabled=false;b.textContent=v?'Pasar a virtual':'Marcar en piso';lista()}
  else if(b.id==='qx'){E.q='';$('q').value='';lista();$('q').focus()}
  else if(b.id==='ref'){if(DEMO){$('est').textContent='Vista previa: la versión del panel se actualiza sola';setTimeout(estado,2500)}else cargar(true)}});
 $('q').addEventListener('input',e=>{E.q=e.target.value;max=60;lista()});

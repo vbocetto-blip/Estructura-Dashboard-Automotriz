@@ -140,7 +140,7 @@ const tracTxt=t=>({FWD:'Delantera','4x2':'4x2','4x4':'4x4',AWD:'AWD'}[t]||t||'')
 
 const E={sec:'precio',precio:null,km:null,tipo:null,x:{},q:''};let A=[],M=lee('piso-marcas')||{},meta={},max=60;
 const enPiso=a=>M[a.id]??(a.sucursal===true);
-const nombre=a=>[a.marca,a.marca&&norm(a.modelo).startsWith(norm(a.marca))?a.modelo.slice(a.marca.length).trim()||a.modelo:a.modelo,a.anio].filter(Boolean).join(' ').replace(/\b[A-ZÑ]{4,}\b/g,w=>w==='PHEV'?w:w[0]+w.slice(1).toLowerCase());
+const nombre=a=>[a.marca,a.marca&&norm(a.modelo).startsWith(norm(a.marca))?a.modelo.slice(a.marca.length).trim()||a.modelo:a.modelo,a.anio].filter(Boolean).join(' ').replace(/\b[A-ZÑ]{4,}\b/g,w=>/^(PHEV|DFSK)$/.test(w)?w:w[0]+w.slice(1).toLowerCase());
 const resumen=a=>[a.km?mil(a.km)+' km':'Sin km',a.trans,a.comb].filter(Boolean).join(' · ');
 const EX=[['piso','En piso',enPiso],['auto','Automático',a=>a.trans==='Automática'],['man','Manual',a=>a.trans==='Manual'],['die','Diésel',a=>a.comb==='Diésel'],['4x4','4x4',a=>/4x4|awd/i.test(a.tracc||'')]];
 const pasa=(a,s=E)=>(!s.precio||a.precio&&a.precio<=s.precio)&&(!s.km||a.km&&a.km<=s.km)&&(!s.tipo||a.tipo===s.tipo)&&EX.every(([k,,f])=>!s.x[k]||f(a));

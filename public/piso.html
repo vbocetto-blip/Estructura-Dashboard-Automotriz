@@ -126,6 +126,7 @@ const tipoDe=a=>{const m=norm(a.modelo);if(a.marca==='Toyota'&&/yaris/.test(m)&&
 
 /* Avisos: datos de GoAuto que se contradicen o faltan, para no decirle al cliente algo equivocado. */
 function avisos(a){const L=[],t=(a.modelo+' '+(a.version||'')),h=hoy();
+if(a.estado==='Vendido')return['Este auto ya se vendió.'];
 if(a.estado&&a.estado!=='Publicado')L.push(a.estado==='Reservado'?'Está reservado: confirma antes de ofrecerlo.':'GoAuto lo tiene en “'+a.estado+'”: confirma si se puede mostrar.');
 if(!a.precio)L.push('No tiene precio en GoAuto.');
 if(a.km==null||a.km===0)L.push('Falta el kilometraje: míralo en el tablero.');
@@ -144,7 +145,7 @@ const enPiso=a=>M[a.id]??(a.sucursal===true),virtual=a=>M[a.id]===false||M[a.id]
 const nombre=a=>[a.marca,a.marca&&norm(a.modelo).startsWith(norm(a.marca))?a.modelo.slice(a.marca.length).trim()||a.modelo:a.modelo,a.anio].filter(Boolean).join(' ').replace(/\b[A-ZÑ]{4,}\b/g,w=>/^(PHEV|DFSK)$/.test(w)?w:w[0]+w.slice(1).toLowerCase());
 const resumen=a=>[a.km?mil(a.km)+' km':'Sin km',a.trans,a.comb].filter(Boolean).join(' · ');
 const EX=[['piso','En piso',enPiso],['virt','Virtual',virtual],['auto','Automático',a=>a.trans==='Automática'],['man','Manual',a=>a.trans==='Manual'],['die','Diésel',a=>a.comb==='Diésel'],['4x4','4x4',a=>/4x4|awd/i.test(a.tracc||'')]];
-const pasa=(a,s=E)=>(!s.precio||a.precio&&a.precio<=s.precio)&&(!s.km||a.km&&a.km<=s.km)&&(!s.tipo||a.tipo===s.tipo)&&EX.every(([k,,f])=>!s.x[k]||f(a));
+const pasa=(a,s=E)=>a.estado!=='Vendido'&&(!s.precio||a.precio&&a.precio<=s.precio)&&(!s.km||a.km&&a.km<=s.km)&&(!s.tipo||a.tipo===s.tipo)&&EX.every(([k,,f])=>!s.x[k]||f(a));
 const busca=a=>{const q=E.q.trim();if(!q)return true;const h=norm([a.marca,a.modelo,a.version,a.anio,a.patente].join(' '));return q.split(/\s+/).every(p=>h.includes(norm(p)))};
 
 const foto=(a,w,cl='ph')=>{const u=DEMO?DEMO.fotos[a.id]:a.foto&&WEB+'/_next/image?url='+encodeURIComponent(a.foto)+'&w='+w+'&q=75';return u?`<img class="${cl}" src="${esc(u)}" alt="" loading="lazy" decoding="async"${DEMO?'':` data-o="${esc(a.foto)}"`}>`:`<span class="${cl} sin">Sin foto</span>`};
@@ -204,20 +205,21 @@ function ficha(id){const a=A.find(x=>x.id===id),d=$('det');if(!a){if(d.open)d.cl
  ${V.length?`<div class="avi"><b>Revisa antes de decirlo</b><ul>${V.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
  <dl class="cua">${f.map(([k,v])=>`<div><dt>${k}</dt><dd class="num">${esc(v)}</dd></div>`).join('')}</dl>
  <h3>Papeles</h3><dl class="pap">${p('rt','Revisión técnica')}${p('pc','Permiso de circulación')}${p('soap','SOAP')}${a.kmMant?`<div><dt>Última mantención</dt><dd class="num">${mil(a.kmMant)} km</dd></div>`:''}${dias!=null?`<div><dt>En stock</dt><dd>${dias===0?'Llegó hoy':dias+(dias===1?' día':' días')}</dd></div>`:''}</dl>
- <div class="acc"><button class="bt p" type="button" data-copiar="${id}">Copiar para WhatsApp</button>${meta.yo&&meta.yo.rol==='virtual'?`<button class="bt" type="button" data-cerrar>Volver a la lista</button>`:`<button class="bt" type="button" data-piso="${id}">${enPiso(a)?'Pasar a virtual':'Marcar en piso'}</button>`}</div>
+ <div class="acc"><button class="bt p" type="button" data-copiar="${id}">Copiar para WhatsApp</button>${meta.yo&&meta.yo.rol==='virtual'?`<button class="bt" type="button" data-cerrar>Volver a la lista</button>`:`<button class="bt" type="button" data-piso="${id}">${enPiso(a)?'Pasar a virtual':'Marcar en piso'}</button><button class="bt" style="grid-column:1/-1" type="button" data-ven="${id}">${a.estado==='Vendido'?'Volver a la venta':'Marcar vendido'}</button>`}</div>
  ${sim.length?`<h3>Si no le convence</h3><ul class="lis" style="grid-template-columns:minmax(0,1fr)">${sim.map(item).join('')}</ul>`:''}</div>`;
  if(!d.open)d.showModal();d.scrollTop=0}
 const ruta=()=>{const m=/^#auto-(\d+)$/.exec(location.hash);if(m)ficha(+m[1]);else if($('det').open)$('det').close()};
 const abrir=id=>{if(location.hash==='#auto-'+id)ficha(id);else location.hash='auto-'+id};
 const cerrar=()=>{if(/^#auto/.test(location.hash))location.hash='stock';else $('det').close()};
 
-function usar(r){A=r.autos.map(a=>{a={...a};a.modelo=a.modelo||'';if(a.comb==='Eléctrico'&&/phev|hev|hybrid/i.test(a.modelo))a.comb='Híbrido enchufable';a.tipo=tipoDe(a);return a});if(r.marcas)M=DEMO?{...r.marcas,...(lee('piso-marcas')||{})}:r.marcas;meta=r;estado();todo();ruta()}
+let V=new Set();const vender=a=>{a.estado=V.has(a.id)?'Vendido':a.previo};
+function usar(r){A=r.autos.map(a=>{a={...a};a.modelo=a.modelo||'';if(a.comb==='Eléctrico'&&/phev|hev|hybrid/i.test(a.modelo))a.comb='Híbrido enchufable';a.tipo=tipoDe(a);a.previo=a.estado;return a});V=new Set(DEMO?(lee('piso-vendidos')||r.vendidos||[]):r.vendidos||[]);A.forEach(vender);if(r.marcas)M=DEMO?{...r.marcas,...(lee('piso-marcas')||{})}:r.marcas;meta=r;estado();todo();ruta()}
 let poll=null,K='';
 if(!DEMO){const k=new URLSearchParams(location.search).get('k');K=/^[a-z0-9]{24,64}$/.test(k||'')?k:lee('piso-k')||'';if(K){guarda('piso-k',K);const m=document.querySelector('link[rel=manifest]');if(m)m.href='/api/piso/manifest?k='+K}}
 const cab=x=>K?{...x,'x-piso':K}:x;
 async function cargar(ya){if(DEMO)return usar(DEMO);const b=$('ref');b.disabled=true;b.textContent='Actualizando…';
  try{const r=await fetch('/api/piso'+(ya?'?ya=1':''),{credentials:'same-origin',headers:cab({})});if(r.status===401){guarda('piso-datos');const v=!!K;K='';guarda('piso-k');return entrar(v)}if(!r.ok)throw 0;const j=await r.json();
-  const lim=!A.length||ya||!$('det').open;if(lim)usar(j);else meta=j;guarda('piso-datos',{autos:j.autos,marcas:j.marcas,web:j.web});clearTimeout(poll);poll=setTimeout(()=>document.hidden||cargar(),j.pendientes?4e3:18e4)}
+  const lim=!A.length||ya||!$('det').open;if(lim)usar(j);else meta=j;guarda('piso-datos',{autos:j.autos,marcas:j.marcas,vendidos:j.vendidos,web:j.web});clearTimeout(poll);poll=setTimeout(()=>document.hidden||cargar(),j.pendientes?4e3:18e4)}
  catch{const g=lee('piso-datos');if(!A.length&&g)usar({...g,offline:true});else if(A.length){meta.offline=true;estado()}else{$('est').textContent='No se pudo cargar';$('lista').innerHTML='<div class="vac"><p class="nm">No se pudo cargar el stock.</p><p class="dt">Revisa la señal y toca Actualizar.</p></div>'}clearTimeout(poll);poll=setTimeout(cargar,3e4)}
  finally{b.disabled=false;b.textContent='Actualizar'}}
 function entrar(v){A=[];$('ctl').hidden=true;$('tabs').innerHTML='';$('est').textContent=v?'Este link ya no funciona: pide el nuevo':'Abre el link del equipo o entra con tu usuario';
@@ -238,6 +240,11 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  else if(s.piso){const id=+s.piso,a=A.find(x=>x.id===id),v=!enPiso(a);b.disabled=true;
   if(DEMO){M={...M,[id]:v};guarda('piso-marcas',M)}else try{const r=await fetch('/api/piso/marca',{method:'POST',headers:cab({'content-type':'application/json'}),body:JSON.stringify({id,enPiso:v})});if(!r.ok)throw 0;M[id]=v}catch{b.disabled=false;b.textContent='No se guardó, reintenta';return}
   b.disabled=false;b.textContent=v?'Pasar a virtual':'Marcar en piso';lista()}
+ else if(s.ven){const id=+s.ven,a=A.find(x=>x.id===id),v=a.estado!=='Vendido';
+  if(v&&!s.ok){s.ok=1;b.textContent='Toca de nuevo para confirmar la venta';b.classList.add('p');setTimeout(()=>{if(b.isConnected&&s.ok){delete s.ok;b.textContent='Marcar vendido';b.classList.remove('p')}},4000);return}
+  delete s.ok;b.disabled=true;
+  if(!DEMO)try{const r=await fetch('/api/piso/vendido',{method:'POST',headers:cab({'content-type':'application/json'}),body:JSON.stringify({id,vendido:v})});if(!r.ok)throw 0}catch{b.disabled=false;b.textContent='No se guardó, reintenta';return}
+  v?V.add(id):V.delete(id);if(DEMO)guarda('piso-vendidos',[...V]);vender(a);estado();tabs();panel();lista();if(v)cerrar();else ficha(id)}
  else if(b.id==='qx'){E.q='';$('q').value='';lista();$('q').focus()}
  else if(b.id==='ref'){if(DEMO){$('est').textContent='Vista previa: la versión del panel se actualiza sola';setTimeout(estado,2500)}else cargar(true)}});
 $('q').addEventListener('input',e=>{E.q=e.target.value;max=60;lista()});

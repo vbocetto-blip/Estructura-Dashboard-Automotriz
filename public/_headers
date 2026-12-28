@@ -15,6 +15,9 @@
 /index.html
   X-Frame-Options: SAMEORIGIN
   Content-Security-Policy: frame-ancestors 'self'
+/piso
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: frame-ancestors 'self'
 /patio.html
   X-Frame-Options: SAMEORIGIN
   Content-Security-Policy: frame-ancestors 'self'
@@ -23,6 +26,9 @@
 /sw.js
   Cache-Control: no-cache
   Service-Worker-Allowed: /
+/piso.webmanifest
+  Content-Type: application/manifest+json
+  Cache-Control: no-cache
 /manifest.webmanifest
   Content-Type: application/manifest+json
   Cache-Control: no-cache

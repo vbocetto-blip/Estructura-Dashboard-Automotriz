@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stock en piso Ansar</title>
+<meta name="claude:search" content="App de vendedor para atender en piso: muestra el stock de autos usados con precio, kilometraje, ficha y papeles. Tres secciones recomiendan autos por precio, por kilometraje o por tipo, con buscador por marca, modelo o patente. Encabezado negro, lista con fotos y acento rojo.">
+<!--PWA--><link rel="manifest" href="/piso.webmanifest"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><!--/PWA-->
+<meta name="theme-color" content="#000000">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F5F5F7,#0E0E10);--sup:light-dark(#fff,#1A1A1D);--ink:light-dark(#1D1D1F,#F5F5F7);--sec:light-dark(#5F5F65,#A6A6AD);--lin:light-dark(#DEDEE3,#303036);--rojo:#CD0A2F;--rojot:light-dark(#B80929,#FF6B84);--av:light-dark(#FFF3D6,#3A2D0C);--avt:light-dark(#6B4700,#FFD98A);--ok:light-dark(#17692F,#6FDB8C)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Inter,system-ui,-apple-system,Roboto,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--rojot);outline-offset:2px}
+h1,h2,h3,p{margin:0}.w{max-width:1160px;margin:0 auto;padding-inline:16px}
+.num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.cab{background:#000;color:#fff;padding-block:14px 0}
+.fila{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.cab h1{font-size:21px;letter-spacing:-.02em;line-height:1.1}
+.cab .est{font-size:13px;color:#B9B9C0;margin-top:3px}
+.ref{flex:none;background:#1F1F23;border:0;color:#fff;border-radius:12px;min-height:44px;padding:0 14px;font-size:14px;font-weight:600;white-space:nowrap}
+.bus{position:relative;margin-top:12px}
+.bus input{width:100%;height:50px;border-radius:14px;border:0;background:#fff;color:#1D1D1F;padding:0 48px 0 16px;font-size:17px}
+.bus input::placeholder{color:#6A6A70}
+.bus button{position:absolute;right:3px;top:3px;width:44px;height:44px;border:0;background:none;color:#1D1D1F;font-size:22px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:8px}
+.tabs button{background:none;border:0;border-bottom:4px solid transparent;color:#B9B9C0;padding:10px 4px 9px;min-height:58px;font-weight:600;font-size:16px;line-height:1.15}
+.tabs small{display:block;font-size:13px;font-weight:500;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tabs [aria-selected=true]{color:#fff;border-color:var(--rojo)}
+</style>
+<header class="cab"><div class="w">
+  <div class="fila"><div><h1>Stock en piso</h1><p class="est" id="est">Cargando el stock…</p></div><button class="ref" id="ref" type="button">Actualizar</button></div>
+  <div class="bus"><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Marca, modelo o patente" aria-label="Buscar por marca, modelo o patente"><button id="qx" type="button" aria-label="Borrar búsqueda" hidden>×</button></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+</div></header>
+<style>
+.ctl{background:var(--sup);border-bottom:1px solid var(--lin);padding-block:14px 12px}
+.ctl .val{font-size:26px;font-weight:700;letter-spacing:-.02em}
+.ctl input[type=range]{width:100%;height:40px;accent-color:var(--rojo);margin:0}
+.pres{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-block:2px}
+.pres::-webkit-scrollbar{display:none}
+.ch{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--lin);background:var(--sup);font-size:15px;font-weight:600}
+.ch[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tip button{min-height:62px;border-radius:14px;border:1px solid var(--lin);background:var(--bg);font-weight:600;font-size:15px;line-height:1.2}
+.tip small{display:block;color:var(--sec);font-weight:500;font-size:13px}
+.tip [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.tip [aria-pressed=true] small{color:inherit}
+.ex{margin-top:10px}
+@media(min-width:800px){.tip{grid-template-columns:repeat(6,minmax(0,1fr))}}
+</style>
+<section class="ctl" id="ctl"><div class="w"><div id="panel"></div><div class="pres ex" id="extras"></div></div></section>
+<style>
+main{padding-block:16px 60px}
+.tit{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 10px}
+.tit h2{font-size:18px;letter-spacing:-.01em}.tit button{background:none;border:0;color:var(--rojot);font-weight:600;min-height:44px;margin-block:-12px;padding:0}
+.recs{display:grid;gap:10px;margin-bottom:24px;grid-template-columns:minmax(0,1fr)}
+.rec{display:grid;grid-template-columns:128px minmax(0,1fr);background:var(--sup);border:1px solid var(--lin);border-radius:16px;overflow:hidden;text-align:left;padding:0;width:100%}
+.rec .ph{height:100%;min-height:118px}
+.rec .tx{padding:10px 12px}
+.rec .por{color:var(--rojot);font-size:14px;font-weight:700}
+.ph{background:light-dark(#E6E6EA,#26262B);width:100%;object-fit:cover;display:block}
+.sin{display:grid;place-items:center;color:var(--sec);font-size:13px;text-align:center;padding:6px}
+.nm{font-weight:650;line-height:1.2}.pr{font-size:20px;font-weight:750;letter-spacing:-.02em;line-height:1.25}
+.dt{color:var(--sec);font-size:14px;line-height:1.35}
+.lis{display:grid;gap:8px;list-style:none;margin:0;padding:0}
+.it{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:center;background:var(--sup);border:1px solid var(--lin);border-radius:14px;padding:0;overflow:hidden;width:100%;text-align:left}
+.it .ph{height:100%;min-height:94px}.it .tx{padding:8px 12px 8px 0}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--ok)}.tag.no{color:var(--avt)}
+.vac{background:var(--sup);border:1px solid var(--lin);border-radius:16px;padding:24px 18px;text-align:center}
+.vac button{margin-top:12px}
+.mas2{margin-top:22px}
+@media(min-width:800px){.recs{grid-template-columns:repeat(3,minmax(0,1fr))}.rec{grid-template-columns:minmax(0,1fr);align-content:start}.rec .ph{height:170px}.lis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<main class="w" id="lista" aria-live="polite"></main>
+<style>
+dialog{border:0;padding:0;margin:auto 0 0;width:100%;max-width:none;max-height:94dvh;background:var(--sup);color:var(--ink);border-radius:20px 20px 0 0;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+@media(min-width:800px){dialog{margin:auto;width:760px;border-radius:20px}}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:#000}
+.gal>*{flex:none;width:100%;aspect-ratio:4/3;max-height:46dvh;object-fit:cover;scroll-snap-align:start}
+.cer{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.72);color:#fff;font-size:24px;line-height:1;z-index:2}
+.fic{padding:16px 16px 28px}.fic h2{font-size:23px;letter-spacing:-.02em;line-height:1.15}
+.fic .gr{font-size:36px;font-weight:800;letter-spacing:-.03em;line-height:1.15;margin-top:4px}
+.cua{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--lin);margin-top:14px}
+.cua div{padding:10px 0;border-bottom:1px solid var(--lin)}.cua dt,.pap dt{color:var(--sec);font-size:14px}.cua dd{margin:0;font-weight:650;font-size:17px}
+.fic h3{font-size:17px;margin:22px 0 6px}
+.pap{margin:0}.pap div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--lin)}.pap dd{margin:0;font-weight:600;text-align:right}
+.ven{color:var(--rojot)}.nd{color:var(--sec);font-weight:500!important}
+.avi{background:var(--av);color:var(--avt);border-radius:14px;padding:12px 14px;margin-top:14px;font-size:15px}
+.avi b{display:block}.avi ul{margin:4px 0 0;padding-left:18px}
+.acc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+.bt{min-height:50px;border-radius:14px;border:1px solid var(--lin);background:var(--sup);font-weight:650;padding:6px 12px;display:grid;place-items:center;text-align:center;text-decoration:none;color:inherit;line-height:1.2}
+.bt.p{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.log{max-width:420px;margin:24px auto;background:var(--sup);border:1px solid var(--lin);border-radius:18px;padding:22px}
+.log label{display:block;font-weight:600;margin-top:12px}.log input{width:100%;height:48px;border-radius:12px;border:1px solid var(--lin);background:var(--bg);padding:0 14px;margin-top:4px}.log .bt{width:100%;margin-top:16px}
+</style>
+<dialog id="det" aria-label="Ficha del auto"></dialog>
+<!--DEMO-->
+<script>
+{
+const $=i=>document.getElementById(i),DEMO=window.__DEMO||null,WEB='https://ansarautomotriz.cl';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
+const pesos=n=>n?'$'+Math.round(n).toLocaleString('es-CL'):'Precio por confirmar',mil=n=>Number(n).toLocaleString('es-CL'),mm=n=>'$'+String(Math.round(n/1e5)/10).replace('.',',')+' millones';
+const hoy=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')},fch=s=>s?s.slice(8,10)+'-'+s.slice(5,7)+'-'+s.slice(0,4):'';
+const guarda=(k,v)=>{try{v===undefined?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}},lee=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
+
+/* Tipo de carrocería por modelo: la categoría de GoAuto mezcla SUV con "Station Wagon". */
+const TIPOS=[['suv','SUV'],['pickup','Camioneta'],['sedan','Sedán'],['hatch','Hatchback'],['van','Van y furgón'],['otro','Deportivo y otros']];
+const REG=[['otro',/maverickx3|camaro|ttcoupe|^tt|mustang|supra|mx5|challenger|220i|420i/],
+['pickup',/silverado|navara|np300|bt50|ranger|f150|l200|hilux|wingle|poer|t60|t90|^t[689]$|hunter|^ram|pickup|d1kux|dmax|colorado|amarok|saveiro|montana|strada|toro|oroch|musso|actyon|gladiator|tunland|^700|^1500|^2500|landtrek|maverick/],
+['van',/berlingo|transit|traveller|partner|expert|boxer|jumpy|h1|staria|sprinter|vito|n300|n400|kangoo|master|hiace|carnival|rifter|ducato|fiorino|spin|ertiga/],
+['sedan',/corolla(?!cross)|elantra|sail|prisma|dzire|verna|accent|sentra|versa|mazda3|^6$|mazda6|rio4|^a[45]$|^xe$|yaris(?!sport|cross)|cerato|soluto|civic|jetta|virtus|cruze|mg5|^5$/],
+['hatch',/yarissport|baleno|swift|^3$|mg3|onix|rio|^a200|^a250|118|120i|^a[13]$|morning|picanto|i10|i20|spark|208|308|polo|golf|gol|march|alto|celerio|sandero|kwid|clio|fiesta|focus|c3$/],
+['suv',/^x[1-7]|xdrive|zs|zx|hs|captiva|territory|xtrail|explorer|groove|c5|cx\d|kicks|gla|glb|glc|gle|tracker|discovery|renegade|fortuner|2008|3008|5008|xc\d|edge|compass|cherokee|tiggo|cs\d|rav4|mokka|starray|santafe|journey|evoque|ecosport|^7$|qashqai|creta|h3|h6|sportage|outlander|duster|tucson|sorento|js\d|rexton|runner|xv|c4cactus|cross|vitara|jimny|forester|korando|tivoli|q[2-8]/]];
+const tipoDe=a=>{const m=norm(a.modelo);if(a.marca==='Toyota'&&/yaris/.test(m)&&/\bhb\b/i.test(a.version||''))return 'hatch';for(const[t,r]of REG)if(r.test(m))return t;const c=norm(a.cat);return /pickup|camioneta/.test(c)?'pickup':/suv|wagon/.test(c)?'suv':/sedan/.test(c)?'sedan':/hatch|city/.test(c)?'hatch':/van|furgon/.test(c)?'van':'otro'};
+
+/* Avisos: datos de GoAuto que se contradicen o faltan, para no decirle al cliente algo equivocado. */
+function avisos(a){const L=[],t=(a.modelo+' '+(a.version||'')),h=hoy();
+if(a.estado&&a.estado!=='Publicado')L.push(a.estado==='Reservado'?'Está reservado: confirma antes de ofrecerlo.':'GoAuto lo tiene en “'+a.estado+'”: confirma si se puede mostrar.');
+if(!a.precio)L.push('No tiene precio en GoAuto.');
+if(a.km==null||a.km===0)L.push('Falta el kilometraje: míralo en el tablero.');
+else if(a.kmMant&&a.kmMant>a.km)L.push('La ficha dice '+mil(a.km)+' km, pero su última mantención figura a los '+mil(a.kmMant)+' km. Revisa el tablero.');
+if(a.duenos>10)L.push('Dice '+a.duenos+' dueños: parece un error de digitación.');
+if(a.trans==='Manual'&&/\b(\d?AT\d?|AUT|AUTO|CVT|DCT)\b/i.test(t))L.push('Figura manual, pero la versión dice automática.');
+if(a.trans==='Automática'&&/\b(\d?MT\d?|MEC)\b/i.test(t))L.push('Figura automática, pero la versión dice manual.');
+if(a.tracc==='FWD'?/4x4|4wd|awd/i.test(t):/4x2/i.test(a.tracc||'')&&/4x4|4matic|awd|4wd/i.test(t)||/4x4/i.test(a.tracc||'')&&/4x2/i.test(t))L.push('La tracción de la ficha no calza con la versión.');
+else if(a.tracc==='FWD'&&(a.tipo==='pickup'||/cherokee|runner|rexton|^x3$/i.test(a.modelo)))L.push('Figura con tracción delantera, algo raro en este modelo. Confírmala.');
+for(const[k,n]of[['rt','Revisión técnica vencida'],['pc','Permiso de circulación vencido'],['soap','SOAP vencido']])if(a[k]&&a[k]<h)L.push(n+' el '+fch(a[k])+', según GoAuto.');
+return L}
+const tracTxt=t=>({FWD:'Delantera','4x2':'4x2','4x4':'4x4',AWD:'AWD'}[t]||t||'');
+
+const E={sec:'precio',precio:null,km:null,tipo:null,x:{},q:''};let A=[],M=lee('piso-marcas')||{},meta={},max=60;
+const enPiso=a=>M[a.id]??(a.sucursal===true);
+const nombre=a=>[a.marca,a.marca&&norm(a.modelo).startsWith(norm(a.marca))?a.modelo.slice(a.marca.length).trim()||a.modelo:a.modelo,a.anio].filter(Boolean).join(' ').replace(/\b[A-ZÑ]{4,}\b/g,w=>w==='PHEV'?w:w[0]+w.slice(1).toLowerCase());
+const resumen=a=>[a.km?mil(a.km)+' km':'Sin km',a.trans,a.comb].filter(Boolean).join(' · ');
+const EX=[['piso','En piso',enPiso],['auto','Automático',a=>a.trans==='Automática'],['man','Manual',a=>a.trans==='Manual'],['die','Diésel',a=>a.comb==='Diésel'],['4x4','4x4',a=>/4x4|awd/i.test(a.tracc||'')]];
+const pasa=(a,s=E)=>(!s.precio||a.precio&&a.precio<=s.precio)&&(!s.km||a.km&&a.km<=s.km)&&(!s.tipo||a.tipo===s.tipo)&&EX.every(([k,,f])=>!s.x[k]||f(a));
+const busca=a=>{const q=E.q.trim();if(!q)return true;const h=norm([a.marca,a.modelo,a.version,a.anio,a.patente].join(' '));return q.split(/\s+/).every(p=>h.includes(norm(p)))};
+
+const foto=(a,w,cl='ph')=>{const u=DEMO?DEMO.fotos[a.id]:a.foto&&WEB+'/_next/image?url='+encodeURIComponent(a.foto)+'&w='+w+'&q=75';return u?`<img class="${cl}" src="${esc(u)}" alt="" loading="lazy" decoding="async"${DEMO?'':` data-o="${esc(a.foto)}"`}>`:`<span class="${cl} sin">Sin foto</span>`};
+const marcaPiso=a=>a.estado&&a.estado!=='Publicado'?`<span class="tag no">${esc(a.estado)}</span>`:enPiso(a)?'<span class="tag">En piso</span>':'';
+const item=a=>`<li><button class="it" type="button" data-id="${a.id}">${foto(a,384)}<span class="tx"><span class="nm">${esc(nombre(a))}</span><br><span class="pr num">${pesos(a.precio)}</span><br><span class="dt num">${esc(resumen(a))}</span> ${marcaPiso(a)}</span></button></li>`;
+
+/* Recomendación: orden simple y explicable. Suma posición por año, km y (según la sección) precio; el menor puntaje gana. */
+function recomendar(L){
+ let P=L.filter(a=>a.estado==='Publicado'&&a.precio&&a.km&&a.anio&&!(a.kmMant>a.km*1.1));
+ if(E.sec==='precio'&&E.precio){const c=P.filter(a=>a.precio>=E.precio*.75);if(c.length>=3)P=c}
+ if(P.length<2)return[];
+ const pos=(f)=>{const o=[...P].sort((a,b)=>f(a)-f(b));return a=>o.findIndex(z=>f(z)===f(a))/o.length};
+ const an=pos(a=>-a.anio),km=pos(a=>a.km),pr=pos(a=>a.precio),peso=E.sec==='precio'?.3:1;
+ const R=[],pon=(t,o)=>{const a=o.find(z=>!R.some(r=>r.a===z));if(a)R.push({a,t})};
+ pon('Mejor equilibrio',[...P].sort((a,b)=>(an(a)+km(a)+peso*pr(a))-(an(b)+km(b)+peso*pr(b))));
+ const nuevo=[...P].sort((a,b)=>b.anio-a.anio||a.km-b.km),menos=[...P].sort((a,b)=>a.km-b.km),bar=[...P].sort((a,b)=>a.precio-b.precio);
+ const S={precio:[['El más nuevo',nuevo],['El de menos km',menos]],km:[['El más económico',bar],['El más nuevo',nuevo]],tipo:[['El más económico',bar],['El de menos km',menos]]}[E.sec];
+ for(const[t,o]of S){/* si el campeón ya salió, el título pasa a ser honesto */const ya=R.some(r=>r.a===o[0]);pon(ya?{'El más nuevo':'Otro de los más nuevos','El de menos km':'Otro con pocos km','El más económico':'Otra opción económica'}[t]:t,o)}
+ return R}
+
+const PRES={precio:[8e6,10e6,12e6,15e6,20e6,30e6],km:[30e3,50e3,80e3,100e3,120e3]};
+function tabs(){const v={precio:E.precio?'hasta '+mm(E.precio).replace(' millones',' M'):'cualquiera',km:E.km?'hasta '+mil(E.km):'cualquiera',tipo:E.tipo?TIPOS.find(t=>t[0]===E.tipo)[1]:'todos'};
+ $('tabs').innerHTML=[['precio','Precio'],['km','Kilometraje'],['tipo','Tipo']].map(([k,n])=>`<button type="button" role="tab" id="t-${k}" data-sec="${k}" aria-selected="${E.sec===k}">${n}<small>${esc(v[k])}</small></button>`).join('')}
+function panel(){const s=E.sec;
+ if(s==='tipo')$('panel').innerHTML='<div class="tip">'+TIPOS.map(([k,n])=>{const c=A.filter(a=>a.tipo===k&&pasa(a,{...E,tipo:null})).length;return`<button type="button" data-tipo="${k}" aria-pressed="${E.tipo===k}">${n}<small>${c}</small></button>`}).join('')+'</div>';
+ else{const pr=s==='precio',mx=pr?52e6:22e4,mn=pr?5e6:1e4,st=pr?5e5:5e3,v=E[s];
+ $('panel').innerHTML=`<label for="rg"><span class="val num" id="rv"></span></label><input type="range" id="rg" min="${mn}" max="${mx}" step="${st}" value="${v||mx}"><div class="pres">${PRES[s].map(p=>`<button type="button" class="ch" data-pre="${p}" aria-pressed="${v===p}">${pr?'$'+p/1e6+' M':mil(p)+' km'}</button>`).join('')}</div>`;valor()}
+ $('extras').innerHTML=EX.map(([k,n])=>`<button type="button" class="ch" data-ex="${k}" aria-pressed="${!!E.x[k]}">${n}</button>`).join('')}
+const valor=()=>{const p=E.sec==='precio',v=E[E.sec],e=$('rv');if(e)e.textContent=v?(p?'Hasta '+mm(v):'Hasta '+mil(v)+' km'):(p?'Cualquier precio':'Cualquier kilometraje')};
+const activo=()=>!!(E.precio||E.km||E.tipo||Object.values(E.x).some(Boolean));
+function lista(){
+ const q=!!E.q.trim();$('ctl').hidden=q;$('qx').hidden=!E.q;
+ let L=A.filter(a=>q?busca(a):pasa(a));const s=E.sec;
+ L.sort((a,b)=>q||!activo()?(!q&&(b.estado==='Publicado')-(a.estado==='Publicado'))||(b.ingreso||'').localeCompare(a.ingreso||''):s==='precio'?(E.precio?(b.precio||0)-(a.precio||0):(a.precio||9e9)-(b.precio||9e9)):s==='km'?(a.km||9e9)-(b.km||9e9):(a.precio||9e9)-(b.precio||9e9));
+ let h='';const R=!q&&activo()?recomendar(L):[];
+ if(R.length)h+=`<div class="tit"><h2>Ofrécele primero</h2><button type="button" data-limpiar>Limpiar</button></div><div class="recs">${R.map(({a,t})=>`<button class="rec" type="button" data-id="${a.id}">${foto(a,640)}<span class="tx"><span class="por">${t}</span><br><span class="nm">${esc(nombre(a))}</span><br><span class="pr num">${pesos(a.precio)}</span><br><span class="dt num">${esc(resumen(a))}</span> ${marcaPiso(a)}</span></button>`).join('')}</div>`;
+ if(L.length){const v=L.slice(0,max);h+=`<div class="tit"><h2>${q?L.length+(L.length===1?' resultado':' resultados'):activo()?'Todos los que calzan: '+L.length:'Últimos en llegar'}</h2>${!R.length&&!q&&activo()?'<button type="button" data-limpiar>Limpiar</button>':''}</div><ul class="lis">${v.map(item).join('')}</ul>`;if(L.length>max)h+=`<button class="bt mas2" style="width:100%" type="button" data-mas>Ver ${L.length-max} más</button>`}
+ else h+=`<div class="vac"><p class="nm">${q?'No hay autos con “'+esc(E.q.trim())+'” en el stock.':'Ningún auto calza con todo eso.'}</p><p class="dt">${q?'Prueba solo con la marca, o con la patente sin guion.':'Quita un filtro o parte de nuevo.'}</p><button class="bt" style="width:100%" type="button" data-limpiar>Empezar de nuevo</button></div>`;
+ if(!q&&(E.precio||E.km)){const c=A.filter(a=>!L.includes(a)&&a.estado==='Publicado'&&pasa(a,{...E,precio:E.precio&&E.precio*1.12,km:E.km&&E.km*1.15})).sort((a,b)=>(a.precio||0)-(b.precio||0)).slice(0,4);
+  if(c.length)h+=`<div class="tit mas2"><h2>Si se estira un poco</h2></div><ul class="lis">${c.map(item).join('')}</ul>`}
+ $('lista').innerHTML=h}
+const todo=()=>{tabs();panel();lista()};
+
+function hace(t){const m=Math.round((Date.now()-Date.parse(t))/6e4);return m<1?'recién':m<60?'hace '+m+' min':m<1440?'hace '+Math.round(m/60)+' h':'hace '+Math.round(m/1440)+' días'}
+function estado(){if(!A.length)return;const n=A.filter(a=>a.estado==='Publicado').length;
+ $('est').textContent=DEMO?`${n} autos publicados · datos de GoAuto del ${DEMO.fecha}`:`${n} autos publicados · ${meta.offline?'sin señal, datos de '+hace(meta.web):'actualizado '+hace(meta.web)}${meta.pendientes?' · completando '+meta.pendientes+' fichas':''}`}
+
+function mensaje(a){return [nombre(a)+(a.version&&!norm(a.modelo).includes(norm(a.version))?' '+a.version:''),pesos(a.precio),[a.km?mil(a.km)+' km':'',a.trans,a.comb,a.tracc&&a.tracc!=='FWD'?tracTxt(a.tracc):''].filter(Boolean).join(' · '),a.color?'Color '+a.color.toLowerCase():'',a.estado==='Publicado'?'Fotos: '+WEB+'/vehicles/'+a.id:'','Ansar Automotriz, Av. Balmaceda 1351, La Serena'].filter(Boolean).join('\n')}
+const parecidos=a=>A.filter(b=>b.id!==a.id&&b.estado==='Publicado'&&b.tipo===a.tipo&&b.precio&&a.precio&&Math.abs(b.precio-a.precio)<=a.precio*.2).sort((x,y)=>Math.abs(x.precio-a.precio)/a.precio+Math.abs((x.anio||0)-a.anio)*.04-(Math.abs(y.precio-a.precio)/a.precio+Math.abs((y.anio||0)-a.anio)*.04)).slice(0,3);
+function ficha(id){const a=A.find(x=>x.id===id),d=$('det');if(!a){if(d.open)d.close();return}
+ const V=avisos(a),h=hoy(),dias=a.ingreso?Math.max(0,Math.round((Date.parse(h)-Date.parse(a.ingreso))/864e5)):null;
+ const f=[['Año',a.anio],['Kilometraje',a.km?mil(a.km)+' km':''],['Transmisión',a.trans],['Combustible',a.comb],['Tracción',tracTxt(a.tracc)],['Dueños',a.duenos&&a.duenos<=10?a.duenos:''],['Color',a.color&&a.color[0].toUpperCase()+a.color.slice(1).toLowerCase()],['Llaves',a.llaves],['Patente',a.patente],['Versión',a.version]].filter(x=>x[1]);
+ const p=(k,n)=>`<div><dt>${n}</dt><dd class="${!a[k]?'nd':a[k]<h?'ven':''}">${!a[k]?'Sin dato en GoAuto':(a[k]<h?'Venció ':'Hasta ')+fch(a[k])}</dd></div>`;
+ const g=!DEMO&&a.fotos&&a.fotos.length?[a.foto,...a.fotos.filter(x=>x!==a.foto)].filter(Boolean):null,sim=parecidos(a);
+ d.innerHTML=`<button class="cer" type="button" data-cerrar aria-label="Cerrar ficha">×</button><div class="gal" tabindex="0" aria-label="Fotos">${g?g.map(u=>foto({id,foto:u},1080,'')).join(''):foto(a,1080,'')}</div><div class="fic">
+ <h2>${esc(nombre(a))}</h2><p class="gr num">${pesos(a.precio)}</p>
+ ${V.length?`<div class="avi"><b>Revisa antes de decirlo</b><ul>${V.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+ <dl class="cua">${f.map(([k,v])=>`<div><dt>${k}</dt><dd class="num">${esc(v)}</dd></div>`).join('')}</dl>
+ <h3>Papeles</h3><dl class="pap">${p('rt','Revisión técnica')}${p('pc','Permiso de circulación')}${p('soap','SOAP')}${a.kmMant?`<div><dt>Última mantención</dt><dd class="num">${mil(a.kmMant)} km</dd></div>`:''}${dias!=null?`<div><dt>En stock</dt><dd>${dias===0?'Llegó hoy':dias+(dias===1?' día':' días')}</dd></div>`:''}</dl>
+ <div class="acc"><button class="bt p" type="button" data-copiar="${id}">Copiar para WhatsApp</button><button class="bt" type="button" data-piso="${id}">${enPiso(a)?'Ya no está en piso':'Marcar en piso'}</button></div>
+ ${sim.length?`<h3>Si no le convence</h3><ul class="lis" style="grid-template-columns:minmax(0,1fr)">${sim.map(item).join('')}</ul>`:''}</div>`;
+ if(!d.open)d.showModal();d.scrollTop=0}
+const ruta=()=>{const m=/^#auto-(\d+)$/.exec(location.hash);if(m)ficha(+m[1]);else if($('det').open)$('det').close()};
+const abrir=id=>{if(location.hash==='#auto-'+id)ficha(id);else location.hash='auto-'+id};
+const cerrar=()=>{if(/^#auto/.test(location.hash))location.hash='stock';else $('det').close()};
+
+function usar(r){A=r.autos.map(a=>{a={...a};a.modelo=a.modelo||'';if(a.comb==='Eléctrico'&&/phev|hev|hybrid/i.test(a.modelo))a.comb='Híbrido enchufable';a.tipo=tipoDe(a);return a});if(r.marcas)M=r.marcas;meta=r;estado();todo();ruta()}
+let poll=null;
+async function cargar(ya){if(DEMO)return usar(DEMO);const b=$('ref');b.disabled=true;b.textContent='Actualizando…';
+ try{const r=await fetch('/api/piso'+(ya?'?ya=1':''),{credentials:'same-origin'});if(r.status===401){guarda('piso-datos');return entrar()}if(!r.ok)throw 0;const j=await r.json();
+  const lim=!A.length||ya||!$('det').open;if(lim)usar(j);else meta=j;guarda('piso-datos',{autos:j.autos,marcas:j.marcas,web:j.web});clearTimeout(poll);poll=setTimeout(()=>document.hidden||cargar(),j.pendientes?4e3:18e4)}
+ catch{const g=lee('piso-datos');if(!A.length&&g)usar({...g,offline:true});else if(A.length){meta.offline=true;estado()}else{$('est').textContent='No se pudo cargar';$('lista').innerHTML='<div class="vac"><p class="nm">No se pudo cargar el stock.</p><p class="dt">Revisa la señal y toca Actualizar.</p></div>'}clearTimeout(poll);poll=setTimeout(cargar,3e4)}
+ finally{b.disabled=false;b.textContent='Actualizar'}}
+function entrar(){A=[];$('ctl').hidden=true;$('tabs').innerHTML='';$('est').textContent='Entra con tu usuario del panel';
+ $('lista').innerHTML='<form class="log" id="log"><h2>Entrar</h2><label for="lc">Correo</label><input id="lc" type="email" autocomplete="username" required><label for="lp">Contraseña</label><input id="lp" type="password" autocomplete="current-password" required><button class="bt p">Entrar</button><p class="dt ven" id="le" role="alert" style="margin-top:10px"></p></form>';
+ $('log').onsubmit=async e=>{e.preventDefault();$('le').textContent='';try{const r=await fetch('/api/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:$('lc').value,password:$('lp').value})});if(r.ok){$('ctl').hidden=false;return cargar()}$('le').textContent=r.status===429?'Demasiados intentos. Espera 15 minutos.':'Correo o contraseña incorrectos.'}catch{$('le').textContent='Sin conexión. Intenta de nuevo.'}}}
+
+const limpiar=()=>{Object.assign(E,{precio:null,km:null,tipo:null,x:{},q:''});$('q').value='';max=60;todo()};
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b){if(e.target===$('det'))cerrar();return}const s=b.dataset;
+ if(s.id)abrir(+s.id);
+ else if(s.sec){E.sec=s.sec;E.q='';$('q').value='';max=60;todo()}
+ else if(s.pre){const v=+s.pre;E[E.sec]=E[E.sec]===v?null:v;max=60;todo()}
+ else if(s.tipo){E.tipo=E.tipo===s.tipo?null:s.tipo;max=60;todo()}
+ else if(s.ex){E.x[s.ex]=!E.x[s.ex];if(s.ex==='auto')E.x.man=false;if(s.ex==='man')E.x.auto=false;max=60;todo()}
+ else if('limpiar'in s)limpiar();
+ else if('mas'in s){max+=60;lista()}
+ else if('cerrar'in s)cerrar();
+ else if(s.copiar){const a=A.find(x=>x.id===+s.copiar);try{await navigator.clipboard.writeText(mensaje(a));b.textContent='Copiado'}catch{b.textContent='No se pudo copiar'}setTimeout(()=>b.textContent='Copiar para WhatsApp',1800)}
+ else if(s.piso){const id=+s.piso,a=A.find(x=>x.id===id),v=!enPiso(a);b.disabled=true;
+  if(DEMO){M={...M,[id]:v};guarda('piso-marcas',M)}else try{const r=await fetch('/api/piso/marca',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id,enPiso:v})});if(!r.ok)throw 0;M[id]=v}catch{b.disabled=false;b.textContent='No se guardó, reintenta';return}
+  b.disabled=false;b.textContent=v?'Ya no está en piso':'Marcar en piso';lista()}
+ else if(b.id==='qx'){E.q='';$('q').value='';lista();$('q').focus()}
+ else if(b.id==='ref'){if(DEMO){$('est').textContent='Vista previa: la versión del panel se actualiza sola';setTimeout(estado,2500)}else cargar(true)}});
+$('q').addEventListener('input',e=>{E.q=e.target.value;max=60;lista()});
+document.addEventListener('input',e=>{if(e.target.id!=='rg')return;const v=+e.target.value;E[E.sec]=v>=+e.target.max?null:v;valor();tabs();document.querySelectorAll('[data-pre]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.pre===v));lista()});
+document.addEventListener('error',e=>{const i=e.target;if(i.tagName==='IMG'&&i.dataset.o&&i.src!==i.dataset.o){i.src=i.dataset.o;delete i.dataset.o}},true);
+$('det').addEventListener('cancel',e=>{e.preventDefault();cerrar()});
+addEventListener('hashchange',ruta);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!DEMO)cargar()});setInterval(estado,6e4);
+if(!DEMO&&'serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+const g=!DEMO&&lee('piso-datos');if(g)usar(g);cargar();
+}
+</script>
+</body>
+</html>

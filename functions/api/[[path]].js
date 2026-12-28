@@ -3,6 +3,7 @@
    Roles: admin ve y escribe todo; virtual solo las colecciones de Consignación virtual. */
 import { reconocer, TIPOS } from "../../public/js/catalogo-autos.js";
 import { ingestaRadar, verificarGitHub } from "../../lib/radar-auto.js";
+import { rutasPiso, refrescar as refrescarPiso } from "../../lib/piso.js";
 import { recibirIndice, rutasTasador, informePublico } from "../../lib/tasador.js";
 import { OPC as LW_OPC, perfilConsigna, puntaje as lwScore, normHorario, diasDisponibles, citaValida, ahoraChile, franjaDe } from "../../public/js/perfil-consigna.js";
 const VIRTUAL_RW = new Set(["virtual", "virtualLlamadas", "cartera"]);
@@ -525,7 +526,7 @@ export async function onRequest(ctx) {
   const { request, env, params } = ctx;
   if ((params.path || []).join("/") === "lead-consigna" && request.method === "POST") return leadConsigna(request, env, ctx);
   /* Barrido cada 5 min desde GitHub Actions (token OIDC firmado, sin claves guardadas): las alertas salen aunque nadie tenga el panel abierto. */
-  if ((params.path || []).join("/") === "push/barrido-gh" && request.method === "POST") { if (!(await verificarGitHub(request))) return json({ error: "sin_permiso" }, 403); await pushInit(env); return json(await barrido(env, true)); }
+  if ((params.path || []).join("/") === "push/barrido-gh" && request.method === "POST") { if (!(await verificarGitHub(request))) return json({ error: "sin_permiso" }, 403); await pushInit(env); ctx.waitUntil(refrescarPiso(env)); return json(await barrido(env, true)); }
   if ((params.path || []).join("/") === "push/barrido") { await pushInit(env); const tk = await pushCfg(env, "cron_token"); if (!tk || !safeEq(String(new URL(request.url).searchParams.get("k") || ""), tk)) return json({ error: "sin_permiso" }, 403); return json(await barrido(env, true)); }
   if ((params.path || []).join("/") === "mercado" && request.method === "GET") return mercadoPublico(request, env);
   /* Radar automático: lo llama el rastreo diario de GitHub Actions con un token OIDC firmado (ver lib/radar-auto.js). */
@@ -547,6 +548,7 @@ export async function onRequest(ctx) {
   const verEquipo = async () => { if (u.rol === "admin") return true; try { const r = await env.DB.prepare("SELECT json_extract(data,'$.verEquipo') AS v FROM docs WHERE col='config' AND id='jornada' AND deleted=0").first(); return !!(r && r.v && JSON.parse(r.v).map(x => String(x).toLowerCase()).includes(u.email.toLowerCase())); } catch { return false; } };
   if (path === "me") return json({ email: u.email, nombre: u.nombre, rol: u.rol, verEquipo: await verEquipo() });
 
+  if (path === "piso" || path.startsWith("piso/")) return rutasPiso(path, request, env, u, ctx, json);
   if (path === "fotos" || path.startsWith("fotos/")) return fotosRoutes(path, request, env, u, url);
   if (path.startsWith("tasador/")) {
     if (u.rol !== "admin" && u.rol !== "equipo") return json({ error: "sin_permiso" }, 403);

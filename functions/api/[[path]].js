@@ -3,7 +3,7 @@
    Roles: admin ve y escribe todo; virtual solo las colecciones de Consignación virtual. */
 import { reconocer, TIPOS } from "../../public/js/catalogo-autos.js";
 import { ingestaRadar, verificarGitHub } from "../../lib/radar-auto.js";
-import { rutasPiso, refrescar as refrescarPiso } from "../../lib/piso.js";
+import { rutasPiso, accesoPorLink, refrescar as refrescarPiso } from "../../lib/piso.js";
 import { recibirIndice, rutasTasador, informePublico } from "../../lib/tasador.js";
 import { OPC as LW_OPC, perfilConsigna, puntaje as lwScore, normHorario, diasDisponibles, citaValida, ahoraChile, franjaDe } from "../../public/js/perfil-consigna.js";
 const VIRTUAL_RW = new Set(["virtual", "virtualLlamadas", "cartera"]);
@@ -535,6 +535,7 @@ export async function onRequest(ctx) {
   if ((params.path || []).join("/") === "tasador/indice") return recibirIndice(request, env, verificarGitHub);
   if ((params.path || []).join("/") === "informe" && request.method === "GET") return informePublico(request, env);
   if ((params.path || []).join("/") === "agenda-libre" && request.method === "GET") return agendaPublica(env);
+  if (params.path && params.path[0] === "piso") { const lk = await accesoPorLink(params.path.join("/"), request, env, ctx, json); if (lk) return lk; }
   const ar = await authRoutes((params.path || []).join("/"), request, env);
   if (ar) return ar;
   const email = (await sessionEmail(request, env)) || (await verifyAccess(request, env));

@@ -6,7 +6,7 @@
 <title>Stock en piso Ansar</title>
 <meta name="claude:search" content="App de vendedor para atender en piso: muestra el stock de autos usados con precio, kilometraje, ficha y papeles. Tres secciones recomiendan autos por precio, por kilometraje o por tipo, con buscador por marca, modelo o patente. Encabezado negro, lista con fotos y acento rojo.">
 <!--PWA--><link rel="manifest" href="/piso.webmanifest"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><!--/PWA-->
-<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#000000">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#F5F5F7,#0E0E10);--sup:light-dark(#fff,#1A1A1D);--ink:light-dark(#1D1D1F,#F5F5F7);--sec:light-dark(#5F5F65,#A6A6AD);--lin:light-dark(#DEDEE3,#303036);--rojo:#CD0A2F;--rojot:light-dark(#B80929,#FF6B84);--av:light-dark(#FFF3D6,#3A2D0C);--avt:light-dark(#6B4700,#FFD98A);--ok:light-dark(#17692F,#6FDB8C)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -212,13 +212,15 @@ const abrir=id=>{if(location.hash==='#auto-'+id)ficha(id);else location.hash='au
 const cerrar=()=>{if(/^#auto/.test(location.hash))location.hash='stock';else $('det').close()};
 
 function usar(r){A=r.autos.map(a=>{a={...a};a.modelo=a.modelo||'';if(a.comb==='Eléctrico'&&/phev|hev|hybrid/i.test(a.modelo))a.comb='Híbrido enchufable';a.tipo=tipoDe(a);return a});if(r.marcas)M=DEMO?{...r.marcas,...(lee('piso-marcas')||{})}:r.marcas;meta=r;estado();todo();ruta()}
-let poll=null;
+let poll=null,K='';
+if(!DEMO){const k=new URLSearchParams(location.search).get('k');K=/^[a-z0-9]{24,64}$/.test(k||'')?k:lee('piso-k')||'';if(K){guarda('piso-k',K);const m=document.querySelector('link[rel=manifest]');if(m)m.href='/api/piso/manifest?k='+K}}
+const cab=x=>K?{...x,'x-piso':K}:x;
 async function cargar(ya){if(DEMO)return usar(DEMO);const b=$('ref');b.disabled=true;b.textContent='Actualizando…';
- try{const r=await fetch('/api/piso'+(ya?'?ya=1':''),{credentials:'same-origin'});if(r.status===401){guarda('piso-datos');return entrar()}if(!r.ok)throw 0;const j=await r.json();
+ try{const r=await fetch('/api/piso'+(ya?'?ya=1':''),{credentials:'same-origin',headers:cab({})});if(r.status===401){guarda('piso-datos');const v=!!K;K='';guarda('piso-k');return entrar(v)}if(!r.ok)throw 0;const j=await r.json();
   const lim=!A.length||ya||!$('det').open;if(lim)usar(j);else meta=j;guarda('piso-datos',{autos:j.autos,marcas:j.marcas,web:j.web});clearTimeout(poll);poll=setTimeout(()=>document.hidden||cargar(),j.pendientes?4e3:18e4)}
  catch{const g=lee('piso-datos');if(!A.length&&g)usar({...g,offline:true});else if(A.length){meta.offline=true;estado()}else{$('est').textContent='No se pudo cargar';$('lista').innerHTML='<div class="vac"><p class="nm">No se pudo cargar el stock.</p><p class="dt">Revisa la señal y toca Actualizar.</p></div>'}clearTimeout(poll);poll=setTimeout(cargar,3e4)}
  finally{b.disabled=false;b.textContent='Actualizar'}}
-function entrar(){A=[];$('ctl').hidden=true;$('tabs').innerHTML='';$('est').textContent='Entra con tu usuario del panel';
+function entrar(v){A=[];$('ctl').hidden=true;$('tabs').innerHTML='';$('est').textContent=v?'Este link ya no funciona: pide el nuevo':'Abre el link del equipo o entra con tu usuario';
  $('lista').innerHTML='<form class="log" id="log"><h2>Entrar</h2><label for="lc">Correo</label><input id="lc" type="email" autocomplete="username" required><label for="lp">Contraseña</label><input id="lp" type="password" autocomplete="current-password" required><button class="bt p">Entrar</button><p class="dt ven" id="le" role="alert" style="margin-top:10px"></p></form>';
  $('log').onsubmit=async e=>{e.preventDefault();$('le').textContent='';try{const r=await fetch('/api/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:$('lc').value,password:$('lp').value})});if(r.ok){$('ctl').hidden=false;return cargar()}$('le').textContent=r.status===429?'Demasiados intentos. Espera 15 minutos.':'Correo o contraseña incorrectos.'}catch{$('le').textContent='Sin conexión. Intenta de nuevo.'}}}
 
@@ -234,7 +236,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  else if('cerrar'in s)cerrar();
  else if(s.copiar){const a=A.find(x=>x.id===+s.copiar);try{await navigator.clipboard.writeText(mensaje(a));b.textContent='Copiado'}catch{b.textContent='No se pudo copiar'}setTimeout(()=>b.textContent='Copiar para WhatsApp',1800)}
  else if(s.piso){const id=+s.piso,a=A.find(x=>x.id===id),v=!enPiso(a);b.disabled=true;
-  if(DEMO){M={...M,[id]:v};guarda('piso-marcas',M)}else try{const r=await fetch('/api/piso/marca',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id,enPiso:v})});if(!r.ok)throw 0;M[id]=v}catch{b.disabled=false;b.textContent='No se guardó, reintenta';return}
+  if(DEMO){M={...M,[id]:v};guarda('piso-marcas',M)}else try{const r=await fetch('/api/piso/marca',{method:'POST',headers:cab({'content-type':'application/json'}),body:JSON.stringify({id,enPiso:v})});if(!r.ok)throw 0;M[id]=v}catch{b.disabled=false;b.textContent='No se guardó, reintenta';return}
   b.disabled=false;b.textContent=v?'Pasar a virtual':'Marcar en piso';lista()}
  else if(b.id==='qx'){E.q='';$('q').value='';lista();$('q').focus()}
  else if(b.id==='ref'){if(DEMO){$('est').textContent='Vista previa: la versión del panel se actualiza sola';setTimeout(estado,2500)}else cargar(true)}});
